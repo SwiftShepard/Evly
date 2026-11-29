@@ -26,7 +26,7 @@
   "realRange": {
     "mixed_km": 424,
     "highway_130_km": 318,
-    "urban_km": 543,
+    "urban_km": 542,
     "winter_minus5_km": 290,
     "confidence": "estimated"
   },
@@ -169,7 +169,7 @@
       "realRange": {
         "mixed_km": 424,
         "highway_130_km": 318,
-        "urban_km": 543,
+        "urban_km": 542,
         "winter_minus5_km": 290,
         "confidence": "estimated"
       },
@@ -218,7 +218,7 @@
       "realRange": {
         "mixed_km": 380,
         "highway_130_km": 285,
-        "urban_km": 487,
+        "urban_km": 486,
         "winter_minus5_km": 260,
         "confidence": "estimated"
       },
@@ -296,7 +296,7 @@
       "realRange": {
         "mixed_km": 424,
         "highway_130_km": 318,
-        "urban_km": 543,
+        "urban_km": 542,
         "winter_minus5_km": 290,
         "confidence": "estimated"
       },

@@ -24,10 +24,10 @@
   "wltp_max_km": 380,
   "wltp_min_km": 364,
   "realRange": {
-    "mixed_km": 270,
-    "highway_130_km": 203,
-    "urban_km": 346,
-    "winter_minus5_km": 185,
+    "mixed_km": 269,
+    "highway_130_km": 202,
+    "urban_km": 344,
+    "winter_minus5_km": 184,
     "confidence": "estimated"
   },
   "consumption_mixed_kWh_per_100km": 15.8,
@@ -75,7 +75,36 @@
       "power": 6
     }
   ],
-  "rangeTests": [],
+  "rangeTests": [
+    {
+      "sourceId": "largus",
+      "testDate": "2025-03",
+      "speed_kmh": null,
+      "range_km": 296,
+      "consumption_kWh_100km": 17.6,
+      "temperature_C": 17,
+      "wheelSize_inches": 19,
+      "tyreModel": "Michelin Pilot Sport EV 225/40 R19",
+      "protocol": "tested-other",
+      "videoUrl": null,
+      "url": "https://www.largus.fr/actualite-automobile/essai-alpine-a290-gt-180-ch-que-vaut-la-moins-chere-des-alpine-30039258.html",
+      "notes": "Essai L'argus (GT 180 ch), boucle routière de 141 km par 17 °C ; autonomie calculée sur les 52 kWh utiles."
+    },
+    {
+      "sourceId": "largus",
+      "testDate": "2025-03",
+      "speed_kmh": 130,
+      "range_km": 190,
+      "consumption_kWh_100km": 27.3,
+      "temperature_C": 17,
+      "wheelSize_inches": 19,
+      "tyreModel": "Michelin Pilot Sport EV 225/40 R19",
+      "protocol": "tested-other",
+      "videoUrl": null,
+      "url": "https://www.largus.fr/actualite-automobile/essai-alpine-a290-gt-180-ch-que-vaut-la-moins-chere-des-alpine-30039258.html",
+      "notes": "Essai L'argus (GT 180 ch), autoroute à 130 km/h réels par 17 °C."
+    }
+  ],
   "thousandKmChallenge": null,
   "length_mm": 3990,
   "width_mm": 1820,
@@ -168,13 +197,42 @@
       "wltp_km": 380,
       "wltp_consumption_kWh_100km": 15.8,
       "realRange": {
-        "mixed_km": 270,
-        "highway_130_km": 203,
-        "urban_km": 346,
-        "winter_minus5_km": 185,
+        "mixed_km": 269,
+        "highway_130_km": 202,
+        "urban_km": 344,
+        "winter_minus5_km": 184,
         "confidence": "estimated"
       },
-      "rangeTests": [],
+      "rangeTests": [
+        {
+          "sourceId": "largus",
+          "testDate": "2025-03",
+          "speed_kmh": null,
+          "range_km": 296,
+          "consumption_kWh_100km": 17.6,
+          "temperature_C": 17,
+          "wheelSize_inches": 19,
+          "tyreModel": "Michelin Pilot Sport EV 225/40 R19",
+          "protocol": "tested-other",
+          "videoUrl": null,
+          "url": "https://www.largus.fr/actualite-automobile/essai-alpine-a290-gt-180-ch-que-vaut-la-moins-chere-des-alpine-30039258.html",
+          "notes": "Essai L'argus (GT 180 ch), boucle routière de 141 km par 17 °C ; autonomie calculée sur les 52 kWh utiles."
+        },
+        {
+          "sourceId": "largus",
+          "testDate": "2025-03",
+          "speed_kmh": 130,
+          "range_km": 190,
+          "consumption_kWh_100km": 27.3,
+          "temperature_C": 17,
+          "wheelSize_inches": 19,
+          "tyreModel": "Michelin Pilot Sport EV 225/40 R19",
+          "protocol": "tested-other",
+          "videoUrl": null,
+          "url": "https://www.largus.fr/actualite-automobile/essai-alpine-a290-gt-180-ch-que-vaut-la-moins-chere-des-alpine-30039258.html",
+          "notes": "Essai L'argus (GT 180 ch), autoroute à 130 km/h réels par 17 °C."
+        }
+      ],
       "chargingDC_peak_kW": 100,
       "chargingDC_10_80_min": 30,
       "chargingDC_kWh_30min": 35,
@@ -221,13 +279,42 @@
       "wltp_km": 380,
       "wltp_consumption_kWh_100km": 15.8,
       "realRange": {
-        "mixed_km": 270,
-        "highway_130_km": 203,
-        "urban_km": 346,
-        "winter_minus5_km": 185,
+        "mixed_km": 269,
+        "highway_130_km": 202,
+        "urban_km": 344,
+        "winter_minus5_km": 184,
         "confidence": "estimated"
       },
-      "rangeTests": [],
+      "rangeTests": [
+        {
+          "sourceId": "largus",
+          "testDate": "2025-03",
+          "speed_kmh": null,
+          "range_km": 296,
+          "consumption_kWh_100km": 17.6,
+          "temperature_C": 17,
+          "wheelSize_inches": 19,
+          "tyreModel": "Michelin Pilot Sport EV 225/40 R19",
+          "protocol": "tested-other",
+          "videoUrl": null,
+          "url": "https://www.largus.fr/actualite-automobile/essai-alpine-a290-gt-180-ch-que-vaut-la-moins-chere-des-alpine-30039258.html",
+          "notes": "Essai L'argus (GT 180 ch), boucle routière de 141 km par 17 °C ; autonomie calculée sur les 52 kWh utiles."
+        },
+        {
+          "sourceId": "largus",
+          "testDate": "2025-03",
+          "speed_kmh": 130,
+          "range_km": 190,
+          "consumption_kWh_100km": 27.3,
+          "temperature_C": 17,
+          "wheelSize_inches": 19,
+          "tyreModel": "Michelin Pilot Sport EV 225/40 R19",
+          "protocol": "tested-other",
+          "videoUrl": null,
+          "url": "https://www.largus.fr/actualite-automobile/essai-alpine-a290-gt-180-ch-que-vaut-la-moins-chere-des-alpine-30039258.html",
+          "notes": "Essai L'argus (GT 180 ch), autoroute à 130 km/h réels par 17 °C."
+        }
+      ],
       "chargingDC_peak_kW": 100,
       "chargingDC_10_80_min": 30,
       "chargingDC_kWh_30min": 35,
@@ -274,10 +361,10 @@
       "wltp_km": 364,
       "wltp_consumption_kWh_100km": 16.5,
       "realRange": {
-        "mixed_km": 259,
-        "highway_130_km": 194,
-        "urban_km": 332,
-        "winter_minus5_km": 177,
+        "mixed_km": 257,
+        "highway_130_km": 193,
+        "urban_km": 329,
+        "winter_minus5_km": 176,
         "confidence": "estimated"
       },
       "rangeTests": [],
@@ -327,10 +414,10 @@
       "wltp_km": 364,
       "wltp_consumption_kWh_100km": 16.5,
       "realRange": {
-        "mixed_km": 259,
-        "highway_130_km": 194,
-        "urban_km": 332,
-        "winter_minus5_km": 177,
+        "mixed_km": 257,
+        "highway_130_km": 193,
+        "urban_km": 329,
+        "winter_minus5_km": 176,
         "confidence": "estimated"
       },
       "rangeTests": [],
@@ -380,10 +467,10 @@
       "wltp_km": 364,
       "wltp_consumption_kWh_100km": 16.5,
       "realRange": {
-        "mixed_km": 259,
-        "highway_130_km": 194,
-        "urban_km": 332,
-        "winter_minus5_km": 177,
+        "mixed_km": 257,
+        "highway_130_km": 193,
+        "urban_km": 329,
+        "winter_minus5_km": 176,
         "confidence": "estimated"
       },
       "rangeTests": [],
@@ -461,7 +548,8 @@
   "lastUpdated": "2026-10-08",
   "sources": [
     "constructeur",
-    "automobile-propre"
+    "automobile-propre",
+    "largus"
   ],
   "imageCredit": "Constructeur"
 }

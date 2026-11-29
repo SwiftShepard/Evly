@@ -75,7 +75,36 @@
       "power": 7
     }
   ],
-  "rangeTests": [],
+  "rangeTests": [
+    {
+      "sourceId": "largus",
+      "testDate": "2025-07",
+      "speed_kmh": null,
+      "range_km": 389,
+      "consumption_kWh_100km": 15,
+      "temperature_C": null,
+      "wheelSize_inches": 19,
+      "tyreModel": "225/50 R19",
+      "protocol": "tested-other",
+      "videoUrl": null,
+      "url": "https://www.largus.fr/actualite-automobile/essai-peugeot-e-408-2025-quelle-est-l-autonomie-reelle-de-la-408-electrique-30042692.html",
+      "notes": "Essai L'argus (58,2 kWh, 210 ch), boucle routière de 141 km ; autonomie calculée sur les 58,2 kWh utiles."
+    },
+    {
+      "sourceId": "largus",
+      "testDate": "2025-07",
+      "speed_kmh": 130,
+      "range_km": 288,
+      "consumption_kWh_100km": 20.2,
+      "temperature_C": null,
+      "wheelSize_inches": 19,
+      "tyreModel": "225/50 R19",
+      "protocol": "tested-other",
+      "videoUrl": null,
+      "url": "https://www.largus.fr/actualite-automobile/essai-peugeot-e-408-2025-quelle-est-l-autonomie-reelle-de-la-408-electrique-30042692.html",
+      "notes": "Essai L'argus (58,2 kWh, 210 ch), autoroute à 130 km/h réels."
+    }
+  ],
   "thousandKmChallenge": null,
   "length_mm": 4687,
   "width_mm": 1859,
@@ -148,7 +177,36 @@
         "winter_minus5_km": 227,
         "confidence": "estimated"
       },
-      "rangeTests": [],
+      "rangeTests": [
+        {
+          "sourceId": "largus",
+          "testDate": "2025-07",
+          "speed_kmh": null,
+          "range_km": 389,
+          "consumption_kWh_100km": 15,
+          "temperature_C": null,
+          "wheelSize_inches": 19,
+          "tyreModel": "225/50 R19",
+          "protocol": "tested-other",
+          "videoUrl": null,
+          "url": "https://www.largus.fr/actualite-automobile/essai-peugeot-e-408-2025-quelle-est-l-autonomie-reelle-de-la-408-electrique-30042692.html",
+          "notes": "Essai L'argus (58,2 kWh, 210 ch), boucle routière de 141 km ; autonomie calculée sur les 58,2 kWh utiles."
+        },
+        {
+          "sourceId": "largus",
+          "testDate": "2025-07",
+          "speed_kmh": 130,
+          "range_km": 288,
+          "consumption_kWh_100km": 20.2,
+          "temperature_C": null,
+          "wheelSize_inches": 19,
+          "tyreModel": "225/50 R19",
+          "protocol": "tested-other",
+          "videoUrl": null,
+          "url": "https://www.largus.fr/actualite-automobile/essai-peugeot-e-408-2025-quelle-est-l-autonomie-reelle-de-la-408-electrique-30042692.html",
+          "notes": "Essai L'argus (58,2 kWh, 210 ch), autoroute à 130 km/h réels."
+        }
+      ],
       "chargingDC_peak_kW": 120,
       "chargingDC_10_80_min": 30,
       "chargingDC_kWh_30min": 40,
@@ -201,7 +259,36 @@
         "winter_minus5_km": 227,
         "confidence": "estimated"
       },
-      "rangeTests": [],
+      "rangeTests": [
+        {
+          "sourceId": "largus",
+          "testDate": "2025-07",
+          "speed_kmh": null,
+          "range_km": 389,
+          "consumption_kWh_100km": 15,
+          "temperature_C": null,
+          "wheelSize_inches": 19,
+          "tyreModel": "225/50 R19",
+          "protocol": "tested-other",
+          "videoUrl": null,
+          "url": "https://www.largus.fr/actualite-automobile/essai-peugeot-e-408-2025-quelle-est-l-autonomie-reelle-de-la-408-electrique-30042692.html",
+          "notes": "Essai L'argus (58,2 kWh, 210 ch), boucle routière de 141 km ; autonomie calculée sur les 58,2 kWh utiles."
+        },
+        {
+          "sourceId": "largus",
+          "testDate": "2025-07",
+          "speed_kmh": 130,
+          "range_km": 288,
+          "consumption_kWh_100km": 20.2,
+          "temperature_C": null,
+          "wheelSize_inches": 19,
+          "tyreModel": "225/50 R19",
+          "protocol": "tested-other",
+          "videoUrl": null,
+          "url": "https://www.largus.fr/actualite-automobile/essai-peugeot-e-408-2025-quelle-est-l-autonomie-reelle-de-la-408-electrique-30042692.html",
+          "notes": "Essai L'argus (58,2 kWh, 210 ch), autoroute à 130 km/h réels."
+        }
+      ],
       "chargingDC_peak_kW": 120,
       "chargingDC_10_80_min": 30,
       "chargingDC_kWh_30min": 40,
@@ -254,7 +341,36 @@
         "winter_minus5_km": 227,
         "confidence": "estimated"
       },
-      "rangeTests": [],
+      "rangeTests": [
+        {
+          "sourceId": "largus",
+          "testDate": "2025-07",
+          "speed_kmh": null,
+          "range_km": 389,
+          "consumption_kWh_100km": 15,
+          "temperature_C": null,
+          "wheelSize_inches": 19,
+          "tyreModel": "225/50 R19",
+          "protocol": "tested-other",
+          "videoUrl": null,
+          "url": "https://www.largus.fr/actualite-automobile/essai-peugeot-e-408-2025-quelle-est-l-autonomie-reelle-de-la-408-electrique-30042692.html",
+          "notes": "Essai L'argus (58,2 kWh, 210 ch), boucle routière de 141 km ; autonomie calculée sur les 58,2 kWh utiles."
+        },
+        {
+          "sourceId": "largus",
+          "testDate": "2025-07",
+          "speed_kmh": 130,
+          "range_km": 288,
+          "consumption_kWh_100km": 20.2,
+          "temperature_C": null,
+          "wheelSize_inches": 19,
+          "tyreModel": "225/50 R19",
+          "protocol": "tested-other",
+          "videoUrl": null,
+          "url": "https://www.largus.fr/actualite-automobile/essai-peugeot-e-408-2025-quelle-est-l-autonomie-reelle-de-la-408-electrique-30042692.html",
+          "notes": "Essai L'argus (58,2 kWh, 210 ch), autoroute à 130 km/h réels."
+        }
+      ],
       "chargingDC_peak_kW": 120,
       "chargingDC_10_80_min": 30,
       "chargingDC_kWh_30min": 40,
@@ -329,7 +445,8 @@
   "sources": [
     "nyland",
     "ev-database",
-    "la-chaine-ev"
+    "la-chaine-ev",
+    "largus"
   ],
   "imageCredit": "Constructeur"
 }

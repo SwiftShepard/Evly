@@ -14,7 +14,7 @@
   "torque_Nm": 260,
   "drivetrain": "FWD",
   "motors": 1,
-  "acceleration_0_100_s": 9.0,
+  "acceleration_0_100_s": 9,
   "topSpeed_kmh": 150,
   "usableCapacity_kWh": 50.8,
   "grossCapacity_kWh": 54,
@@ -76,7 +76,36 @@
       "power": 6
     }
   ],
-  "rangeTests": [],
+  "rangeTests": [
+    {
+      "sourceId": "largus",
+      "testDate": "2023-01",
+      "speed_kmh": null,
+      "range_km": 328,
+      "consumption_kWh_100km": 15.6,
+      "temperature_C": null,
+      "wheelSize_inches": 18,
+      "tyreModel": null,
+      "protocol": "tested-other",
+      "videoUrl": null,
+      "url": "https://www.largus.fr/actualite-automobile/essai-ds3-e-tense-2023-plus-qu-un-restylage-pour-l-electrique-30024266.html",
+      "notes": "Essai L'argus (Performance Line+ 156 ch, 51 kWh), boucle routière de 141 km ; autonomie calculée sur les 51 kWh utiles."
+    },
+    {
+      "sourceId": "largus",
+      "testDate": "2023-01",
+      "speed_kmh": 130,
+      "range_km": 207,
+      "consumption_kWh_100km": 24.6,
+      "temperature_C": null,
+      "wheelSize_inches": 18,
+      "tyreModel": null,
+      "protocol": "tested-other",
+      "videoUrl": null,
+      "url": "https://www.largus.fr/actualite-automobile/essai-ds3-e-tense-2023-plus-qu-un-restylage-pour-l-electrique-30024266.html",
+      "notes": "Essai L'argus (Performance Line+ 156 ch, 51 kWh), autoroute à 130 km/h réels."
+    }
+  ],
   "thousandKmChallenge": null,
   "length_mm": 4118,
   "width_mm": 1791,
@@ -158,7 +187,36 @@
         "winter_minus5_km": 211,
         "confidence": "estimated"
       },
-      "rangeTests": [],
+      "rangeTests": [
+        {
+          "sourceId": "largus",
+          "testDate": "2023-01",
+          "speed_kmh": null,
+          "range_km": 328,
+          "consumption_kWh_100km": 15.6,
+          "temperature_C": null,
+          "wheelSize_inches": 18,
+          "tyreModel": null,
+          "protocol": "tested-other",
+          "videoUrl": null,
+          "url": "https://www.largus.fr/actualite-automobile/essai-ds3-e-tense-2023-plus-qu-un-restylage-pour-l-electrique-30024266.html",
+          "notes": "Essai L'argus (Performance Line+ 156 ch, 51 kWh), boucle routière de 141 km ; autonomie calculée sur les 51 kWh utiles."
+        },
+        {
+          "sourceId": "largus",
+          "testDate": "2023-01",
+          "speed_kmh": 130,
+          "range_km": 207,
+          "consumption_kWh_100km": 24.6,
+          "temperature_C": null,
+          "wheelSize_inches": 18,
+          "tyreModel": null,
+          "protocol": "tested-other",
+          "videoUrl": null,
+          "url": "https://www.largus.fr/actualite-automobile/essai-ds3-e-tense-2023-plus-qu-un-restylage-pour-l-electrique-30024266.html",
+          "notes": "Essai L'argus (Performance Line+ 156 ch, 51 kWh), autoroute à 130 km/h réels."
+        }
+      ],
       "chargingDC_peak_kW": 100,
       "chargingDC_10_80_min": 30,
       "chargingDC_kWh_30min": 36,
@@ -213,7 +271,36 @@
         "winter_minus5_km": 211,
         "confidence": "estimated"
       },
-      "rangeTests": [],
+      "rangeTests": [
+        {
+          "sourceId": "largus",
+          "testDate": "2023-01",
+          "speed_kmh": null,
+          "range_km": 328,
+          "consumption_kWh_100km": 15.6,
+          "temperature_C": null,
+          "wheelSize_inches": 18,
+          "tyreModel": null,
+          "protocol": "tested-other",
+          "videoUrl": null,
+          "url": "https://www.largus.fr/actualite-automobile/essai-ds3-e-tense-2023-plus-qu-un-restylage-pour-l-electrique-30024266.html",
+          "notes": "Essai L'argus (Performance Line+ 156 ch, 51 kWh), boucle routière de 141 km ; autonomie calculée sur les 51 kWh utiles."
+        },
+        {
+          "sourceId": "largus",
+          "testDate": "2023-01",
+          "speed_kmh": 130,
+          "range_km": 207,
+          "consumption_kWh_100km": 24.6,
+          "temperature_C": null,
+          "wheelSize_inches": 18,
+          "tyreModel": null,
+          "protocol": "tested-other",
+          "videoUrl": null,
+          "url": "https://www.largus.fr/actualite-automobile/essai-ds3-e-tense-2023-plus-qu-un-restylage-pour-l-electrique-30024266.html",
+          "notes": "Essai L'argus (Performance Line+ 156 ch, 51 kWh), autoroute à 130 km/h réels."
+        }
+      ],
       "chargingDC_peak_kW": 100,
       "chargingDC_10_80_min": 30,
       "chargingDC_kWh_30min": 36,
@@ -268,7 +355,36 @@
         "winter_minus5_km": 211,
         "confidence": "estimated"
       },
-      "rangeTests": [],
+      "rangeTests": [
+        {
+          "sourceId": "largus",
+          "testDate": "2023-01",
+          "speed_kmh": null,
+          "range_km": 328,
+          "consumption_kWh_100km": 15.6,
+          "temperature_C": null,
+          "wheelSize_inches": 18,
+          "tyreModel": null,
+          "protocol": "tested-other",
+          "videoUrl": null,
+          "url": "https://www.largus.fr/actualite-automobile/essai-ds3-e-tense-2023-plus-qu-un-restylage-pour-l-electrique-30024266.html",
+          "notes": "Essai L'argus (Performance Line+ 156 ch, 51 kWh), boucle routière de 141 km ; autonomie calculée sur les 51 kWh utiles."
+        },
+        {
+          "sourceId": "largus",
+          "testDate": "2023-01",
+          "speed_kmh": 130,
+          "range_km": 207,
+          "consumption_kWh_100km": 24.6,
+          "temperature_C": null,
+          "wheelSize_inches": 18,
+          "tyreModel": null,
+          "protocol": "tested-other",
+          "videoUrl": null,
+          "url": "https://www.largus.fr/actualite-automobile/essai-ds3-e-tense-2023-plus-qu-un-restylage-pour-l-electrique-30024266.html",
+          "notes": "Essai L'argus (Performance Line+ 156 ch, 51 kWh), autoroute à 130 km/h réels."
+        }
+      ],
       "chargingDC_peak_kW": 100,
       "chargingDC_10_80_min": 30,
       "chargingDC_kWh_30min": 36,
@@ -319,11 +435,40 @@
       "realRange": {
         "mixed_km": 288,
         "highway_130_km": 216,
-        "urban_km": 369,
+        "urban_km": 368,
         "winter_minus5_km": 211,
         "confidence": "estimated"
       },
-      "rangeTests": [],
+      "rangeTests": [
+        {
+          "sourceId": "largus",
+          "testDate": "2023-01",
+          "speed_kmh": null,
+          "range_km": 328,
+          "consumption_kWh_100km": 15.6,
+          "temperature_C": null,
+          "wheelSize_inches": 18,
+          "tyreModel": null,
+          "protocol": "tested-other",
+          "videoUrl": null,
+          "url": "https://www.largus.fr/actualite-automobile/essai-ds3-e-tense-2023-plus-qu-un-restylage-pour-l-electrique-30024266.html",
+          "notes": "Essai L'argus (Performance Line+ 156 ch, 51 kWh), boucle routière de 141 km ; autonomie calculée sur les 51 kWh utiles."
+        },
+        {
+          "sourceId": "largus",
+          "testDate": "2023-01",
+          "speed_kmh": 130,
+          "range_km": 207,
+          "consumption_kWh_100km": 24.6,
+          "temperature_C": null,
+          "wheelSize_inches": 18,
+          "tyreModel": null,
+          "protocol": "tested-other",
+          "videoUrl": null,
+          "url": "https://www.largus.fr/actualite-automobile/essai-ds3-e-tense-2023-plus-qu-un-restylage-pour-l-electrique-30024266.html",
+          "notes": "Essai L'argus (Performance Line+ 156 ch, 51 kWh), autoroute à 130 km/h réels."
+        }
+      ],
       "chargingDC_peak_kW": 100,
       "chargingDC_10_80_min": 30,
       "chargingDC_kWh_30min": 36,
@@ -401,7 +546,8 @@
   "lastUpdated": "2026-10-18",
   "sources": [
     "ds-fr",
-    "ev-database"
+    "ev-database",
+    "largus"
   ],
   "imageCredit": "Constructeur"
 }

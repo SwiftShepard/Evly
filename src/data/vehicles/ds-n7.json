@@ -96,7 +96,36 @@
       "power": 10
     }
   ],
-  "rangeTests": [],
+  "rangeTests": [
+    {
+      "sourceId": "largus",
+      "testDate": "2026-10",
+      "speed_kmh": null,
+      "range_km": 613,
+      "consumption_kWh_100km": 15.9,
+      "temperature_C": 18,
+      "wheelSize_inches": 19,
+      "tyreModel": "235/55 R19",
+      "protocol": "tested-other",
+      "videoUrl": null,
+      "url": "https://www.largus.fr/actualite-automobile/essai-ds-n7-e-tense-quelle-est-la-vraie-autonomie-de-la-ds7-electrique-40009710.html",
+      "notes": "Essai L'argus (Long Range 245 ch, 97,2 kWh), boucle routière de 141 km par 18 °C ; autonomie calculée sur les 97,2 kWh utiles."
+    },
+    {
+      "sourceId": "largus",
+      "testDate": "2026-10",
+      "speed_kmh": 130,
+      "range_km": 454,
+      "consumption_kWh_100km": 21.4,
+      "temperature_C": 18,
+      "wheelSize_inches": 19,
+      "tyreModel": "235/55 R19",
+      "protocol": "tested-other",
+      "videoUrl": null,
+      "url": "https://www.largus.fr/actualite-automobile/essai-ds-n7-e-tense-quelle-est-la-vraie-autonomie-de-la-ds7-electrique-40009710.html",
+      "notes": "Essai L'argus (Long Range 245 ch, 97,2 kWh), autoroute à 130 km/h réels par 18 °C."
+    }
+  ],
   "thousandKmChallenge": null,
   "length_mm": 4660,
   "width_mm": 1900,
@@ -341,7 +370,7 @@
       "monthlyLease_EUR": null,
       "leasingSocialEligible": false,
       "wltp_km": 540,
-      "wltp_consumption_kWh_100km": 16.0,
+      "wltp_consumption_kWh_100km": 16,
       "realRange": {
         "mixed_km": 393,
         "highway_130_km": 295,
@@ -666,7 +695,36 @@
         "winter_minus5_km": 369,
         "confidence": "estimated"
       },
-      "rangeTests": [],
+      "rangeTests": [
+        {
+          "sourceId": "largus",
+          "testDate": "2026-10",
+          "speed_kmh": null,
+          "range_km": 613,
+          "consumption_kWh_100km": 15.9,
+          "temperature_C": 18,
+          "wheelSize_inches": 19,
+          "tyreModel": "235/55 R19",
+          "protocol": "tested-other",
+          "videoUrl": null,
+          "url": "https://www.largus.fr/actualite-automobile/essai-ds-n7-e-tense-quelle-est-la-vraie-autonomie-de-la-ds7-electrique-40009710.html",
+          "notes": "Essai L'argus (Long Range 245 ch, 97,2 kWh), boucle routière de 141 km par 18 °C ; autonomie calculée sur les 97,2 kWh utiles."
+        },
+        {
+          "sourceId": "largus",
+          "testDate": "2026-10",
+          "speed_kmh": 130,
+          "range_km": 454,
+          "consumption_kWh_100km": 21.4,
+          "temperature_C": 18,
+          "wheelSize_inches": 19,
+          "tyreModel": "235/55 R19",
+          "protocol": "tested-other",
+          "videoUrl": null,
+          "url": "https://www.largus.fr/actualite-automobile/essai-ds-n7-e-tense-quelle-est-la-vraie-autonomie-de-la-ds7-electrique-40009710.html",
+          "notes": "Essai L'argus (Long Range 245 ch, 97,2 kWh), autoroute à 130 km/h réels par 18 °C."
+        }
+      ],
       "chargingDC_peak_kW": 160,
       "chargingDC_10_80_min": 32,
       "chargingDC_kWh_30min": 65,
@@ -741,7 +799,36 @@
         "winter_minus5_km": 367,
         "confidence": "estimated"
       },
-      "rangeTests": [],
+      "rangeTests": [
+        {
+          "sourceId": "largus",
+          "testDate": "2026-10",
+          "speed_kmh": null,
+          "range_km": 613,
+          "consumption_kWh_100km": 15.9,
+          "temperature_C": 18,
+          "wheelSize_inches": 19,
+          "tyreModel": "235/55 R19",
+          "protocol": "tested-other",
+          "videoUrl": null,
+          "url": "https://www.largus.fr/actualite-automobile/essai-ds-n7-e-tense-quelle-est-la-vraie-autonomie-de-la-ds7-electrique-40009710.html",
+          "notes": "Essai L'argus (Long Range 245 ch, 97,2 kWh), boucle routière de 141 km par 18 °C ; autonomie calculée sur les 97,2 kWh utiles."
+        },
+        {
+          "sourceId": "largus",
+          "testDate": "2026-10",
+          "speed_kmh": 130,
+          "range_km": 454,
+          "consumption_kWh_100km": 21.4,
+          "temperature_C": 18,
+          "wheelSize_inches": 19,
+          "tyreModel": "235/55 R19",
+          "protocol": "tested-other",
+          "videoUrl": null,
+          "url": "https://www.largus.fr/actualite-automobile/essai-ds-n7-e-tense-quelle-est-la-vraie-autonomie-de-la-ds7-electrique-40009710.html",
+          "notes": "Essai L'argus (Long Range 245 ch, 97,2 kWh), autoroute à 130 km/h réels par 18 °C."
+        }
+      ],
       "chargingDC_peak_kW": 160,
       "chargingDC_10_80_min": 32,
       "chargingDC_kWh_30min": 65,
@@ -808,7 +895,7 @@
       "monthlyLease_EUR": null,
       "leasingSocialEligible": false,
       "wltp_km": 707,
-      "wltp_consumption_kWh_100km": 17.0,
+      "wltp_consumption_kWh_100km": 17,
       "realRange": {
         "mixed_km": 515,
         "highway_130_km": 386,
@@ -816,7 +903,36 @@
         "winter_minus5_km": 352,
         "confidence": "estimated"
       },
-      "rangeTests": [],
+      "rangeTests": [
+        {
+          "sourceId": "largus",
+          "testDate": "2026-10",
+          "speed_kmh": null,
+          "range_km": 613,
+          "consumption_kWh_100km": 15.9,
+          "temperature_C": 18,
+          "wheelSize_inches": 19,
+          "tyreModel": "235/55 R19",
+          "protocol": "tested-other",
+          "videoUrl": null,
+          "url": "https://www.largus.fr/actualite-automobile/essai-ds-n7-e-tense-quelle-est-la-vraie-autonomie-de-la-ds7-electrique-40009710.html",
+          "notes": "Essai L'argus (Long Range 245 ch, 97,2 kWh), boucle routière de 141 km par 18 °C ; autonomie calculée sur les 97,2 kWh utiles."
+        },
+        {
+          "sourceId": "largus",
+          "testDate": "2026-10",
+          "speed_kmh": 130,
+          "range_km": 454,
+          "consumption_kWh_100km": 21.4,
+          "temperature_C": 18,
+          "wheelSize_inches": 19,
+          "tyreModel": "235/55 R19",
+          "protocol": "tested-other",
+          "videoUrl": null,
+          "url": "https://www.largus.fr/actualite-automobile/essai-ds-n7-e-tense-quelle-est-la-vraie-autonomie-de-la-ds7-electrique-40009710.html",
+          "notes": "Essai L'argus (Long Range 245 ch, 97,2 kWh), autoroute à 130 km/h réels par 18 °C."
+        }
+      ],
       "chargingDC_peak_kW": 160,
       "chargingDC_10_80_min": 32,
       "chargingDC_kWh_30min": 65,
@@ -891,7 +1007,36 @@
         "winter_minus5_km": 342,
         "confidence": "estimated"
       },
-      "rangeTests": [],
+      "rangeTests": [
+        {
+          "sourceId": "largus",
+          "testDate": "2026-10",
+          "speed_kmh": null,
+          "range_km": 613,
+          "consumption_kWh_100km": 15.9,
+          "temperature_C": 18,
+          "wheelSize_inches": 19,
+          "tyreModel": "235/55 R19",
+          "protocol": "tested-other",
+          "videoUrl": null,
+          "url": "https://www.largus.fr/actualite-automobile/essai-ds-n7-e-tense-quelle-est-la-vraie-autonomie-de-la-ds7-electrique-40009710.html",
+          "notes": "Essai L'argus (Long Range 245 ch, 97,2 kWh), boucle routière de 141 km par 18 °C ; autonomie calculée sur les 97,2 kWh utiles."
+        },
+        {
+          "sourceId": "largus",
+          "testDate": "2026-10",
+          "speed_kmh": 130,
+          "range_km": 454,
+          "consumption_kWh_100km": 21.4,
+          "temperature_C": 18,
+          "wheelSize_inches": 19,
+          "tyreModel": "235/55 R19",
+          "protocol": "tested-other",
+          "videoUrl": null,
+          "url": "https://www.largus.fr/actualite-automobile/essai-ds-n7-e-tense-quelle-est-la-vraie-autonomie-de-la-ds7-electrique-40009710.html",
+          "notes": "Essai L'argus (Long Range 245 ch, 97,2 kWh), autoroute à 130 km/h réels par 18 °C."
+        }
+      ],
       "chargingDC_peak_kW": 160,
       "chargingDC_10_80_min": 32,
       "chargingDC_kWh_30min": 65,
@@ -1147,7 +1292,8 @@
   "lastUpdated": "2026-10-18",
   "sources": [
     "ds-fr",
-    "ev-database"
+    "ev-database",
+    "largus"
   ],
   "imageCredit": "Constructeur"
 }

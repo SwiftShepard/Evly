@@ -236,9 +236,9 @@
       "wltp_km": 290,
       "wltp_consumption_kWh_100km": 32,
       "realRange": {
-        "mixed_km": 211,
+        "mixed_km": 210,
         "highway_130_km": 158,
-        "urban_km": 270,
+        "urban_km": 269,
         "winter_minus5_km": 134,
         "confidence": "estimated"
       },

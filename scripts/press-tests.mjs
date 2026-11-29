@@ -39,6 +39,25 @@ function supertest({ url, date, wheel, tyre, loopTemp, loop, speeds, version, ra
   ];
 }
 
+const kWh = (x) => String(x).replace(".", ",");
+
+/** Essai L'argus : boucle routière de 141 km, puis autoroute à 130 km/h réels (essai joint) */
+function largus({ url, date, version, capacity, route, highway, temp = null, wheel = null, tyre = null }) {
+  const base = { source: "largus", url, date, temp, wheel, tyre };
+  const weather = temp == null ? "" : ` par ${temp} °C`;
+  return [
+    t({ ...base, conso: route[0], range: route[1], notes: `Essai L'argus (${version}), boucle routière de 141 km${weather} ; autonomie calculée sur les ${kWh(capacity)} kWh utiles.` }),
+    t({ ...base, speed: 130, conso: highway[0], range: highway[1], notes: `Essai L'argus (${version}), autoroute à 130 km/h réels${weather}.` }),
+  ];
+}
+
+/** Essai ArenaEV : vitesses stabilisées à 60, 90 et 130 km/h, sans 120 km/h (essai joint) */
+function arenaev({ url, date, version, temp, speeds }) {
+  return speeds.map(([speed, conso, range]) =>
+    t({ source: "arenaev", url, date, speed, conso, range, temp, notes: `Essai ArenaEV (${version}), vitesse stabilisée.` })
+  );
+}
+
 export const PRESS_TESTS = {
   "renault-4": [{
     configs: ["evolution-52", "techno-52", "iconic-52"],
@@ -181,6 +200,111 @@ export const PRESS_TESTS = {
       ],
     },
   ],
+  "vw-id2": [{
+    // Batterie NMC de 52 kWh ; l'essai Nyland (même batterie) prime, ce Supertest est joint
+    configs: ["life-52-211", "style-52-211"],
+    derive: true,
+    capacity: 52,
+    tests: supertest({
+      url: "https://www.bevolt.com/fr-fr/automobile/essais-et-tests/supertests-electrique/343858-supertest-volkswagen-id-polo-52-kwh-les-consommations-et-autonomies-mesurees-un-record-de-sobriete/",
+      date: "2026-11", wheel: 19, tyre: "Hankook iOn Evo 225/40 R19", version: "Style 52 kWh",
+      loopTemp: 14, loop: [13.6, 380],
+      speeds: [[90, 13.3, null], [110, 16.4, null], [130, 20.4, null]],
+    }),
+  }],
+  "alpine-a290": [{
+    // Moteur 180 ch : la GT Performance et la GTS (220 ch, autres pneus) n'ont pas d'essai
+    configs: ["gt", "gt-collection"],
+    derive: false,
+    tests: largus({
+      url: "https://www.largus.fr/actualite-automobile/essai-alpine-a290-gt-180-ch-que-vaut-la-moins-chere-des-alpine-30039258.html",
+      date: "2025-03", version: "GT 180 ch", capacity: 52, temp: 17, wheel: 19, tyre: "Michelin Pilot Sport EV 225/40 R19",
+      route: [17.6, 296], highway: [27.3, 190],
+    }),
+  }],
+  "fiat-grande-panda": [{
+    // Essai britannique jusqu'à batterie vide : distance et efficience publiées en miles, converties
+    configs: ["pop-44", "icone-44", "la-prima-44"],
+    derive: false,
+    tests: [
+      t({ source: "auto-express", url: "https://www.autoexpress.co.uk/features/367456/electric-cars-driven-until-they-die-truth-about-ev-range", date: "2025-07", conso: 20.0, range: 216, temp: 20, notes: "Essai Auto Express (La Prima 44 kWh), conduite normale sur route et autoroute jusqu'à batterie vide par environ 20 °C : 134 miles parcourus à 3,1 miles/kWh, convertis en km et en kWh/100 km." }),
+    ],
+  }],
+  "byd-dolphin-surf": [{
+    // Comfort 156 ch seulement : la Boost a un moteur de 88 ch
+    configs: ["comfort"],
+    derive: false,
+    tests: [
+      t({ source: "auto-express", url: "https://www.autoexpress.co.uk/features/367456/electric-cars-driven-until-they-die-truth-about-ev-range", date: "2025-07", conso: 15.9, range: 270, temp: 20, notes: "Essai Auto Express (Comfort 43,2 kWh), conduite normale sur route et autoroute jusqu'à batterie vide par environ 20 °C : 168 miles parcourus à 3,9 miles/kWh, convertis en km et en kWh/100 km." }),
+    ],
+  }],
+  "peugeot-e-408": [{
+    configs: ["allure-58", "gt-58", "gt-exclusive-58"],
+    derive: false,
+    tests: largus({
+      url: "https://www.largus.fr/actualite-automobile/essai-peugeot-e-408-2025-quelle-est-l-autonomie-reelle-de-la-408-electrique-30042692.html",
+      date: "2025-07", version: "58,2 kWh, 210 ch", capacity: 58.2, wheel: 19, tyre: "225/50 R19",
+      route: [15, 389], highway: [20.2, 288],
+    }),
+  }],
+  "ds-n7": [{
+    // Long Range 245 ch, deux roues motrices : l'AWD 350 ch n'a pas d'essai
+    configs: ["n7-97", "pallas-97", "etoile-97", "la-premiere-97"],
+    derive: false,
+    tests: largus({
+      url: "https://www.largus.fr/actualite-automobile/essai-ds-n7-e-tense-quelle-est-la-vraie-autonomie-de-la-ds7-electrique-40009710.html",
+      date: "2026-10", version: "Long Range 245 ch, 97,2 kWh", capacity: 97.2, temp: 18, wheel: 19, tyre: "235/55 R19",
+      route: [15.9, 613], highway: [21.4, 454],
+    }),
+  }],
+  "ds-3": [{
+    // Batterie de 54 kWh (51 utiles) et moteur de 156 ch du restylage 2023, ceux de la fiche
+    configs: ["pallas", "performance-line", "maison-sarah-lavoine", "etoile"],
+    derive: false,
+    tests: largus({
+      url: "https://www.largus.fr/actualite-automobile/essai-ds3-e-tense-2023-plus-qu-un-restylage-pour-l-electrique-30024266.html",
+      date: "2023-01", version: "Performance Line+ 156 ch, 51 kWh", capacity: 51, wheel: 18,
+      route: [15.6, 328], highway: [24.6, 207],
+    }),
+  }],
+  "genesis-gv60": [{
+    // Premium 318 ch : la Pure (propulsion) et la Luxury (390 ch) n'ont pas d'essai
+    configs: ["premium-awd"],
+    derive: false,
+    tests: largus({
+      url: "https://www.largus.fr/actualite-automobile/essai-genesis-gv60-faut-il-craquer-pour-lovni-coreen-2198759.html",
+      date: "2026-06", version: "Premium AWD 318 ch", capacity: 80,
+      route: [17.6, 455], highway: [25.1, 319],
+    }),
+  }],
+  "cadillac-lyriq": [{
+    configs: ["luxury-awd", "sport-awd"],
+    derive: false,
+    tests: largus({
+      url: "https://www.largus.fr/actualite-automobile/essai-cadillac-lyriq-electrique-2024-la-tesla-des-renegats-30037319.html",
+      date: "2024-11", version: "Luxury AWD 528 ch", capacity: 100, wheel: 21, tyre: "275/45 R21",
+      route: [21.8, 458], highway: [31.7, 316],
+    }),
+  }],
+  "jeep-compass": [{
+    configs: ["altitude-73", "summit-73"],
+    derive: false,
+    tests: arenaev({
+      url: "https://www.arenaev.com/2026_jeep_compass_e_fwd_real_life_range_test-news-5762.php",
+      date: "2026-04", version: "Compass e FWD 73,7 kWh", temp: 7,
+      speeds: [[60, 10.9, 676], [90, 17.0, 434], [130, 25.8, 286]],
+    }),
+  }],
+  "alfa-romeo-junior": [{
+    // Veloce 280 ch seulement : les versions de 156 ch n'ont pas d'essai
+    configs: ["veloce"],
+    derive: false,
+    tests: arenaev({
+      url: "https://www.arenaev.com/alfa_romeo_junior_elettrica_veloce_real_world_range_test-news-4724.php",
+      date: "2025-05", version: "Junior Elettrica Veloce 280 ch", temp: 14,
+      speeds: [[60, 11.3, 449], [90, 16.1, 315], [130, 24.5, 207]],
+    }),
+  }],
 };
 
 /** Toutes les URL d'articles de la table (reconnaître ces essais dans les fiches) */

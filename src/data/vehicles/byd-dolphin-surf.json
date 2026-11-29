@@ -24,10 +24,10 @@
   "wltp_max_km": 330,
   "wltp_min_km": 300,
   "realRange": {
-    "mixed_km": 235,
-    "highway_130_km": 176,
-    "urban_km": 301,
-    "winter_minus5_km": 150,
+    "mixed_km": 233,
+    "highway_130_km": 175,
+    "urban_km": 298,
+    "winter_minus5_km": 148,
     "confidence": "estimated"
   },
   "consumption_mixed_kWh_per_100km": 14,
@@ -95,7 +95,22 @@
       "power": 3
     }
   ],
-  "rangeTests": [],
+  "rangeTests": [
+    {
+      "sourceId": "auto-express",
+      "testDate": "2025-07",
+      "speed_kmh": null,
+      "range_km": 270,
+      "consumption_kWh_100km": 15.9,
+      "temperature_C": 20,
+      "wheelSize_inches": null,
+      "tyreModel": null,
+      "protocol": "tested-other",
+      "videoUrl": null,
+      "url": "https://www.autoexpress.co.uk/features/367456/electric-cars-driven-until-they-die-truth-about-ev-range",
+      "notes": "Essai Auto Express (Comfort 43,2 kWh), conduite normale sur route et autoroute jusqu'à batterie vide par environ 20 °C : 168 miles parcourus à 3,9 miles/kWh, convertis en km et en kWh/100 km."
+    }
+  ],
   "thousandKmChallenge": null,
   "length_mm": 3990,
   "width_mm": 1720,
@@ -146,10 +161,10 @@
       "wltp_km": 330,
       "wltp_consumption_kWh_100km": 13.9,
       "realRange": {
-        "mixed_km": 235,
-        "highway_130_km": 176,
-        "urban_km": 301,
-        "winter_minus5_km": 150,
+        "mixed_km": 233,
+        "highway_130_km": 175,
+        "urban_km": 298,
+        "winter_minus5_km": 148,
         "confidence": "estimated"
       },
       "rangeTests": [],
@@ -199,13 +214,28 @@
       "wltp_km": 300,
       "wltp_consumption_kWh_100km": 14.4,
       "realRange": {
-        "mixed_km": 213,
-        "highway_130_km": 160,
-        "urban_km": 273,
-        "winter_minus5_km": 136,
+        "mixed_km": 212,
+        "highway_130_km": 159,
+        "urban_km": 271,
+        "winter_minus5_km": 135,
         "confidence": "estimated"
       },
-      "rangeTests": [],
+      "rangeTests": [
+        {
+          "sourceId": "auto-express",
+          "testDate": "2025-07",
+          "speed_kmh": null,
+          "range_km": 270,
+          "consumption_kWh_100km": 15.9,
+          "temperature_C": 20,
+          "wheelSize_inches": null,
+          "tyreModel": null,
+          "protocol": "tested-other",
+          "videoUrl": null,
+          "url": "https://www.autoexpress.co.uk/features/367456/electric-cars-driven-until-they-die-truth-about-ev-range",
+          "notes": "Essai Auto Express (Comfort 43,2 kWh), conduite normale sur route et autoroute jusqu'à batterie vide par environ 20 °C : 168 miles parcourus à 3,9 miles/kWh, convertis en km et en kWh/100 km."
+        }
+      ],
       "chargingDC_peak_kW": 85,
       "chargingDC_10_80_min": 30,
       "chargingDC_kWh_30min": 30,
@@ -282,7 +312,8 @@
     "constructeur",
     "automobile-propre",
     "nyland",
-    "la-chaine-ev"
+    "la-chaine-ev",
+    "auto-express"
   ],
   "imageCredit": "Constructeur"
 }

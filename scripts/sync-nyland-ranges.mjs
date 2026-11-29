@@ -94,6 +94,7 @@ const MAPPING = {
   "leapmotor-b10": [{ car: "Leapmotor B10", configs: ["design"] }],
   // "leapmotor-c10" : Nyland a testé la C10 69,9 kWh, remplacée par la 81,9 kWh (millésime 2027)
   "mazda-6e": [{ car: "Mazda 6e Standard Range", configs: ["takumi-69", "takumi-plus-69"] }],
+  "mazda-cx-6e": [{ car: "Mazda CX-6e 78 kWh", configs: ["takumi", "takumi-plus"] }],
   "mercedes-cla": [{ car: "Mercedes CLA 350 4Matic", configs: ["350-4matic-amg"] }],
   "mercedes-classe-g": [{ car: "Mercedes G580", configs: ["580-edition-one"] }],
   "mercedes-eqe": [
@@ -178,6 +179,8 @@ const MAPPING = {
     { car: "VW ID Buzz 82 kWh", configs: ["5-places"] },
     { car: "VW ID Buzz LWB GTX", configs: ["gtx-awd"] },
   ],
+  // ID. Polo : Nyland n'a roulé que la batterie NMC de 52 kWh utiles (pas la LFP de 37 kWh)
+  "vw-id2": [{ car: "VW ID Polo", configs: ["life-52-211", "style-52-211"] }],
   "vw-id3": [
     { car: "2025 VW ID3 Pure 55 kWh", configs: ["trend-50", "life-50"] },
     { car: "VW ID3 Pro 62 kWh facelift", configs: ["life-58", "style-58"] },

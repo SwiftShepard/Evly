@@ -62,6 +62,16 @@ export const SOURCES: Record<string, Source> = {
     protocolUrl: null,
     trustLevel: "high",
   },
+  "auto-express": {
+    id: "auto-express",
+    name: "Auto Express",
+    type: "magazine",
+    url: "https://www.autoexpress.co.uk",
+    description:
+      "Magazine automobile britannique. Essais comparatifs sur route ouverte, dont des essais d'autonomie roulés jusqu'à batterie vide en conduite normale : distance parcourue et efficience calculée, sans vitesses stabilisées.",
+    protocolUrl: null,
+    trustLevel: "medium",
+  },
   "insideevs-de": {
     id: "insideevs-de",
     name: "InsideEVs Allemagne",

@@ -26,7 +26,7 @@
   "realRange": {
     "mixed_km": 491,
     "highway_130_km": 368,
-    "urban_km": 629,
+    "urban_km": 628,
     "winter_minus5_km": 336,
     "confidence": "estimated"
   },
@@ -75,7 +75,50 @@
       "power": 10
     }
   ],
-  "rangeTests": [],
+  "rangeTests": [
+    {
+      "sourceId": "arenaev",
+      "testDate": "2026-04",
+      "speed_kmh": 60,
+      "range_km": 676,
+      "consumption_kWh_100km": 10.9,
+      "temperature_C": 7,
+      "wheelSize_inches": null,
+      "tyreModel": null,
+      "protocol": "tested-other",
+      "videoUrl": null,
+      "url": "https://www.arenaev.com/2026_jeep_compass_e_fwd_real_life_range_test-news-5762.php",
+      "notes": "Essai ArenaEV (Compass e FWD 73,7 kWh), vitesse stabilisée."
+    },
+    {
+      "sourceId": "arenaev",
+      "testDate": "2026-04",
+      "speed_kmh": 90,
+      "range_km": 434,
+      "consumption_kWh_100km": 17,
+      "temperature_C": 7,
+      "wheelSize_inches": null,
+      "tyreModel": null,
+      "protocol": "tested-other",
+      "videoUrl": null,
+      "url": "https://www.arenaev.com/2026_jeep_compass_e_fwd_real_life_range_test-news-5762.php",
+      "notes": "Essai ArenaEV (Compass e FWD 73,7 kWh), vitesse stabilisée."
+    },
+    {
+      "sourceId": "arenaev",
+      "testDate": "2026-04",
+      "speed_kmh": 130,
+      "range_km": 286,
+      "consumption_kWh_100km": 25.8,
+      "temperature_C": 7,
+      "wheelSize_inches": null,
+      "tyreModel": null,
+      "protocol": "tested-other",
+      "videoUrl": null,
+      "url": "https://www.arenaev.com/2026_jeep_compass_e_fwd_real_life_range_test-news-5762.php",
+      "notes": "Essai ArenaEV (Compass e FWD 73,7 kWh), vitesse stabilisée."
+    }
+  ],
   "thousandKmChallenge": null,
   "length_mm": 4550,
   "width_mm": 1890,
@@ -160,7 +203,50 @@
         "winter_minus5_km": 249,
         "confidence": "estimated"
       },
-      "rangeTests": [],
+      "rangeTests": [
+        {
+          "sourceId": "arenaev",
+          "testDate": "2026-04",
+          "speed_kmh": 60,
+          "range_km": 676,
+          "consumption_kWh_100km": 10.9,
+          "temperature_C": 7,
+          "wheelSize_inches": null,
+          "tyreModel": null,
+          "protocol": "tested-other",
+          "videoUrl": null,
+          "url": "https://www.arenaev.com/2026_jeep_compass_e_fwd_real_life_range_test-news-5762.php",
+          "notes": "Essai ArenaEV (Compass e FWD 73,7 kWh), vitesse stabilisée."
+        },
+        {
+          "sourceId": "arenaev",
+          "testDate": "2026-04",
+          "speed_kmh": 90,
+          "range_km": 434,
+          "consumption_kWh_100km": 17,
+          "temperature_C": 7,
+          "wheelSize_inches": null,
+          "tyreModel": null,
+          "protocol": "tested-other",
+          "videoUrl": null,
+          "url": "https://www.arenaev.com/2026_jeep_compass_e_fwd_real_life_range_test-news-5762.php",
+          "notes": "Essai ArenaEV (Compass e FWD 73,7 kWh), vitesse stabilisée."
+        },
+        {
+          "sourceId": "arenaev",
+          "testDate": "2026-04",
+          "speed_kmh": 130,
+          "range_km": 286,
+          "consumption_kWh_100km": 25.8,
+          "temperature_C": 7,
+          "wheelSize_inches": null,
+          "tyreModel": null,
+          "protocol": "tested-other",
+          "videoUrl": null,
+          "url": "https://www.arenaev.com/2026_jeep_compass_e_fwd_real_life_range_test-news-5762.php",
+          "notes": "Essai ArenaEV (Compass e FWD 73,7 kWh), vitesse stabilisée."
+        }
+      ],
       "chargingDC_peak_kW": 160,
       "chargingDC_10_80_min": 30,
       "chargingDC_kWh_30min": 50,
@@ -213,7 +299,50 @@
         "winter_minus5_km": 249,
         "confidence": "estimated"
       },
-      "rangeTests": [],
+      "rangeTests": [
+        {
+          "sourceId": "arenaev",
+          "testDate": "2026-04",
+          "speed_kmh": 60,
+          "range_km": 676,
+          "consumption_kWh_100km": 10.9,
+          "temperature_C": 7,
+          "wheelSize_inches": null,
+          "tyreModel": null,
+          "protocol": "tested-other",
+          "videoUrl": null,
+          "url": "https://www.arenaev.com/2026_jeep_compass_e_fwd_real_life_range_test-news-5762.php",
+          "notes": "Essai ArenaEV (Compass e FWD 73,7 kWh), vitesse stabilisée."
+        },
+        {
+          "sourceId": "arenaev",
+          "testDate": "2026-04",
+          "speed_kmh": 90,
+          "range_km": 434,
+          "consumption_kWh_100km": 17,
+          "temperature_C": 7,
+          "wheelSize_inches": null,
+          "tyreModel": null,
+          "protocol": "tested-other",
+          "videoUrl": null,
+          "url": "https://www.arenaev.com/2026_jeep_compass_e_fwd_real_life_range_test-news-5762.php",
+          "notes": "Essai ArenaEV (Compass e FWD 73,7 kWh), vitesse stabilisée."
+        },
+        {
+          "sourceId": "arenaev",
+          "testDate": "2026-04",
+          "speed_kmh": 130,
+          "range_km": 286,
+          "consumption_kWh_100km": 25.8,
+          "temperature_C": 7,
+          "wheelSize_inches": null,
+          "tyreModel": null,
+          "protocol": "tested-other",
+          "videoUrl": null,
+          "url": "https://www.arenaev.com/2026_jeep_compass_e_fwd_real_life_range_test-news-5762.php",
+          "notes": "Essai ArenaEV (Compass e FWD 73,7 kWh), vitesse stabilisée."
+        }
+      ],
       "chargingDC_peak_kW": 160,
       "chargingDC_10_80_min": 30,
       "chargingDC_kWh_30min": 50,
@@ -262,7 +391,7 @@
       "realRange": {
         "mixed_km": 491,
         "highway_130_km": 368,
-        "urban_km": 629,
+        "urban_km": 628,
         "winter_minus5_km": 336,
         "confidence": "estimated"
       },
@@ -315,7 +444,7 @@
       "realRange": {
         "mixed_km": 491,
         "highway_130_km": 368,
-        "urban_km": 629,
+        "urban_km": 628,
         "winter_minus5_km": 336,
         "confidence": "estimated"
       },
@@ -394,7 +523,8 @@
   "lastUpdated": "2026-10-08",
   "sources": [
     "nyland",
-    "la-chaine-ev"
+    "la-chaine-ev",
+    "arenaev"
   ],
   "imageCredit": "Constructeur"
 }

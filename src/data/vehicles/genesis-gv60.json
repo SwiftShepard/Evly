@@ -26,7 +26,7 @@
   "realRange": {
     "mixed_km": 409,
     "highway_130_km": 307,
-    "urban_km": 524,
+    "urban_km": 523,
     "winter_minus5_km": 280,
     "confidence": "estimated"
   },
@@ -79,7 +79,36 @@
       "power": 10
     }
   ],
-  "rangeTests": [],
+  "rangeTests": [
+    {
+      "sourceId": "largus",
+      "testDate": "2026-06",
+      "speed_kmh": null,
+      "range_km": 455,
+      "consumption_kWh_100km": 17.6,
+      "temperature_C": null,
+      "wheelSize_inches": null,
+      "tyreModel": null,
+      "protocol": "tested-other",
+      "videoUrl": null,
+      "url": "https://www.largus.fr/actualite-automobile/essai-genesis-gv60-faut-il-craquer-pour-lovni-coreen-2198759.html",
+      "notes": "Essai L'argus (Premium AWD 318 ch), boucle routière de 141 km ; autonomie calculée sur les 80 kWh utiles."
+    },
+    {
+      "sourceId": "largus",
+      "testDate": "2026-06",
+      "speed_kmh": 130,
+      "range_km": 319,
+      "consumption_kWh_100km": 25.1,
+      "temperature_C": null,
+      "wheelSize_inches": null,
+      "tyreModel": null,
+      "protocol": "tested-other",
+      "videoUrl": null,
+      "url": "https://www.largus.fr/actualite-automobile/essai-genesis-gv60-faut-il-craquer-pour-lovni-coreen-2198759.html",
+      "notes": "Essai L'argus (Premium AWD 318 ch), autoroute à 130 km/h réels."
+    }
+  ],
   "thousandKmChallenge": null,
   "length_mm": 4515,
   "width_mm": 1890,
@@ -143,7 +172,7 @@
       "realRange": {
         "mixed_km": 409,
         "highway_130_km": 307,
-        "urban_km": 524,
+        "urban_km": 523,
         "winter_minus5_km": 280,
         "confidence": "estimated"
       },
@@ -200,11 +229,40 @@
       "realRange": {
         "mixed_km": 373,
         "highway_130_km": 280,
-        "urban_km": 478,
+        "urban_km": 477,
         "winter_minus5_km": 255,
         "confidence": "estimated"
       },
-      "rangeTests": [],
+      "rangeTests": [
+        {
+          "sourceId": "largus",
+          "testDate": "2026-06",
+          "speed_kmh": null,
+          "range_km": 455,
+          "consumption_kWh_100km": 17.6,
+          "temperature_C": null,
+          "wheelSize_inches": null,
+          "tyreModel": null,
+          "protocol": "tested-other",
+          "videoUrl": null,
+          "url": "https://www.largus.fr/actualite-automobile/essai-genesis-gv60-faut-il-craquer-pour-lovni-coreen-2198759.html",
+          "notes": "Essai L'argus (Premium AWD 318 ch), boucle routière de 141 km ; autonomie calculée sur les 80 kWh utiles."
+        },
+        {
+          "sourceId": "largus",
+          "testDate": "2026-06",
+          "speed_kmh": 130,
+          "range_km": 319,
+          "consumption_kWh_100km": 25.1,
+          "temperature_C": null,
+          "wheelSize_inches": null,
+          "tyreModel": null,
+          "protocol": "tested-other",
+          "videoUrl": null,
+          "url": "https://www.largus.fr/actualite-automobile/essai-genesis-gv60-faut-il-craquer-pour-lovni-coreen-2198759.html",
+          "notes": "Essai L'argus (Premium AWD 318 ch), autoroute à 130 km/h réels."
+        }
+      ],
       "chargingDC_peak_kW": 260,
       "chargingDC_10_80_min": 18,
       "chargingDC_kWh_30min": 60,
@@ -340,7 +398,8 @@
   "lastUpdated": "2026-10-08",
   "sources": [
     "genesis-fr",
-    "evkx"
+    "evkx",
+    "largus"
   ],
   "imageCredit": "Constructeur"
 }
