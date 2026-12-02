@@ -8,6 +8,7 @@ import fs from 'node:fs/promises';
 import fsSync from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { updatedOnFor } from './src/lib/dataUpdates.ts';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const vehiclesDir = path.join(__dirname, 'src/data/vehicles');
@@ -83,7 +84,7 @@ const adminApiPlugin = {
   },
 };
 
-/* ── Dates de mise à jour pour le sitemap (lues dans les fiches) ── */
+/* ── Dates de mise à jour pour le sitemap : même règle que les pages (lib/dataUpdates, git + lastUpdated) ── */
 /** @param {string} brand */
 const toBrandSlug = (brand) =>
   brand.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
@@ -93,9 +94,10 @@ for (const file of fsSync.readdirSync(vehiclesDir).filter((f) => f.endsWith('.js
   try {
     const data = JSON.parse(fsSync.readFileSync(path.join(vehiclesDir, file), 'utf8'));
     if (!data.lastUpdated) continue;
-    vehicleDates.set(data.slug, data.lastUpdated);
+    const updated = updatedOnFor(data.slug, data.lastUpdated);
+    vehicleDates.set(data.slug, updated);
     const brand = toBrandSlug(data.brand);
-    if (!brandDates.has(brand) || brandDates.get(brand) < data.lastUpdated) brandDates.set(brand, data.lastUpdated);
+    if (!brandDates.has(brand) || brandDates.get(brand) < updated) brandDates.set(brand, updated);
   } catch {
     // Fiche invalide : le build Zod le signalera
   }

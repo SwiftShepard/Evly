@@ -2,6 +2,7 @@ import type { Vehicle } from "@/data/schemas";
 import { formatNumber, formatPrice } from "@/lib/format";
 import { CEE_PRICE_CAP_EUR, isVehicleEligibleCEE, primeFor } from "@/lib/cee";
 import { isMeasured } from "@/lib/confidence";
+import { ICE_TWINS } from "@/data/iceTwins";
 
 /**
  * SEO des fiches véhicules : noms recherchés, titres, descriptions et textes
@@ -92,6 +93,22 @@ const EV_NAME_MARKER =
 
 function needsElectricSuffix(v: Vehicle): boolean {
   return !EV_NAME_MARKER.test(getVehicleName(v));
+}
+
+/** Modèles vendus aussi en thermique sous le même nom (data/iceTwins) : on cherche « 208 électrique » */
+const SAME_NAME_AS_ICE = new Set(ICE_TWINS.filter((t) => t.sameModel).map((t) => t.ev));
+
+/**
+ * Nom du modèle tel qu'on le tape dans Google, pour le titre et la description (le H1 garde le nom
+ * officiel). Search Console, 3 mois au 02/12/2026 : « corsa électrique », « twingo électrique »,
+ * « renault 5 électrique », « 208 électrique »… jamais « Corsa Electric » ni « Twingo E-Tech ».
+ * « Electric » est anglais, « E-Tech » désigne aussi les hybrides Renault : tous deux deviennent
+ * « électrique » ; un modèle aussi vendu en thermique sous son nom reçoit « électrique ».
+ */
+export function getSearchName(v: Vehicle): string {
+  const name = getVehicleName(v);
+  if (/\s(?:Electric|E-Tech)$/i.test(name)) return name.replace(/\s(?:Electric|E-Tech)$/i, " électrique");
+  return needsElectricSuffix(v) || SAME_NAME_AS_ICE.has(v.slug) ? `${name} électrique` : name;
 }
 
 /* ── Grammaire ────────────────────────────────────────────────────────── */
@@ -305,21 +322,21 @@ const TITLE_MAX = 60;
 /** Balise <title> : nom recherché d'abord, puis les intentions (prix, autonomie, avis). */
 export function getVehicleTitle(v: Vehicle): string {
   const name = getVehicleName(v);
-  const elec = needsElectricSuffix(v) ? " électrique" : "";
+  const search = getSearchName(v);
   const status = getMarketStatus(v);
   const year = status === "discontinued" ? "" : ` (${SEO_YEAR})`;
   const candidates =
     status === "upcoming"
       ? [
-          `${name}${elec} : prix, autonomie et sortie en France`,
+          `${search} : prix, autonomie et sortie en France`,
           `${name} : prix, autonomie et sortie en France`,
           `${name} : prix et autonomie`,
         ]
       : [
-          `${name}${elec} : prix, autonomie réelle et avis${year}`,
-          `${name}${elec} : prix, autonomie réelle et avis`,
-          `${name}${elec} : prix et autonomie réelle${year}`,
-          `${name}${elec} : prix et autonomie réelle`,
+          `${search} : prix, autonomie réelle et avis${year}`,
+          `${search} : prix, autonomie réelle et avis`,
+          `${search} : prix et autonomie réelle${year}`,
+          `${search} : prix et autonomie réelle`,
           `${name} : prix et autonomie réelle`,
         ];
   return candidates.find((t) => t.length <= TITLE_MAX) ?? name;
@@ -349,7 +366,6 @@ export function fitDescription(sentences: string[], max = DESC_MAX): string {
 /** Meta description : les chiffres qu'on cherche (prix, autonomie réelle, recharge), sans promesse fausse. */
 export function getVehicleDescription(v: Vehicle): string {
   const f = getVehicleSeoFacts(v);
-  const elec = needsElectricSuffix(v) ? " électrique" : "";
   const status = getMarketStatus(v);
   const range = `${f.rangeBest} km d'autonomie réelle ${f.rangeBestMeasured ? "mesurée" : "estimée"}`;
   const price =
@@ -367,7 +383,7 @@ export function getVehicleDescription(v: Vehicle): string {
     status !== "discontinued" && status !== "upcoming" && !/fourgon|utilitaire/i.test(v.bodyType) &&
     f.priceMin != null && f.priceMin > CEE_PRICE_CAP_EUR;
 
-  const head = `${f.name}${elec} : `;
+  const head = `${getSearchName(v)} : `;
   const facts = [price, range, charge].filter(Boolean).join(", ");
   const tails = [
     leasing && aided ? `. ${aided.charAt(0).toUpperCase()}${aided.slice(1)}, leasing social dès ${f.leasingMin} €/mois.` : null,

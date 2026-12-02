@@ -663,26 +663,31 @@ const configSubtitle = (label: string) => {
                   {/*
                     Un seul vrai <h1> (configuration affichée par défaut) : les autres configurations,
                     masquées, portent un titre ARIA. Le logo est dans le titre, son alt donne la marque :
-                    le titre se lit « Renault 5 E-Tech ».
+                    le titre se lit « Renault 5 E-Tech ». La version (« Five · 36,5 kWh ») reste hors du
+                    titre : Google reprenait le H1 entier comme titre de résultat (« Leapmotor B10 Design
+                    ProMax · 67,1 kWh ») et voyait une page de version, pas celle du modèle. Le -mt-2
+                    annule l'écart du conteneur : la version reste collée au modèle, comme avant.
                   */}
                   {(() => {
                     const { Tag: Heading, attrs: headingAttrs } = headingFor(index);
                     return (
-                      <Heading class="flex flex-col gap-2" {...headingAttrs}>
-                        {BrandLogo ? (
-                          <span class="h-5 md:h-6 fade-rise fade-rise-delay-1 flex items-start">
-                            <img src={typeof BrandLogo === 'string' ? BrandLogo : BrandLogo.src} alt={vehicle.brand} class="h-full w-auto object-contain brand-logo" />
-                          </span>
-                        ) : (
-                          <span class="font-mono text-xs md:text-sm text-[var(--color-text-muted)] fade-rise fade-rise-delay-1">{vehicle.brand}</span>
-                        )}
-                        <span class="display-1 block fade-rise fade-rise-delay-1">
-                          {vehicle.model}
+                      <div class="flex flex-col gap-2">
+                        <Heading class="flex flex-col gap-2" {...headingAttrs}>
+                          {BrandLogo ? (
+                            <span class="h-5 md:h-6 fade-rise fade-rise-delay-1 flex items-start">
+                              <img src={typeof BrandLogo === 'string' ? BrandLogo : BrandLogo.src} alt={vehicle.brand} class="h-full w-auto object-contain brand-logo" />
+                            </span>
+                          ) : (
+                            <span class="font-mono text-xs md:text-sm text-[var(--color-text-muted)] fade-rise fade-rise-delay-1">{vehicle.brand}</span>
+                          )}
+                          <span class="display-1 block fade-rise fade-rise-delay-1">{vehicle.model}</span>
+                        </Heading>
+                        <p class="display-1 block -mt-2 fade-rise fade-rise-delay-1">
                           <span class="block text-[var(--color-text-muted)] mt-1 text-[0.5em] tracking-[-0.01em] font-medium">
                             {configSubtitle(cv.config.label)}
                           </span>
-                        </span>
-                      </Heading>
+                        </p>
+                      </div>
                     );
                   })()}
 
@@ -943,7 +948,7 @@ const configSubtitle = (label: string) => {
       <!-- ═══ 3. Autonomie ═══ -->
       <section id="autonomie" class="vehicle-section" aria-labelledby="autonomie-title">
         <header class="vehicle-section-head">
-          <h2 id="autonomie-title" class="vehicle-section-title">Autonomie</h2>
+          <h2 id="autonomie-title" class="vehicle-section-title">Autonomie réelle <span class="vehicle-section-of">{deVehicle}</span></h2>
           <p class="vehicle-section-sub">Selon l'usage, la saison et l'usure de la batterie.</p>
         </header>
 
@@ -1003,7 +1008,7 @@ const configSubtitle = (label: string) => {
       <!-- ═══ 4. Recharge ═══ -->
       <section id="recharge" class="vehicle-section" aria-labelledby="recharge-title">
         <header class="vehicle-section-head">
-          <h2 id="recharge-title" class="vehicle-section-title">Recharge</h2>
+          <h2 id="recharge-title" class="vehicle-section-title">Recharge <span class="vehicle-section-of">{deVehicle}</span></h2>
           <p class="vehicle-section-sub">Sur la route et à la maison.</p>
         </header>
         <BentoGrid>
@@ -1156,7 +1161,7 @@ const configSubtitle = (label: string) => {
       <!-- ═══ 5. Prix & aides ═══ -->
       <section id="prix" class="vehicle-section" aria-labelledby="prix-title">
         <header class="vehicle-section-head">
-          <h2 id="prix-title" class="vehicle-section-title">Prix & aides</h2>
+          <h2 id="prix-title" class="vehicle-section-title">Prix & aides <span class="vehicle-section-of">{deVehicle}</span></h2>
           <p class="vehicle-section-sub">Du prix catalogue à ce que vous paierez vraiment.</p>
         </header>
 
@@ -1270,7 +1275,7 @@ const configSubtitle = (label: string) => {
       <!-- ═══ 6. Fiche technique ═══ -->
       <section id="fiche-technique" class="vehicle-section" aria-labelledby="fiche-technique-title">
         <header class="vehicle-section-head">
-          <h2 id="fiche-technique-title" class="vehicle-section-title">Fiche technique</h2>
+          <h2 id="fiche-technique-title" class="vehicle-section-title">Fiche technique <span class="vehicle-section-of">{deVehicle}</span></h2>
           <p class="vehicle-section-sub">Toutes les caractéristiques de la configuration choisie.</p>
         </header>
         <BentoGrid>
@@ -2094,12 +2099,14 @@ const configSubtitle = (label: string) => {
   @media (min-width: 768px) {
     .vehicle-section-head {
       flex-direction: row;
+      flex-wrap: wrap;
       align-items: baseline;
-      gap: 1rem;
+      gap: 0.125rem 1rem;
     }
   }
+  /* Titre nommant le modèle : il garde sa ligne, le sous-titre passe dessous s'il manque de place */
   .vehicle-section-title {
-    flex-shrink: 0;
+    min-width: 0;
     font-family: var(--font-display);
     font-size: clamp(1.375rem, 2.2vw, 1.75rem);
     font-weight: 600;
@@ -2117,6 +2124,11 @@ const configSubtitle = (label: string) => {
   .util-lead { font-size: 0.9375rem; line-height: 1.55; color: var(--color-text-muted); max-width: 75ch; }
   .util-twins { margin: 0.75rem 0; display: flex; flex-direction: column; gap: 0.5rem; font-size: 0.9375rem; line-height: 1.5; color: var(--color-text-muted); max-width: 75ch; }
   .util-twins a { font-weight: 600; color: var(--color-accent); text-decoration: underline; text-underline-offset: 2px; }
+  /* Le modèle nommé dans le titre de section (requêtes « X autonomie réelle », « prix X ») : en retrait */
+  .vehicle-section-of {
+    font-weight: 500;
+    color: var(--color-text-muted);
+  }
   .vehicle-section-sub {
     font-size: 0.875rem;
     line-height: 1.5;

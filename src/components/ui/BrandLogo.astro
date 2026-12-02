@@ -39,10 +39,13 @@ for (const [path, content] of Object.entries(logoModules)) {
     // Strip XML declarations and comments before the <svg> tag. Titre et description aussi :
     // le logo est décoratif, et les fichiers gardent le nom de leur auteur (« FIAT-LOGO »,
     // « logo_en ») que les robots liraient sur chaque page
+    // Métadonnées d'éditeur (Inkscape, RDF) aussi : invisibles, mais leur texte (« image/svg+xml »)
+    // se retrouvait dans l'ancre des liens vers les fiches
     let raw = content
       .replace(/<\?xml[^?]*\?>\s*/gi, "")
       .replace(/<!--[\s\S]*?-->\s*/g, "")
-      .replace(/<(title|desc)\b[^>]*>[\s\S]*?<\/\1>\s*/gi, "");
+      .replace(/<(title|desc|metadata)\b[^>]*>[\s\S]*?<\/\1>\s*/gi, "")
+      .replace(/<sodipodi:namedview\b[^>]*?(?:\/>|>[\s\S]*?<\/sodipodi:namedview>)\s*/gi, "");
     // Strip any fixed width/height on the <svg> root, inject our class
     patchedSvg = raw.replace(/<svg([^>]*)>/i, (_m, attrs: string) => {
       const cleaned = attrs
