@@ -241,6 +241,11 @@
       "label": "Prime CEE",
       "amount_EUR": 3620,
       "conditions": "Coup de pouce CEE (règles du 1er septembre 2026) : montant selon le revenu fiscal du foyer, pour la version N°8 230 ch, seule sous le plafond de 47 000 €."
+    },
+    {
+      "label": "Majoration Batterie Européenne",
+      "amount_EUR": 2000,
+      "conditions": "Surbonification « production européenne » pour 1 des 2 versions homologuées (codes TVV) de la liste ADEME du 24 novembre 2026 : à confirmer selon la version."
     }
   ],
   "configurations": [
@@ -1085,7 +1090,8 @@
   "sources": [
     "ds-fr",
     "ev-database",
-    "automobile-propre"
+    "automobile-propre",
+    "ademe-ecoscore"
   ],
   "imageCredit": "Constructeur"
 }

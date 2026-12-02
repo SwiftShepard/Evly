@@ -152,6 +152,16 @@ export const SOURCES: Record<string, Source> = {
     protocolUrl: null,
     trustLevel: "high",
   },
+  "ademe-ecoscore": {
+    id: "ademe-ecoscore",
+    name: "ADEME, liste de l'éco-score",
+    type: "regulatory",
+    url: "https://data.ademe.fr/datasets/bonus-ecologique-score-environnemental",
+    description:
+      "Liste officielle des versions (code TVV) qui atteignent le score environnemental et ouvrent droit au coup de pouce CEE, avec leur période d'éligibilité et la surbonification « production européenne ». Licence Ouverte.",
+    protocolUrl: null,
+    trustLevel: "high",
+  },
   "la-chaine-ev": {
     id: "la-chaine-ev",
     name: "La Chaîne EV",

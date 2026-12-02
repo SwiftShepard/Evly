@@ -139,6 +139,11 @@ export function isVehicleEligibleCEE(vehicle: Vehicle, price: number | null): bo
   const actualPrice = price ?? (validTrimPrices.length > 0 ? Math.min(...validTrimPrices) : 0);
   if (actualPrice > CEE_PRICE_CAP_EUR) return false;
 
+  // Version sortie de la liste ADEME alors que le modèle y reste, retrouvée par son prix (propre,
+  // contrôlé par le schéma). Les résumés par modèle partent de la version la moins chère : si elle
+  // est exclue, ils n'affichent pas de prime (cas de l'Inster).
+  if (vehicle.configurations.some((c) => c.ceeEligible === false && c.price_EUR === actualPrice)) return false;
+
   // Poids < 2,4 tonnes
   if (vehicle.mass_kg && vehicle.mass_kg >= CEE_WEIGHT_CAP_KG) return false;
 

@@ -229,7 +229,13 @@
   ],
   "leasingSocialEligible": true,
   "leasingSocial_EUR_per_month": 139,
-  "availableAids": [],
+  "availableAids": [
+    {
+      "label": "Prime CEE",
+      "amount_EUR": 3620,
+      "conditions": "Coup de pouce CEE (règles du 1er septembre 2026) : depuis le 24 novembre 2026, seule la version 42 kWh Intuitive reste sur la liste ADEME de l'éco-score ; montant selon le revenu fiscal du foyer."
+    }
+  ],
   "configurations": [
     {
       "id": "hyundai-inster-inster-42",
@@ -242,6 +248,7 @@
       "price_EUR": 25350,
       "monthlyLease_EUR": 139,
       "leasingSocialEligible": true,
+      "ceeEligible": false,
       "wltp_km": 327,
       "wltp_consumption_kWh_100km": 15.3,
       "realRange": {
@@ -342,6 +349,7 @@
       "price_EUR": 28600,
       "monthlyLease_EUR": 119,
       "leasingSocialEligible": false,
+      "ceeEligible": false,
       "wltp_km": 370,
       "wltp_consumption_kWh_100km": 15.1,
       "realRange": {
@@ -472,6 +480,7 @@
       "price_EUR": 29600,
       "monthlyLease_EUR": 129,
       "leasingSocialEligible": false,
+      "ceeEligible": false,
       "wltp_km": 355,
       "wltp_consumption_kWh_100km": 15.5,
       "realRange": {
@@ -602,6 +611,7 @@
       "price_EUR": 30800,
       "monthlyLease_EUR": null,
       "leasingSocialEligible": false,
+      "ceeEligible": false,
       "wltp_km": 350,
       "wltp_consumption_kWh_100km": 15.7,
       "realRange": {
@@ -732,6 +742,7 @@
       "price_EUR": 32300,
       "monthlyLease_EUR": null,
       "leasingSocialEligible": false,
+      "ceeEligible": false,
       "wltp_km": 350,
       "wltp_consumption_kWh_100km": 15.7,
       "realRange": {
@@ -893,7 +904,8 @@
   "sources": [
     "nyland",
     "la-chaine-ev",
-    "ev-database"
+    "ev-database",
+    "ademe-ecoscore"
   ],
   "imageCredit": "Constructeur"
 }

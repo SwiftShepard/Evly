@@ -167,6 +167,12 @@ const VehicleConfigurationSchema = z.object({
   price_EUR: z.number().int().positive().nullable(), // null = prix non encore communiqué
   monthlyLease_EUR: z.number().int().nonnegative().nullable(),
   leasingSocialEligible: z.boolean(),
+  /**
+   * false : version absente de la liste ADEME de l'éco-score alors que d'autres versions du modèle
+   * y sont (Inster : seule la 42 kWh Intuitive reste au 24 novembre 2026). Absent : la version suit
+   * le modèle (`availableAids`). lib/cee la retrouve par son prix, qui doit donc lui être propre.
+   */
+  ceeEligible: z.literal(false).optional(),
 
   // Autonomie pour cette configuration spécifique
   wltp_km: z.number().int().positive().nullable(),
@@ -304,6 +310,18 @@ export const VehicleSchema = z.object({
           message: `Point SoC ${pt.soc}% affiche ${pt.power} kW mais le pic DC déclaré est ${v.chargingDC.peakPower_kW} kW, incohérence de données.`,
         });
       }
+    }
+  }
+
+  // Version hors éco-score : lib/cee la retrouve par son prix, qu'aucune version éligible ne doit partager
+  for (const c of v.configurations ?? []) {
+    if (c.ceeEligible !== false) continue;
+    if (c.price_EUR === null || v.configurations.some((o) => o.ceeEligible !== false && o.price_EUR === c.price_EUR)) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        path: ["configurations"],
+        message: `${c.id} : une version hors éco-score (ceeEligible: false) doit avoir un prix connu et propre, aucune version éligible ne coûtant ${c.price_EUR} €.`,
+      });
     }
   }
 

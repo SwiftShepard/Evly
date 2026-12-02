@@ -5,8 +5,8 @@
   "variant": "67,1 kWh",
   "bodyType": "SUV compact",
   "segment": "C",
-  "productionCountry": "Chine",
-  "assemblyPlant": "Jinhua, Zhejiang (Chine)",
+  "productionCountry": "Espagne",
+  "assemblyPlant": "Saragosse (Espagne), depuis octobre 2026 ; auparavant Jinhua (Chine)",
   "releaseYear": 2024,
   "marketAvailability": "Disponible",
   "power_kW": 160,
@@ -121,7 +121,13 @@
   ],
   "leasingSocialEligible": false,
   "leasingSocial_EUR_per_month": null,
-  "availableAids": [],
+  "availableAids": [
+    {
+      "label": "Prime CEE",
+      "amount_EUR": 3620,
+      "conditions": "Coup de pouce CEE (règles du 1er septembre 2026) : B10 produit à Saragosse (Espagne), sur la liste ADEME de l'éco-score depuis le 12 novembre 2026 ; un exemplaire importé de Chine n'y a pas droit. Montant selon le revenu fiscal du foyer."
+    }
+  ],
   "configurations": [
     {
       "id": "leapmotor-b10-design",
@@ -243,7 +249,9 @@
   "sources": [
     "nyland",
     "la-chaine-ev",
-    "ev-database"
+    "ev-database",
+    "largus",
+    "ademe-ecoscore"
   ],
   "imageCredit": "Constructeur",
   "availability": "upcoming"

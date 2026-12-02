@@ -119,11 +119,6 @@
       "label": "Prime CEE",
       "amount_EUR": 5700,
       "conditions": "Socle de base de la Prime CEE 2026 pour véhicule éligible à l'éco-score ADEME."
-    },
-    {
-      "label": "Majoration Batterie Européenne",
-      "amount_EUR": 2000,
-      "conditions": "Majoration pour batterie fabriquée en Europe."
     }
   ],
   "configurations": [
@@ -314,7 +309,8 @@
   },
   "lastUpdated": "2026-05-20",
   "sources": [
-    "constructeur"
+    "constructeur",
+    "ademe-ecoscore"
   ],
   "imageCredit": "Constructeur"
 }
