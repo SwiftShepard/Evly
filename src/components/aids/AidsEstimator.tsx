@@ -2,9 +2,9 @@ import { useEffect, useState } from "react";
 import {
   GROS_ROULEUR_KM,
   HOUSEHOLD_LABELS,
+  LEASING_RFR_PART_CEILING,
   MORAL_PERSON_PRIME_EUR,
   PRIME_GRID,
-  RFR_PART_CEILINGS,
   getHouseholdCategory,
   grosRouleurOpen,
 } from "@/lib/cee";
@@ -38,7 +38,7 @@ export default function AidsEstimator() {
   const commuterOpen = grosRouleurOpen();
   const perPart = income / Math.max(1, parts);
   const category = getHouseholdCategory(income, parts, commuter && commuterOpen);
-  const leasingIncome = perPart <= RFR_PART_CEILINGS.modeste;
+  const leasingIncome = perPart <= LEASING_RFR_PART_CEILING;
   const touch = () => setSaved(false);
 
   return (
@@ -114,7 +114,7 @@ export default function AidsEstimator() {
             <p className={`aids-est-leasing ${leasingIncome ? "is-ok" : ""}`}>
               {leasingIncome
                 ? "Vos revenus ouvrent aussi le leasing social, sous condition de trajet."
-                : `Leasing social : réservé aux revenus jusqu'à ${formatPrice(RFR_PART_CEILINGS.modeste)} par part.`}
+                : `Leasing social : réservé aux revenus jusqu'à ${formatPrice(LEASING_RFR_PART_CEILING)} par part.`}
             </p>
           </>
         )}

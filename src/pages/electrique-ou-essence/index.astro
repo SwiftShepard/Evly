@@ -12,6 +12,7 @@ import { EVI, getEvVsIce, pairLabel } from "@/lib/evVsIce";
 import { FUEL_PRICES, REAL_WORLD_GAP } from "@/data/fuelPrices";
 import { RESALE_3Y } from "@/data/runningCosts";
 import { formatNumber, formatPrice } from "@/lib/format";
+import { RFR_PART_CEILINGS } from "@/lib/cee";
 import { eur as eurCents, eurKwh } from "@/lib/chargingCost";
 import { fitDescription } from "@/lib/seo";
 import { url } from "@/lib/url";
@@ -121,7 +122,7 @@ const jsonLd = [
       <h2 id="eo-hyp-title" class="section-title">Comment c'est calculé</h2>
       <ul class="eoh-hyp">
         <li>La version électrique d'entrée de gamme face à la version thermique de même finition, prix catalogue relevés en octobre 2026 (L'argus pour le thermique).</li>
-        <li>Prime CEE de tout ménage déduite ; les ménages modestes touchent davantage (<a href={url("/aides/")}>votre prime</a>).</li>
+        <li>Prime CEE de tout ménage déduite ; un foyer jusqu'à {eur(RFR_PART_CEILINGS.precarite)} de revenu par part touche davantage (<a href={url("/aides/")}>votre prime</a>).</li>
         <li>
           Thermique : consommation WLTP plus {formatNumber(REAL_WORLD_GAP.petrol * 100, 1)} %, l'écart mesuré par la Commission européenne sur
           617 000 voitures ; SP95-E10 à {formatNumber(FUEL_PRICES.e10, 2)} €/l. Électrique : consommation tirée de l'autonomie réelle,

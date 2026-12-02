@@ -3,7 +3,7 @@ import { Printer } from "lucide-react";
 import type { ReportVehicle } from "@/lib/report";
 import { computeTco } from "@/lib/tco";
 import { COST_DEFAULTS, residualPct } from "@/lib/costDefaults";
-import { CEE_PRICE_CAP_EUR } from "@/lib/cee";
+import { CEE_PRICE_CAP_EUR, RFR_PART_CEILINGS } from "@/lib/cee";
 import { iceTwinOf, realL100 } from "@/data/iceTwins";
 import { FUEL_PRICES } from "@/data/fuelPrices";
 import { INSURANCE, MAINTENANCE, RESALE_3Y } from "@/data/runningCosts";
@@ -268,7 +268,7 @@ export default function CostReport({ vehicles }: Props) {
                 ? `Prime CEE d'une société : ${eur(inputs.evAid)}, déduite par le vendeur.`
                 : params.get("aidlabel")
                   ? `Prime CEE de votre profil (${params.get("aidlabel")}) : ${eur(inputs.evAid)}, déduite par le vendeur, d'après les revenus enregistrés sur ev-ly.com/aides/.`
-                  : `Prime CEE de tout ménage : ${eur(inputs.evAid)}, déduite par le vendeur. Un ménage modeste touche davantage : votre montant selon vos revenus sur ev-ly.com/aides/.`
+                  : `Prime CEE de tout ménage : ${eur(inputs.evAid)}, déduite par le vendeur. Un foyer jusqu'à ${eur(RFR_PART_CEILINGS.precarite)} de revenu par part touche davantage : votre montant selon vos revenus sur ev-ly.com/aides/.`
               : "Cette version n'ouvre pas droit à la prime CEE (prix ou score environnemental). Le détail des conditions sur ev-ly.com/aides/."}
           </p>
 

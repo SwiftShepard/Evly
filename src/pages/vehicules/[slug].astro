@@ -21,7 +21,7 @@ import { utilityNumbers } from "@/lib/utilityNumbers";
 import { getSource, getSources, type TrustLevel } from "@/data/sources";
 import { formatDate, formatHours, formatLiters, formatMm, formatNm, formatNumber, formatPrice, formatSeconds } from "@/lib/format";
 import { url } from "@/lib/url";
-import { isVehicleEligibleCEE, europeStatus, primeFor, grosRouleurOpen, CEE_PRICE_CAP_EUR, CEE_GRID_LABEL, PRIME_GRID, HOUSEHOLD_LABELS, HOUSEHOLD_CONDITIONS } from "@/lib/cee";
+import { isVehicleEligibleCEE, europeStatus, primeFor, grosRouleurOpen, CEE_PRICE_CAP_EUR, CEE_GRID_LABEL, PRIME_GRID, HOUSEHOLD_LABELS, HOUSEHOLD_CONDITIONS, type HouseholdCategory } from "@/lib/cee";
 import FavoriteButton from "@/components/ui/FavoriteButton";
 import Breadcrumbs from "@/components/nav/Breadcrumbs.astro";
 import VehicleMiniCard from "@/components/vehicle/VehicleMiniCard.astro";
@@ -160,7 +160,7 @@ const totalAids = vehicle.availableAids.length > 0 ? primeFor(vehicle, "autres")
 const ceeMax = primeFor(vehicle, "precarite");
 // Production européenne (voiture et batterie) : confirmée = grille Europe, possible = signalée sans être déduite
 const ceeEurope = europeStatus(vehicle);
-const ceeCategories = (["autres", ...(grosRouleurOpen() ? ["gros_rouleur"] : []), "modeste", "precarite"] as const) as readonly ("autres" | "gros_rouleur" | "modeste" | "precarite")[];
+const ceeCategories: HouseholdCategory[] = ["autres", ...(grosRouleurOpen() ? (["gros_rouleur"] as const) : []), "precarite"];
 
 const cheapestTrim = vehicle.trims.reduce((a, b) => a.price_EUR < b.price_EUR ? a : b);
 

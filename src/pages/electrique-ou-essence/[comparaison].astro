@@ -23,6 +23,7 @@ import { duelSlug } from "@/data/duels";
 import { getVehicleBySlug } from "@/lib/vehicles";
 import { fitDescription, fitTitle, getVehicleName } from "@/lib/seo";
 import { formatKm, formatNumber, formatPrice } from "@/lib/format";
+import { RFR_PART_CEILINGS } from "@/lib/cee";
 import { url } from "@/lib/url";
 import { ArrowRight } from "lucide-react";
 
@@ -143,7 +144,7 @@ const chipGroups = [
 const faq = [
   {
     question: `${cap(laEv)} est-elle plus chère que ${laIce} ?`,
-    answer: `À l'achat, ${laEv} (${c.evVersion}) coûte ${eur(c.evPrice)}${c.aid ? `, ${eur(c.evNet)} après la prime CEE de tout ménage` : ""}, contre ${eur(twin.price)} pour ${la(twin.name)} ${twin.version}. ${c.gap > 0 ? `L'écart est donc de ${eur(c.gap)}.` : `L'électrique est donc moins chère de ${eur(-c.gap)}.`} Les ménages modestes touchent une prime plus élevée.`,
+    answer: `À l'achat, ${laEv} (${c.evVersion}) coûte ${eur(c.evPrice)}${c.aid ? `, ${eur(c.evNet)} après la prime CEE de tout ménage` : ""}, contre ${eur(twin.price)} pour ${la(twin.name)} ${twin.version}. ${c.gap > 0 ? `L'écart est donc de ${eur(c.gap)}.` : `L'électrique est donc moins chère de ${eur(-c.gap)}.`} Jusqu'à ${eur(RFR_PART_CEILINGS.precarite)} de revenu fiscal par part, la prime est plus élevée.`,
   },
   {
     question: `Au bout de combien de temps ${laEv} est-elle rentable ?`,
@@ -323,7 +324,7 @@ const jsonLd = {
           En heures creuses, l'électrique coûte encore moins : <a href={url("/recharge-a-domicile/")}>le guide de la recharge</a>.
         </li>
         <li>
-          Prime CEE de tout ménage ; un ménage modeste touche davantage (<a href={url("/aides/")}>votre prime</a>).
+          Prime CEE de tout ménage ; un foyer jusqu'à {eur(RFR_PART_CEILINGS.precarite)} de revenu par part touche davantage (<a href={url("/aides/")}>votre prime</a>).
         </li>
         <li>
           Entretien : {MAINTENANCE.evMonthly} € par mois en électrique, {MAINTENANCE.iceMonthly} € en thermique, moyennes 2025 du parc
@@ -336,7 +337,7 @@ const jsonLd = {
           au même rythme, {EVI.resEv} % et {EVI.resIce} % après {EVI.years} ans.
         </li>
       </ul>
-      <a href={url(`/simulateur/?v=${c.vehicle.slug}&config=${c.config.id}`)} class="btn btn-secondary btn-sm mt-4">
+      <a href={url(`/simulateur/?v=${c.vehicle.slug}&config=${c.config.id}`)} class="btn btn-secondary btn-sm mt-4 max-w-full !whitespace-normal">
         La même comparaison, à vos réglages, dans le simulateur <ArrowRight size={15} strokeWidth={2} className="btn-arrow" aria-hidden="true" />
       </a>
     </section>

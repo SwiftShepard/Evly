@@ -229,7 +229,7 @@ export default function ProfileOnboardingModal({ isOpen, onClose }: Props) {
               />
               <p className="text-[10px] text-[var(--color-text-muted)] leading-normal" aria-live="polite">
                 {formatPrice(perPart)} par part : <span className="font-semibold text-[var(--color-text)]">{HOUSEHOLD_LABELS[category].toLowerCase()}</span>
-                {" "}(précarité ≤ {formatPrice(RFR_PART_CEILINGS.precarite)}, modeste ≤ {formatPrice(RFR_PART_CEILINGS.modeste)} par part).
+                {" "}(précarité jusqu'à {formatPrice(RFR_PART_CEILINGS.precarite)} par part).
               </p>
             </div>
 

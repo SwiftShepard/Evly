@@ -1,7 +1,8 @@
 import type { Dispatch, ReactNode, SetStateAction } from "react";
 import { Check } from "lucide-react";
 import { BUDGET_RANGE, type MatcherAnswers } from "./scoring";
-import { grosRouleurOpen } from "@/lib/cee";
+import { grosRouleurOpen, RFR_PART_CEILINGS } from "@/lib/cee";
+import { formatPrice } from "@/lib/format";
 
 type SetAnswers = Dispatch<SetStateAction<MatcherAnswers>>;
 
@@ -228,7 +229,7 @@ export default function MatcherQuestions({ step, answers: a, setAnswers }: { ste
           <div className="mq-group">
             <p className="mq-group-title">Aides sous conditions de revenus</p>
             <div className="mq-tiles" data-cols={2}>
-              <CheckCard checked={a.lowIncome} onChange={set("lowIncome")} label="Mon revenu fiscal de référence par part est de 16 300 € ou moins" desc="Prime CEE plus élevée, et première condition du leasing social." />
+              <CheckCard checked={a.lowIncome} onChange={set("lowIncome")} label={`Mon revenu fiscal de référence par part est de ${formatPrice(RFR_PART_CEILINGS.precarite)} ou moins`} desc="Prime CEE plus élevée, et première condition du leasing social." />
               {grosRouleurOpen() && !a.lowIncome && (
                 <CheckCard checked={a.bigCommuter} onChange={set("bigCommuter")} label="Je roule plus de 12 000 km par an pour mon travail avec ma voiture" desc="Et mon revenu par part est de 27 310 € ou moins : prime CEE « gros rouleur », achat engagé avant 2027." />
               )}

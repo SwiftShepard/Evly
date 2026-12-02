@@ -27,7 +27,7 @@ export interface MatcherAnswers {
   hatch: boolean;
   budgetType: "buy" | "lease";
   budgetMax: number;
-  /** Revenu fiscal de référence par part ≤ 16 300 € */
+  /** Revenu fiscal de référence par part ≤ 16 880 € (ménage en précarité, leasing social) */
   lowIncome: boolean;
   /** Plus de 10 km du travail ou plus de 8 000 km pro par an */
   commuter: boolean;
@@ -246,14 +246,14 @@ export function scoreVehicle(vehicle: Vehicle, a: MatcherAnswers): MatchResult |
 
   const configs = vehicle.configurations.filter((c) => c.price_EUR !== null && c.availability !== "discontinued");
   const userSocial = a.lowIncome && a.commuter;
-  const ceeCategory: HouseholdCategory = a.lowIncome ? "modeste" : a.bigCommuter && grosRouleurOpen() ? "gros_rouleur" : "autres";
+  const ceeCategory: HouseholdCategory = a.lowIncome ? "precarite" : a.bigCommuter && grosRouleurOpen() ? "gros_rouleur" : "autres";
   let best: MatchResult | null = null;
 
   for (const config of configs) {
     const s: Scored = { criteria: [], reasons: [], warnings: [] };
     const add = (label: string, weight: number, fit: number) => s.criteria.push({ label, weight, fit: Math.max(0, Math.min(1, fit)) });
 
-    /* Prix : prime CEE déduite. ≤ 16 300 € par part = au moins « modeste » (≤ 16 880 €) ;
+    /* Prix : prime CEE déduite. ≤ 16 880 € par part = ménage en précarité (déciles 1 à 5) ;
        gros rouleur s'il l'a indiqué ; sinon prime de tout ménage */
     const catalog = config.price_EUR!;
     const { amount: cee } = calculateCeeAid({ vehicle, price: catalog, profileType: "particular", category: ceeCategory });

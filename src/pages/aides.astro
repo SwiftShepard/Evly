@@ -19,6 +19,7 @@ import {
   GROS_ROULEUR_KM,
   HOUSEHOLD_CONDITIONS,
   HOUSEHOLD_LABELS,
+  LEASING_RFR_PART_CEILING,
   MORAL_PERSON_PRIME_EUR,
   PRIME_GRID,
   RFR_PART_CEILINGS,
@@ -36,7 +37,7 @@ if (Date.now() - new Date(CEE_GRID_CHECKED).getTime() > 92 * 86_400_000) {
   console.warn(`[aides] barème CEE relevé le ${CEE_GRID_CHECKED}, il y a plus de 3 mois : à relever dans src/lib/cee.ts`);
 }
 
-const CATEGORIES: HouseholdCategory[] = ["precarite", "modeste", "gros_rouleur", "autres"];
+const CATEGORIES: HouseholdCategory[] = ["precarite", "gros_rouleur", "autres"];
 const eur = (n: number) => formatPrice(n);
 
 // Les voitures les moins chères une fois la prime de tout ménage déduite
@@ -51,7 +52,7 @@ const eligibleCount = getAllVehicles().filter((v) => !isStrictUtility(v) && getV
 const faq = [
   {
     question: "Quel est le montant de la prime CEE pour une voiture électrique en 2026 ?",
-    answer: `Il dépend du revenu fiscal de référence par part du foyer : ${eur(PRIME_GRID.standard.precarite)} pour un ménage en précarité, ${eur(PRIME_GRID.standard.modeste)} pour un ménage modeste, ${eur(PRIME_GRID.standard.autres)} sans condition de revenu (${CEE_GRID_LABEL}). Quand la voiture et sa batterie sont produites en Europe, la prime monte jusqu'à ${eur(PRIME_GRID.europe.precarite)}.`,
+    answer: `Il dépend du revenu fiscal de référence par part du foyer : ${eur(PRIME_GRID.standard.precarite)} jusqu'à ${eur(RFR_PART_CEILINGS.precarite)} par part (ménage en précarité), ${eur(PRIME_GRID.standard.autres)} au-delà (${CEE_GRID_LABEL}). Quand la voiture et sa batterie sont produites en Europe, la prime monte jusqu'à ${eur(PRIME_GRID.europe.precarite)}.`,
   },
   {
     question: "Quelles voitures électriques ouvrent droit à la prime CEE ?",
@@ -59,7 +60,7 @@ const faq = [
   },
   {
     question: "Peut-on cumuler la prime CEE et le leasing social ?",
-    answer: `Le leasing social est réservé aux revenus jusqu'à ${eur(RFR_PART_CEILINGS.modeste)} par part, avec une condition de trajet ; les loyers vont de 94 à 200 € par mois sans apport. Les conditions de cumul se vérifient au cas par cas auprès du distributeur : la page Leasing social détaille le dispositif et propose un test d'éligibilité.`,
+    answer: `Le leasing social est réservé aux revenus jusqu'à ${eur(LEASING_RFR_PART_CEILING)} par part, avec une condition de trajet ; les loyers vont de 94 à 200 € par mois sans apport. Les conditions de cumul se vérifient au cas par cas auprès du distributeur : la page Leasing social détaille le dispositif et propose un test d'éligibilité.`,
   },
   {
     question: "Une entreprise touche-t-elle la prime CEE ?",
@@ -67,7 +68,7 @@ const faq = [
   },
   {
     question: "Qu'est-ce que la catégorie « gros rouleur » ?",
-    answer: `Les foyers jusqu'à ${eur(RFR_PART_CEILINGS.gros_rouleur)} par part qui roulent plus de ${GROS_ROULEUR_KM.toLocaleString("fr-FR")} km par an pour le travail avec leur voiture touchent la prime d'un ménage modeste, pour un achat engagé avant 2027.`,
+    answer: `Les foyers de ${eur(RFR_PART_CEILINGS.precarite + 1)} à ${eur(RFR_PART_CEILINGS.gros_rouleur)} par part qui roulent plus de ${GROS_ROULEUR_KM.toLocaleString("fr-FR")} km par an pour le travail avec leur voiture personnelle touchent ${eur(PRIME_GRID.standard.gros_rouleur)} au lieu de ${eur(PRIME_GRID.standard.autres)} (${eur(PRIME_GRID.europe.gros_rouleur)} si la voiture et sa batterie sont produites en Europe), pour un achat engagé avant le 1er janvier 2027.`,
   },
 ];
 
@@ -160,7 +161,7 @@ const jsonLd = {
             <div class="lg:col-span-7 flex flex-col gap-3 text-base leading-relaxed">
               <p>
                 Une location de trois ans minimum, sans apport, de 94 à 200 € par mois avec 15 000 km par an inclus, réservée aux
-                revenus jusqu'à {eur(RFR_PART_CEILINGS.modeste)} par part qui font au moins 10 km pour aller travailler (ou plus de
+                revenus jusqu'à {eur(LEASING_RFR_PART_CEILING)} par part qui font au moins 10 km pour aller travailler (ou plus de
                 8 000 km par an pour leur métier).
               </p>
               <p class="text-[var(--color-text-muted)]">La liste des modèles engagés, les pièges à éviter et le test d'éligibilité sont sur la page dédiée.</p>

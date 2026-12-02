@@ -2,6 +2,7 @@ import { useState, type Dispatch, type SetStateAction } from "react";
 import { AlertTriangle, ArrowRight, ArrowUpRight, Check, ChevronDown, Link as LinkIcon, Map as MapIcon, Pencil, RotateCcw } from "lucide-react";
 import Rail from "@/components/ui/Rail";
 import { url } from "@/lib/url";
+import { CEE_GRID_LABEL } from "@/lib/cee";
 import { BUDGET_RANGE, questionParams, type MatcherAnswers, type MatchResult } from "./scoring";
 import { STEPS } from "./MatcherQuestions";
 
@@ -320,7 +321,7 @@ export default function MatcherResults({ results, answers: a, vehicleCount, imag
 
       <p className="mq-footnote">
         La règle montre l'autonomie en hiver (-5 °C, estimée), l'autonomie réelle et les kilomètres annoncés ; le trait marque votre semaine de trajet.
-        Prix après prime CEE : prime de tout ménage, ou celle d'un ménage modeste ou d'un gros rouleur selon vos réponses. Montants indicatifs (offre publiée pour octobre 2026), variables selon l'organisme qui verse la prime.{" "}
+        Prix après prime CEE : prime de tout ménage, ou celle d'un ménage en précarité ou d'un gros rouleur selon vos réponses. Montants indicatifs ({CEE_GRID_LABEL}), variables selon l'organisme qui verse la prime.{" "}
         <a href={url("/methodologie/")}>Notre méthode</a>
       </p>
     </div>

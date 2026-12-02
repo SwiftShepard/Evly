@@ -19,6 +19,7 @@ import { getVehicleCardSummary } from "@/lib/vehicleCard";
 import { url } from "@/lib/url";
 import FavoriteButton from "@/components/ui/FavoriteButton";
 import type { Vehicle } from "@/data/schemas";
+import { CEE_GRID_LABEL, CEE_MAX_EUR, CEE_MAX_EUROPE_EUR } from "@/lib/cee";
 
 // Les 10 véhicules mixtes (ludospaces, navettes VIP) présents dans les deux showrooms
 const HYBRID_SLUGS = new Set([
@@ -518,7 +519,7 @@ function hasCEE(v: Vehicle) { return v.availableAids?.some(a => /coup\s*de\s*pou
                 <div
                   id="price-mode-toggle"
                   class="price-toggle-group"
-                  title="* Prime CEE de tout ménage, jusqu'à 7 070 € selon vos revenus (9 420 € si la voiture et sa batterie sont produites en Europe). Montants indicatifs d'octobre 2026 ; version éco-scorée ADEME, sous 47 000 € et 2,4 t."
+                  title={`* Prime CEE de tout ménage, jusqu'à ${formatPrice(CEE_MAX_EUR)} selon vos revenus (${formatPrice(CEE_MAX_EUROPE_EUR)} si la voiture et sa batterie sont produites en Europe). Montants indicatifs, ${CEE_GRID_LABEL} ; version éco-scorée ADEME, sous 47 000 € et 2,4 t.`}
                 >
                   <button class="price-toggle-btn" data-mode="gross" data-active="true">Brut</button>
                   <button class="price-toggle-btn" data-mode="aided" data-aided-label>Après prime CEE*</button>

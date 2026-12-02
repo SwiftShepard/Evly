@@ -6,7 +6,7 @@ import AnimatedNumber from "@/components/ui/AnimatedNumber";
 import Confidence from "@/components/ui/Confidence";
 import SohSlider from "@/components/vehicle/SohSlider";
 import { url } from "@/lib/url";
-import { ceeForProfile, CEE_MAX_EUR } from "@/lib/cee";
+import { ceeForProfile, CEE_GRID_LABEL, CEE_MAX_EUR } from "@/lib/cee";
 import { useUserProfile } from "@/lib/userProfile";
 import { X } from "lucide-react";
 import { getLocalVehicleImageUrl } from "@/lib/vehicleImages";
@@ -405,7 +405,7 @@ export default function ComparatorCard({
                   <span
                     className="font-mono text-[10px]"
                     style={{ color: "var(--color-text-faint)" }}
-                    title={`Montants indicatifs du coup de pouce CEE (offre publiée pour octobre 2026). ${profile.hasConfigured ? "Calculé avec votre profil fiscal." : `Prime de tout ménage ; jusqu'à ${fmtPrice(CEE_MAX_EUR)} selon vos revenus.`}`}
+                    title={`Montants indicatifs du coup de pouce CEE (${CEE_GRID_LABEL}).${profile.hasConfigured ? "Calculé avec votre profil fiscal." : `Prime de tout ménage ; jusqu'à ${fmtPrice(CEE_MAX_EUR)} selon vos revenus.`}`}
                   >
                     {profile.hasConfigured ? "Votre prime CEE" : "Prime CEE tout ménage"} : −<AnimatedNumber value={totalAids} format={fmtPrice} />
                   </span>

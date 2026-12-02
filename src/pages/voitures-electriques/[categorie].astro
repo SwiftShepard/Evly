@@ -19,6 +19,7 @@ import { getBrands } from "@/lib/brands";
 import { getBodyInfo, getVehicleName, getVehicleSeoFacts } from "@/lib/seo";
 import { formatDate, formatPrice } from "@/lib/format";
 import { url } from "@/lib/url";
+import { CEE_GRID_LABEL } from "@/lib/cee";
 
 export function getStaticPaths() {
   return CATEGORIES.map((category) => ({ params: { categorie: category.slug }, props: { category } }));
@@ -165,7 +166,7 @@ const others = CATEGORIES.filter((c) => c.slug !== category.slug);
           </div>
           {hasAidedColumn && (
             <p class="ranking-footnote">
-              * Prix de la version d'entrée diminué de la prime CEE versée à tout ménage (montants indicatifs, offre publiée pour octobre 2026) ; elle monte avec des revenus plus modestes et quand la voiture et sa batterie sont produites en Europe.
+              * Prix de la version d'entrée diminué de la prime CEE versée à tout ménage (montants indicatifs, {CEE_GRID_LABEL}) ; elle monte avec des revenus plus modestes et quand la voiture et sa batterie sont produites en Europe.
             </p>
           )}
         </Tile>

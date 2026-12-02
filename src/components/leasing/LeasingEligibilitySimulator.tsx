@@ -1,5 +1,8 @@
 import { useState, useMemo, useId } from "react";
 import { CheckCircle2, XCircle, AlertTriangle, Info, Coins, MapPin, User, Briefcase, HelpCircle } from "lucide-react";
+import { LEASING_RFR_PART_CEILING } from "@/lib/cee";
+
+const CEILING = `${LEASING_RFR_PART_CEILING.toLocaleString("fr-FR")} €`;
 
 export default function LeasingEligibilitySimulator() {
   const fieldId = useId();
@@ -23,7 +26,7 @@ export default function LeasingEligibilitySimulator() {
   }, [rfrTotal, parts]);
 
   // Eligibility conditions checks
-  const isFiscallyEligible = rfrPerPart <= 16300;
+  const isFiscallyEligible = rfrPerPart <= LEASING_RFR_PART_CEILING;
   
   const isGeographicallyEligible = commuteDistance >= 10 || proMileage >= 8000 || isDependentProfession;
   
@@ -62,7 +65,7 @@ export default function LeasingEligibilitySimulator() {
           </h3>
           <p className="text-xs text-[var(--color-text-muted)] mt-1.5 leading-relaxed">
             {isFullyEligible 
-              ? "Votre profil respecte les critères fiscaux (RFR de " + rfrPerPart.toLocaleString() + " €/part ≤ 16 300 €) et de trajet. Vous pouvez prétendre à une offre à partir de 95 €/mois."
+              ? "Votre profil respecte les critères fiscaux (RFR de " + rfrPerPart.toLocaleString() + " €/part ≤ " + CEILING + ") et de trajet. Vous pouvez prétendre à une offre à partir de 95 €/mois."
               : "Vous devez remplir toutes les conditions fiscales et de trajet. Ajustez les curseurs ci-dessous pour vérifier votre situation."
             }
           </p>
@@ -168,7 +171,7 @@ export default function LeasingEligibilitySimulator() {
               {isFiscallyEligible ? (
                 <>
                   <CheckCircle2 aria-hidden="true" className="w-4 h-4 text-[var(--color-accent)]" />
-                  <span className="text-[11px] font-mono font-semibold text-[var(--color-accent)]">Éligible (≤ 16 300 €)</span>
+                  <span className="text-[11px] font-mono font-semibold text-[var(--color-accent)]">Éligible (≤ {CEILING})</span>
                 </>
               ) : (
                 <>
@@ -334,7 +337,7 @@ export default function LeasingEligibilitySimulator() {
               <XCircle aria-hidden="true" className="w-4 h-4 text-[var(--color-warning)] shrink-0" />
             )}
             <span className={isFiscallyEligible ? "text-[var(--color-text)]" : "text-[var(--color-text-muted)]"}>
-              Revenu fiscal par part ≤ 16 300 € ({rfrPerPart.toLocaleString()} €)
+              Revenu fiscal par part ≤ {CEILING} ({rfrPerPart.toLocaleString()} €)
             </span>
           </div>
 

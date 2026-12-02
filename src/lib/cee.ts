@@ -33,17 +33,22 @@ export type UserProfileType = "particular" | "company_small" | "company_large" |
 
 /**
  * Catégories du coup de pouce « véhicules particuliers électriques » depuis le 1er septembre 2026
- * (arrêté du 16 juillet 2026, fiche TRA-EQ-117) : revenu fiscal de référence par part.
- * « gros_rouleur » : déciles 6 à 8, plus de 12 000 km par an pour le travail avec sa voiture.
+ * (arrêté du 16 juillet 2026, fiche TRA-EQ-117), d'après le revenu fiscal de référence par part :
+ * « precarite » : déciles 1 à 5 (ménage en situation de précarité énergétique) ;
+ * « gros_rouleur » : déciles 6 à 8, plus de 12 000 km par an pour le travail avec sa voiture ;
+ * « autres » : tous les autres ménages. Pas de catégorie « modeste » (Service-Public F39188,
+ * vérifié le 20 novembre 2026).
  */
-export type HouseholdCategory = "precarite" | "modeste" | "gros_rouleur" | "autres";
+export type HouseholdCategory = "precarite" | "gros_rouleur" | "autres";
 
-/** Plafonds de revenu fiscal de référence par part (déciles 3, 5 et 8) */
+/** Plafonds de revenu fiscal de référence par part (déciles 5 et 8) */
 export const RFR_PART_CEILINGS = {
-  precarite: 11_250,
-  modeste: 16_880,
+  precarite: 16_880,
   gros_rouleur: 27_310,
 };
+
+/** Leasing social : revenu fiscal de référence par part (Service-Public F39280), même seuil que le décile 5 */
+export const LEASING_RFR_PART_CEILING = 16_880;
 
 /** Kilométrage professionnel annuel à dépasser pour la catégorie « gros rouleur » */
 export const GROS_ROULEUR_KM = 12_000;
@@ -54,20 +59,22 @@ export const grosRouleurOpen = (now = new Date()) => now < GROS_ROULEUR_UNTIL;
 /**
  * La réglementation fixe un coefficient par catégorie, pas un montant : la prime dépend du prix
  * auquel l'organisme qui la verse valorise ses certificats. Grille de référence : l'offre complète
- * publiée pour les achats d'octobre 2026 (Renault). Coefficient plus élevé (environ +1/3) quand la
- * voiture et sa batterie sont produites dans l'Espace économique européen.
+ * publiée par Renault pour les achats du 2 au 30 novembre 2026 (mêmes montants qu'en octobre),
+ * renault.fr/certificats-economies-energie-cee.html. Coefficients : 9 / 15 / 9 (précarité, gros
+ * rouleur, autres), 12 / 20 / 12 quand la voiture et sa batterie sont produites dans l'Espace
+ * économique européen (+1/3) ; la précarité part d'un volume de certificats plus élevé.
  * Même grille partout (fiche, catalogue, comparateur, matcher, simulateurs) ; à mettre à jour ici.
  */
 export const PRIME_GRID: Record<"standard" | "europe", Record<HouseholdCategory, number>> = {
-  standard: { precarite: 7070, modeste: 6030, gros_rouleur: 6030, autres: 3620 },
-  europe: { precarite: 9420, modeste: 8050, gros_rouleur: 8050, autres: 4830 },
+  standard: { precarite: 7070, gros_rouleur: 6030, autres: 3620 },
+  europe: { precarite: 9420, gros_rouleur: 8050, autres: 4830 },
 };
-export const CEE_GRID_LABEL = "offre publiée pour les achats d'octobre 2026";
+export const CEE_GRID_LABEL = "offre publiée pour les achats de novembre 2026";
 /**
  * Jour où les montants de PRIME_GRID ont été relevés sur leur source. L'Action « Veille des aides »
  * (scripts/aids-watch.mjs) ouvre une issue au-delà de 3 mois : à changer à chaque relecture.
  */
-export const CEE_GRID_CHECKED = "2026-10-17";
+export const CEE_GRID_CHECKED = "2026-11-29";
 
 /** Prime de tout ménage, voiture non produite en Europe : celle des prix « après aides » génériques */
 export const CEE_BASE_EUR = PRIME_GRID.standard.autres;
@@ -78,7 +85,6 @@ export const CEE_MAX_EUROPE_EUR = PRIME_GRID.europe.precarite;
 
 export const HOUSEHOLD_LABELS: Record<HouseholdCategory, string> = {
   precarite: "Ménage en précarité",
-  modeste: "Ménage modeste",
   gros_rouleur: "Gros rouleur",
   autres: "Autres ménages",
 };
@@ -86,8 +92,7 @@ export const HOUSEHOLD_LABELS: Record<HouseholdCategory, string> = {
 /** Condition de revenu affichée avec chaque catégorie */
 export const HOUSEHOLD_CONDITIONS: Record<HouseholdCategory, string> = {
   precarite: `revenu fiscal ≤ ${RFR_PART_CEILINGS.precarite.toLocaleString("fr-FR")} € par part`,
-  modeste: `revenu fiscal ≤ ${RFR_PART_CEILINGS.modeste.toLocaleString("fr-FR")} € par part`,
-  gros_rouleur: `≤ ${RFR_PART_CEILINGS.gros_rouleur.toLocaleString("fr-FR")} € par part et plus de ${GROS_ROULEUR_KM.toLocaleString("fr-FR")} km/an pour le travail, achat avant 2027`,
+  gros_rouleur: `${(RFR_PART_CEILINGS.precarite + 1).toLocaleString("fr-FR")} à ${RFR_PART_CEILINGS.gros_rouleur.toLocaleString("fr-FR")} € par part et plus de ${GROS_ROULEUR_KM.toLocaleString("fr-FR")} km/an pour le travail, achat avant 2027`,
   autres: "sans condition de revenu",
 };
 
@@ -162,7 +167,6 @@ export function ceeRange(
 export function getHouseholdCategory(taxIncome: number, taxParts: number, bigCommuter = false, now = new Date()): HouseholdCategory {
   const perPart = taxIncome / Math.max(1, taxParts);
   if (perPart <= RFR_PART_CEILINGS.precarite) return "precarite";
-  if (perPart <= RFR_PART_CEILINGS.modeste) return "modeste";
   if (bigCommuter && perPart <= RFR_PART_CEILINGS.gros_rouleur && grosRouleurOpen(now)) return "gros_rouleur";
   return "autres";
 }

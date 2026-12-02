@@ -25,6 +25,7 @@ import { getVehicleBySlug } from "@/lib/vehicles";
 import { formatPrice } from "@/lib/format";
 import { url } from "@/lib/url";
 import { ArrowRight, Check } from "lucide-react";
+import { CEE_GRID_LABEL } from "@/lib/cee";
 
 export function getStaticPaths() {
   return getAllDuels().map((duel) => ({ params: { duel: duel.slug }, props: { duel } }));
@@ -241,7 +242,7 @@ const shareCard: DuelCard = {
           </div>
           <p class="duel-footnote">
             Chiffres de gamme : prix de la version d'entrée, autonomie et recharge de la meilleure version.
-            {hasAided && " * Prime CEE versée à tout ménage (montants indicatifs, offre publiée pour octobre 2026) ; elle monte avec des revenus plus modestes."}
+            {hasAided && ` * Prime CEE versée à tout ménage (montants indicatifs, ${CEE_GRID_LABEL}) ; elle monte avec des revenus plus modestes.`}
           </p>
         </Tile>
       </BentoGrid>

@@ -12,7 +12,7 @@ export type PrimeGrid = keyof typeof PRIME_GRID;
 export interface MyPrime {
   /** null : personne morale (société, collectivité…) */
   category: HouseholdCategory | null;
-  /** « ménage modeste », « société » : pour les libellés */
+  /** « ménage en précarité », « personne morale » : pour les libellés */
   label: string;
   /** Prime d'un modèle éligible, selon sa grille */
   of: (grid: PrimeGrid) => number;
