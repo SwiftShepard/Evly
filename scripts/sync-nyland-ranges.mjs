@@ -60,7 +60,7 @@ const MAPPING = {
   "byd-dolphin": [{ car: "BYD Dolphin", configs: ["comfort", "design"] }],
   "byd-seal-u": [{ car: "BYD Seal U", configs: ["design"] }],
   "byd-seal": [{ car: "BYD Seal Performance", configs: ["excellence-awd"] }],
-  "citroen-e-c3": [{ car: "Citroen e-C3", configs: ["you-44", "max-44"] }],
+  "citroen-e-c3": [{ car: "Citroen e-C3", configs: ["you-44", "tonic-44", "plus-44", "collection-44", "max-44", "outdoor-44"] }],
   "citroen-e-c4": [
     { car: "Citroen e-C4", configs: ["you-136", "plus-136"] },
     { car: "Citroen e-C4X", configs: ["x-plus-156", "x-max-156"] },
@@ -119,6 +119,8 @@ const MAPPING = {
     { car: "MG IM6 100 kWh AWD", configs: ["long-range"] },
   ],
   "mg-marvel-r": [{ car: "MG Marvel R Performance", configs: ["performance"] }],
+  // Essai de la Luxury (18 pouces) ; la Comfort 64 a la même batterie et le même moteur
+  "mg-s5": [{ car: "MGS5 64 kWh", configs: ["comfort-64", "luxury-64"] }],
   "mg-mg4": [
     { car: "MG4 Long Range", configs: ["luxury"] },
     { car: "MG4 XPower", configs: ["xpower"] },
@@ -327,7 +329,7 @@ for (const file of fs.readdirSync(VEHICLES_DIR).filter((f) => f.endsWith(".json"
       rr.highway_130_km = Math.round(t120.range_km * 0.9);
       rr.urban_km = Math.round(t90.range_km * 1.1);
       // Hiver : modèle unique (chimie, pompe à chaleur), cf. src/lib/winter.js
-      rr.winter_minus5_km = winterKm(rr.mixed_km, cfg.chemistry ?? v.chemistry, heatPumpOf(v.heatPump), true);
+      rr.winter_minus5_km = winterKm(rr.mixed_km, cfg.chemistry ?? v.chemistry, heatPumpOf(cfg.heatPump ?? v.heatPump), true);
       rr.confidence = "bjorn_nyland";
       report.updatedConfigs++;
     } else if (pressRange) {
@@ -335,7 +337,7 @@ for (const file of fs.readdirSync(VEHICLES_DIR).filter((f) => f.endsWith(".json"
       const rr = cfg.realRange;
       Object.assign(rr, pressRange);
       delete rr.highway_120_km;
-      rr.winter_minus5_km = winterKm(rr.mixed_km, cfg.chemistry ?? v.chemistry, heatPumpOf(v.heatPump), true);
+      rr.winter_minus5_km = winterKm(rr.mixed_km, cfg.chemistry ?? v.chemistry, heatPumpOf(cfg.heatPump ?? v.heatPump), true);
       rr.confidence = "tested";
       report.pressConfigs++;
     } else {

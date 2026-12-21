@@ -31,6 +31,9 @@ interface SectionDef {
 const fmtN = (n: number | null | undefined, d = 0): string | null =>
   n != null ? n.toLocaleString("fr-FR", { maximumFractionDigits: d }) : null;
 
+/** Chargeur embarqué de la version, sinon celui du modèle */
+const acOf = (c: ConfiguredCard): number | null => (c.config.chargingAC ?? c.vehicle.chargingAC)?.onboardCharger_kW ?? null;
+
 const fmtPrix = (n: number | null | undefined): string | null =>
   n != null
     ? new Intl.NumberFormat("fr-FR", { style: "currency", currency: "EUR", maximumFractionDigits: 0 }).format(n)
@@ -96,7 +99,7 @@ const SECTIONS: SectionDef[] = [
     rows: [
       {
         label: "DC pic",
-        getValue: (c) => c.config.chargingDC_peak_kW != null ? `${fmtN(c.config.chargingDC_peak_kW)} kW` : null,
+        getValue: (c) => c.config.chargingDC_peak_kW != null ? `${fmtN(c.config.chargingDC_peak_kW)} kW${c.config.chargingDC_option_EUR ? " (option)" : ""}` : null,
         numeric: (c) => c.config.chargingDC_peak_kW ?? null,
         bestIsMax: true,
       },
@@ -114,8 +117,8 @@ const SECTIONS: SectionDef[] = [
       },
       {
         label: "AC bord",
-        getValue: (c) => c.vehicle.chargingAC?.onboardCharger_kW != null ? `${fmtN(c.vehicle.chargingAC.onboardCharger_kW, 1)} kW` : null,
-        numeric: (c) => c.vehicle.chargingAC?.onboardCharger_kW ?? null,
+        getValue: (c) => acOf(c) != null ? `${fmtN(acOf(c), 1)} kW` : null,
+        numeric: (c) => acOf(c),
         bestIsMax: true,
       },
     ],

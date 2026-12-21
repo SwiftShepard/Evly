@@ -1,0 +1,949 @@
+{
+  "slug": "citroen-e-c3-aircross",
+  "brand": "Citroën",
+  "model": "ë-C3 Aircross",
+  "variant": "44 / 54 kWh",
+  "bodyType": "SUV compact",
+  "segment": "B",
+  "productionCountry": "Slovaquie",
+  "assemblyPlant": "Trnava",
+  "releaseYear": 2025,
+  "marketAvailability": "Disponible",
+  "power_kW": 83,
+  "power_hp": 113,
+  "torque_Nm": 125,
+  "drivetrain": "FWD",
+  "motors": 1,
+  "acceleration_0_100_s": 12.4,
+  "topSpeed_kmh": 143,
+  "usableCapacity_kWh": 52.8,
+  "grossCapacity_kWh": 54.2,
+  "chemistry": "LFP",
+  "heatPump": "none",
+  "architecture_V": 400,
+  "mass_kg": 1607,
+  "wltp_max_km": 401,
+  "wltp_min_km": 309,
+  "realRange": {
+    "mixed_km": 292,
+    "highway_130_km": 219,
+    "urban_km": 373,
+    "winter_minus5_km": 172,
+    "confidence": "estimated"
+  },
+  "consumption_mixed_kWh_per_100km": 16,
+  "consumption_highway_kWh_per_100km": 24.1,
+  "consumption_winter_kWh_per_100km": 30.7,
+  "dragCoefficient_Cx": null,
+  "chargingDC": {
+    "peakPower_kW": 100,
+    "time_10_80_min": 31,
+    "kWh_added_30min": 36,
+    "confidence": "estimated"
+  },
+  "chargingAC": {
+    "onboardCharger_kW": 7.4,
+    "phases": 1,
+    "time_0_100_h": 8.4
+  },
+  "plugAndCharge": false,
+  "v2l": false,
+  "v2g": false,
+  "v2l_option_EUR": null,
+  "chargingCurve": [
+    {
+      "soc": 10,
+      "power": 100
+    },
+    {
+      "soc": 15,
+      "power": 100
+    },
+    {
+      "soc": 19,
+      "power": 100
+    },
+    {
+      "soc": 20,
+      "power": 100
+    },
+    {
+      "soc": 25,
+      "power": 98
+    },
+    {
+      "soc": 30,
+      "power": 99
+    },
+    {
+      "soc": 35,
+      "power": 99
+    },
+    {
+      "soc": 40,
+      "power": 88
+    },
+    {
+      "soc": 45,
+      "power": 88
+    },
+    {
+      "soc": 50,
+      "power": 84
+    },
+    {
+      "soc": 55,
+      "power": 84
+    },
+    {
+      "soc": 60,
+      "power": 58
+    },
+    {
+      "soc": 65,
+      "power": 58
+    },
+    {
+      "soc": 70,
+      "power": 46
+    },
+    {
+      "soc": 75,
+      "power": 48
+    },
+    {
+      "soc": 80,
+      "power": 26
+    },
+    {
+      "soc": 85,
+      "power": 26
+    },
+    {
+      "soc": 90,
+      "power": 10
+    }
+  ],
+  "rangeTests": [
+    {
+      "sourceId": "auto-bild",
+      "testDate": "2025-09",
+      "speed_kmh": null,
+      "range_km": 255,
+      "consumption_kWh_100km": 18.4,
+      "temperature_C": null,
+      "wheelSize_inches": 17,
+      "tyreModel": null,
+      "protocol": "tested-other",
+      "videoUrl": null,
+      "url": "https://www.autobild.de/artikel/citroen-c3-aircross-e-c3-aircross-28300367.html",
+      "notes": "Essai Auto Bild (44 kWh), boucle de 155 km. L'article donne aussi 222 km d'autonomie à 130 km/h."
+    },
+    {
+      "sourceId": "largus",
+      "testDate": "2025-02",
+      "speed_kmh": null,
+      "range_km": 217,
+      "consumption_kWh_100km": 19.3,
+      "temperature_C": 10,
+      "wheelSize_inches": 17,
+      "tyreModel": null,
+      "protocol": "tested-other",
+      "videoUrl": null,
+      "url": "https://www.largus.fr/actualite-automobile/essai-citroen-c3-aircross-electrique-2025-mieux-que-l-hybride-30038825.html",
+      "notes": "Essai L'argus (44 kWh), 175 km entre routes à 90 km/h et voie rapide à 110 km/h, avec du vent. L'article compte une recharge tous les 160 km environ à 130 km/h."
+    }
+  ],
+  "thousandKmChallenge": null,
+  "length_mm": 4395,
+  "width_mm": 1791,
+  "height_mm": 1660,
+  "wheelbase_mm": 2670,
+  "trunkCapacity_L": 460,
+  "trunkCapacityFolded_L": 1600,
+  "frunkCapacity_L": null,
+  "trims": [
+    {
+      "name": "You 44 kWh",
+      "price_EUR": 26090,
+      "batteryUsed": "44 kWh",
+      "equipmentHighlights": [
+        "Station d'accueil pour smartphone à la place de l'écran central",
+        "Climatisation manuelle et aide au stationnement arrière",
+        "Roues de 16\", 5 places"
+      ]
+    },
+    {
+      "name": "You 54 kWh",
+      "price_EUR": 29950,
+      "batteryUsed": "54 kWh",
+      "equipmentHighlights": [
+        "Station d'accueil pour smartphone à la place de l'écran central",
+        "Climatisation manuelle et aide au stationnement arrière",
+        "Roues de 16\", 5 places"
+      ]
+    },
+    {
+      "name": "Plus 54 kWh",
+      "price_EUR": 32050,
+      "batteryUsed": "54 kWh",
+      "equipmentHighlights": [
+        "Écran tactile de 10,25\" avec CarPlay et Android Auto sans fil",
+        "Sièges Advanced Comfort et climatisation automatique",
+        "Caméra de recul et roues de 17\""
+      ]
+    },
+    {
+      "name": "Collection 54 kWh",
+      "price_EUR": 33450,
+      "batteryUsed": "54 kWh",
+      "equipmentHighlights": [
+        "Ambiance Urban Blue et teinte métallisée comprise",
+        "Accès et démarrage mains libres",
+        "Jantes alliage 17\" noires"
+      ]
+    },
+    {
+      "name": "Max 54 kWh",
+      "price_EUR": 34150,
+      "batteryUsed": "54 kWh",
+      "equipmentHighlights": [
+        "Navigation 3D et recharge sans fil du smartphone",
+        "Radars avant et surveillance des angles morts",
+        "Toit bi-ton et jantes alliage 17\""
+      ]
+    },
+    {
+      "name": "Outdoor 54 kWh",
+      "price_EUR": 35650,
+      "batteryUsed": "54 kWh",
+      "equipmentHighlights": [
+        "Pare-brise, sièges avant et volant chauffants",
+        "Boucliers spécifiques et barres de toit flottantes",
+        "Jantes alliage 17\" Graphite"
+      ]
+    }
+  ],
+  "leasingSocialEligible": true,
+  "leasingSocial_EUR_per_month": 114,
+  "availableAids": [
+    {
+      "label": "Prime CEE",
+      "amount_EUR": 3620,
+      "conditions": "Coup de pouce CEE (règles du 1er septembre 2026) : montant selon le revenu fiscal du foyer. Modèle présent dans la liste ADEME de l'éco-score, toutes les versions sous le plafond de 47 000 €."
+    }
+  ],
+  "configurations": [
+    {
+      "id": "citroen-e-c3-aircross-you-44",
+      "label": "You · 44 kWh",
+      "battery": "standard",
+      "trim": "You",
+      "wheelSize_inches": 16,
+      "tyreType": "summer",
+      "options": [],
+      "acceleration_0_100_s": 11.7,
+      "usableCapacity_kWh": 43.8,
+      "price_EUR": 26090,
+      "monthlyLease_EUR": 114,
+      "leasingSocialEligible": true,
+      "wltp_km": 309,
+      "wltp_consumption_kWh_100km": 17.9,
+      "realRange": {
+        "mixed_km": 225,
+        "highway_130_km": 169,
+        "urban_km": 288,
+        "winter_minus5_km": 133,
+        "confidence": "estimated"
+      },
+      "rangeTests": [
+        {
+          "sourceId": "auto-bild",
+          "testDate": "2025-09",
+          "speed_kmh": null,
+          "range_km": 255,
+          "consumption_kWh_100km": 18.4,
+          "temperature_C": null,
+          "wheelSize_inches": 17,
+          "tyreModel": null,
+          "protocol": "tested-other",
+          "videoUrl": null,
+          "url": "https://www.autobild.de/artikel/citroen-c3-aircross-e-c3-aircross-28300367.html",
+          "notes": "Essai Auto Bild (44 kWh), boucle de 155 km. L'article donne aussi 222 km d'autonomie à 130 km/h."
+        },
+        {
+          "sourceId": "largus",
+          "testDate": "2025-02",
+          "speed_kmh": null,
+          "range_km": 217,
+          "consumption_kWh_100km": 19.3,
+          "temperature_C": 10,
+          "wheelSize_inches": 17,
+          "tyreModel": null,
+          "protocol": "tested-other",
+          "videoUrl": null,
+          "url": "https://www.largus.fr/actualite-automobile/essai-citroen-c3-aircross-electrique-2025-mieux-que-l-hybride-30038825.html",
+          "notes": "Essai L'argus (44 kWh), 175 km entre routes à 90 km/h et voie rapide à 110 km/h, avec du vent. L'article compte une recharge tous les 160 km environ à 130 km/h."
+        }
+      ],
+      "chargingDC_peak_kW": 89,
+      "chargingDC_10_80_min": 32,
+      "chargingDC_kWh_30min": 30,
+      "chargingCurve": [
+        {
+          "soc": 10,
+          "power": 88
+        },
+        {
+          "soc": 15,
+          "power": 88
+        },
+        {
+          "soc": 19,
+          "power": 89
+        },
+        {
+          "soc": 20,
+          "power": 89
+        },
+        {
+          "soc": 25,
+          "power": 78
+        },
+        {
+          "soc": 30,
+          "power": 79
+        },
+        {
+          "soc": 35,
+          "power": 79
+        },
+        {
+          "soc": 40,
+          "power": 70
+        },
+        {
+          "soc": 45,
+          "power": 70
+        },
+        {
+          "soc": 50,
+          "power": 67
+        },
+        {
+          "soc": 55,
+          "power": 67
+        },
+        {
+          "soc": 60,
+          "power": 46
+        },
+        {
+          "soc": 65,
+          "power": 46
+        },
+        {
+          "soc": 70,
+          "power": 37
+        },
+        {
+          "soc": 75,
+          "power": 38
+        },
+        {
+          "soc": 80,
+          "power": 21
+        },
+        {
+          "soc": 85,
+          "power": 21
+        },
+        {
+          "soc": 90,
+          "power": 8
+        }
+      ],
+      "chargingDC_confidence": "estimated",
+      "availability": "available",
+      "notes": null,
+      "chargingAC": {
+        "onboardCharger_kW": 7.4,
+        "phases": 1,
+        "time_0_100_h": 7
+      }
+    },
+    {
+      "id": "citroen-e-c3-aircross-you-54",
+      "label": "You · 54 kWh",
+      "battery": "long-range",
+      "trim": "You",
+      "wheelSize_inches": 16,
+      "tyreType": "summer",
+      "options": [],
+      "acceleration_0_100_s": 12.4,
+      "usableCapacity_kWh": 52.8,
+      "price_EUR": 29950,
+      "monthlyLease_EUR": 119,
+      "leasingSocialEligible": true,
+      "wltp_km": 399,
+      "wltp_consumption_kWh_100km": 16.1,
+      "realRange": {
+        "mixed_km": 291,
+        "highway_130_km": 219,
+        "urban_km": 372,
+        "winter_minus5_km": 171,
+        "confidence": "estimated"
+      },
+      "rangeTests": [],
+      "chargingDC_peak_kW": 100,
+      "chargingDC_10_80_min": 31,
+      "chargingDC_kWh_30min": 36,
+      "chargingCurve": [
+        {
+          "soc": 10,
+          "power": 100
+        },
+        {
+          "soc": 15,
+          "power": 100
+        },
+        {
+          "soc": 19,
+          "power": 100
+        },
+        {
+          "soc": 20,
+          "power": 100
+        },
+        {
+          "soc": 25,
+          "power": 98
+        },
+        {
+          "soc": 30,
+          "power": 99
+        },
+        {
+          "soc": 35,
+          "power": 99
+        },
+        {
+          "soc": 40,
+          "power": 88
+        },
+        {
+          "soc": 45,
+          "power": 88
+        },
+        {
+          "soc": 50,
+          "power": 84
+        },
+        {
+          "soc": 55,
+          "power": 84
+        },
+        {
+          "soc": 60,
+          "power": 58
+        },
+        {
+          "soc": 65,
+          "power": 58
+        },
+        {
+          "soc": 70,
+          "power": 46
+        },
+        {
+          "soc": 75,
+          "power": 48
+        },
+        {
+          "soc": 80,
+          "power": 26
+        },
+        {
+          "soc": 85,
+          "power": 26
+        },
+        {
+          "soc": 90,
+          "power": 10
+        }
+      ],
+      "chargingDC_confidence": "estimated",
+      "availability": "available",
+      "notes": null
+    },
+    {
+      "id": "citroen-e-c3-aircross-plus-54",
+      "label": "Plus · 54 kWh",
+      "battery": "long-range",
+      "trim": "Plus",
+      "wheelSize_inches": 17,
+      "tyreType": "summer",
+      "options": [],
+      "acceleration_0_100_s": 12.4,
+      "usableCapacity_kWh": 52.8,
+      "price_EUR": 32050,
+      "monthlyLease_EUR": 124,
+      "leasingSocialEligible": true,
+      "wltp_km": 394,
+      "wltp_consumption_kWh_100km": 16.3,
+      "realRange": {
+        "mixed_km": 287,
+        "highway_130_km": 216,
+        "urban_km": 367,
+        "winter_minus5_km": 169,
+        "confidence": "estimated"
+      },
+      "rangeTests": [],
+      "chargingDC_peak_kW": 100,
+      "chargingDC_10_80_min": 31,
+      "chargingDC_kWh_30min": 36,
+      "chargingCurve": [
+        {
+          "soc": 10,
+          "power": 100
+        },
+        {
+          "soc": 15,
+          "power": 100
+        },
+        {
+          "soc": 19,
+          "power": 100
+        },
+        {
+          "soc": 20,
+          "power": 100
+        },
+        {
+          "soc": 25,
+          "power": 98
+        },
+        {
+          "soc": 30,
+          "power": 99
+        },
+        {
+          "soc": 35,
+          "power": 99
+        },
+        {
+          "soc": 40,
+          "power": 88
+        },
+        {
+          "soc": 45,
+          "power": 88
+        },
+        {
+          "soc": 50,
+          "power": 84
+        },
+        {
+          "soc": 55,
+          "power": 84
+        },
+        {
+          "soc": 60,
+          "power": 58
+        },
+        {
+          "soc": 65,
+          "power": 58
+        },
+        {
+          "soc": 70,
+          "power": 46
+        },
+        {
+          "soc": 75,
+          "power": 48
+        },
+        {
+          "soc": 80,
+          "power": 26
+        },
+        {
+          "soc": 85,
+          "power": 26
+        },
+        {
+          "soc": 90,
+          "power": 10
+        }
+      ],
+      "chargingDC_confidence": "estimated",
+      "availability": "available",
+      "notes": null
+    },
+    {
+      "id": "citroen-e-c3-aircross-collection-54",
+      "label": "Collection · 54 kWh",
+      "battery": "long-range",
+      "trim": "Collection",
+      "wheelSize_inches": 17,
+      "tyreType": "summer",
+      "options": [],
+      "acceleration_0_100_s": 12.4,
+      "usableCapacity_kWh": 52.8,
+      "price_EUR": 33450,
+      "monthlyLease_EUR": 131,
+      "leasingSocialEligible": true,
+      "wltp_km": 401,
+      "wltp_consumption_kWh_100km": 16,
+      "realRange": {
+        "mixed_km": 292,
+        "highway_130_km": 219,
+        "urban_km": 373,
+        "winter_minus5_km": 172,
+        "confidence": "estimated"
+      },
+      "rangeTests": [],
+      "chargingDC_peak_kW": 100,
+      "chargingDC_10_80_min": 31,
+      "chargingDC_kWh_30min": 36,
+      "chargingCurve": [
+        {
+          "soc": 10,
+          "power": 100
+        },
+        {
+          "soc": 15,
+          "power": 100
+        },
+        {
+          "soc": 19,
+          "power": 100
+        },
+        {
+          "soc": 20,
+          "power": 100
+        },
+        {
+          "soc": 25,
+          "power": 98
+        },
+        {
+          "soc": 30,
+          "power": 99
+        },
+        {
+          "soc": 35,
+          "power": 99
+        },
+        {
+          "soc": 40,
+          "power": 88
+        },
+        {
+          "soc": 45,
+          "power": 88
+        },
+        {
+          "soc": 50,
+          "power": 84
+        },
+        {
+          "soc": 55,
+          "power": 84
+        },
+        {
+          "soc": 60,
+          "power": 58
+        },
+        {
+          "soc": 65,
+          "power": 58
+        },
+        {
+          "soc": 70,
+          "power": 46
+        },
+        {
+          "soc": 75,
+          "power": 48
+        },
+        {
+          "soc": 80,
+          "power": 26
+        },
+        {
+          "soc": 85,
+          "power": 26
+        },
+        {
+          "soc": 90,
+          "power": 10
+        }
+      ],
+      "chargingDC_confidence": "estimated",
+      "availability": "available",
+      "notes": "Édition limitée."
+    },
+    {
+      "id": "citroen-e-c3-aircross-max-54",
+      "label": "Max · 54 kWh",
+      "battery": "long-range",
+      "trim": "Max",
+      "wheelSize_inches": 17,
+      "tyreType": "summer",
+      "options": [],
+      "acceleration_0_100_s": 12.4,
+      "usableCapacity_kWh": 52.8,
+      "price_EUR": 34150,
+      "monthlyLease_EUR": 134,
+      "leasingSocialEligible": true,
+      "wltp_km": 401,
+      "wltp_consumption_kWh_100km": 16,
+      "realRange": {
+        "mixed_km": 292,
+        "highway_130_km": 219,
+        "urban_km": 373,
+        "winter_minus5_km": 172,
+        "confidence": "estimated"
+      },
+      "rangeTests": [],
+      "chargingDC_peak_kW": 100,
+      "chargingDC_10_80_min": 31,
+      "chargingDC_kWh_30min": 36,
+      "chargingCurve": [
+        {
+          "soc": 10,
+          "power": 100
+        },
+        {
+          "soc": 15,
+          "power": 100
+        },
+        {
+          "soc": 19,
+          "power": 100
+        },
+        {
+          "soc": 20,
+          "power": 100
+        },
+        {
+          "soc": 25,
+          "power": 98
+        },
+        {
+          "soc": 30,
+          "power": 99
+        },
+        {
+          "soc": 35,
+          "power": 99
+        },
+        {
+          "soc": 40,
+          "power": 88
+        },
+        {
+          "soc": 45,
+          "power": 88
+        },
+        {
+          "soc": 50,
+          "power": 84
+        },
+        {
+          "soc": 55,
+          "power": 84
+        },
+        {
+          "soc": 60,
+          "power": 58
+        },
+        {
+          "soc": 65,
+          "power": 58
+        },
+        {
+          "soc": 70,
+          "power": 46
+        },
+        {
+          "soc": 75,
+          "power": 48
+        },
+        {
+          "soc": 80,
+          "power": 26
+        },
+        {
+          "soc": 85,
+          "power": 26
+        },
+        {
+          "soc": 90,
+          "power": 10
+        }
+      ],
+      "chargingDC_confidence": "estimated",
+      "availability": "available",
+      "notes": null
+    },
+    {
+      "id": "citroen-e-c3-aircross-outdoor-54",
+      "label": "Outdoor · 54 kWh",
+      "battery": "long-range",
+      "trim": "Outdoor",
+      "wheelSize_inches": 17,
+      "tyreType": "summer",
+      "options": [],
+      "acceleration_0_100_s": 12.4,
+      "usableCapacity_kWh": 52.8,
+      "price_EUR": 35650,
+      "monthlyLease_EUR": null,
+      "leasingSocialEligible": false,
+      "wltp_km": 397,
+      "wltp_consumption_kWh_100km": 16.2,
+      "realRange": {
+        "mixed_km": 289,
+        "highway_130_km": 217,
+        "urban_km": 370,
+        "winter_minus5_km": 170,
+        "confidence": "estimated"
+      },
+      "rangeTests": [],
+      "chargingDC_peak_kW": 100,
+      "chargingDC_10_80_min": 31,
+      "chargingDC_kWh_30min": 36,
+      "chargingCurve": [
+        {
+          "soc": 10,
+          "power": 100
+        },
+        {
+          "soc": 15,
+          "power": 100
+        },
+        {
+          "soc": 19,
+          "power": 100
+        },
+        {
+          "soc": 20,
+          "power": 100
+        },
+        {
+          "soc": 25,
+          "power": 98
+        },
+        {
+          "soc": 30,
+          "power": 99
+        },
+        {
+          "soc": 35,
+          "power": 99
+        },
+        {
+          "soc": 40,
+          "power": 88
+        },
+        {
+          "soc": 45,
+          "power": 88
+        },
+        {
+          "soc": 50,
+          "power": 84
+        },
+        {
+          "soc": 55,
+          "power": 84
+        },
+        {
+          "soc": 60,
+          "power": 58
+        },
+        {
+          "soc": 65,
+          "power": 58
+        },
+        {
+          "soc": 70,
+          "power": 46
+        },
+        {
+          "soc": 75,
+          "power": 48
+        },
+        {
+          "soc": 80,
+          "power": 26
+        },
+        {
+          "soc": 85,
+          "power": 26
+        },
+        {
+          "soc": 90,
+          "power": 10
+        }
+      ],
+      "chargingDC_confidence": "estimated",
+      "availability": "available",
+      "notes": null
+    }
+  ],
+  "warranty": {
+    "vehicle_years": 8,
+    "vehicle_km": 160000,
+    "vehicle_condition": "si entretien dans le réseau Citroën (2 ans sinon)",
+    "battery_years": 8,
+    "battery_km": 160000,
+    "battery_soh_minimum_percent": 70
+  },
+  "keyFeatures": [
+    {
+      "category": "confort",
+      "label": "Suspension Citroën Advanced Comfort de série"
+    },
+    {
+      "category": "technologie",
+      "label": "Affichage tête haute de série, écran de 10,25\" dès la finition Plus"
+    },
+    {
+      "category": "technologie",
+      "label": "Chargeur 7,4 kW de série, 11 kW triphasé en option à 400 €"
+    },
+    {
+      "category": "design",
+      "label": "5 places seulement : les 7 places sont réservées aux versions thermiques"
+    },
+    {
+      "category": "confort",
+      "label": "Pack Hiver à 700 € sur Max, de série sur Outdoor (sièges, volant et pare-brise chauffants)"
+    }
+  ],
+  "verdict": {
+    "strengths": [
+      "Un SUV familial de 4,40 m dès 26 090 €, avec 460 L de coffre",
+      "La batterie de 54 kWh porte l'autonomie WLTP de 309 à 401 km",
+      "Leasing social de 114 à 134 € par mois selon la version (tarifs de juillet 2026)"
+    ],
+    "weaknesses": [
+      "Pas de pompe à chaleur, alors que la batterie LFP craint déjà le froid",
+      "Autoroute : environ 160 km entre deux recharges pour L'argus avec la 44 kWh",
+      "Performances modestes : 0 à 100 km/h en 12,4 s, 143 km/h au maximum"
+    ],
+    "idealUserProfile": "Famille qui roule surtout autour de chez elle et veut de l'espace et du confort au prix d'une citadine.",
+    "notIdealFor": "Longs trajets réguliers sur autoroute, ou familles qui ont besoin de 7 places."
+  },
+  "lastUpdated": "2026-12-21",
+  "sources": [
+    "citroen-fr",
+    "largus",
+    "auto-bild",
+    "automobile-propre",
+    "ademe-ecoscore"
+  ],
+  "imageCredit": "Constructeur"
+}

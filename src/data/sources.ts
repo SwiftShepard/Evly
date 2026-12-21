@@ -72,6 +72,36 @@ export const SOURCES: Record<string, Source> = {
     protocolUrl: null,
     trustLevel: "medium",
   },
+  adac: {
+    id: "adac",
+    name: "ADAC",
+    type: "magazine",
+    url: "https://www.adac.de",
+    description:
+      "Automobile-club allemand. Autotest et Ecotest sur protocole constant : consommation mesurée pertes de charge comprises, courbe de recharge rapide relevée de 10 à 80 %.",
+    protocolUrl: null,
+    trustLevel: "high",
+  },
+  alvolante: {
+    id: "alvolante",
+    name: "alVolante",
+    type: "magazine",
+    url: "https://www.alvolante.it",
+    description:
+      "Magazine automobile italien. Essais avec relevés propres : autonomie sur route et sur autoroute à 110 et 130 km/h, accélérations, vitesse de pointe et freinage.",
+    protocolUrl: null,
+    trustLevel: "medium",
+  },
+  "auto-bild": {
+    id: "auto-bild",
+    name: "Auto Bild",
+    type: "magazine",
+    url: "https://www.autobild.de",
+    description:
+      "Magazine automobile allemand. Essais chiffrés sur une boucle routière de 155 km, avec consommation et autonomie publiées.",
+    protocolUrl: null,
+    trustLevel: "medium",
+  },
   "insideevs-de": {
     id: "insideevs-de",
     name: "InsideEVs Allemagne",
@@ -219,6 +249,36 @@ export const SOURCES: Record<string, Source> = {
     url: "https://www.dsautomobiles.fr/outils/demandez-une-brochure.html",
     description:
       "Grilles « Tarifs & caractéristiques techniques » officielles (octobre 2026 pour N°4, N°7 et N°8, juin 2026 pour la DS 3) : prix, masses, temps de recharge. Autonomie et consommation WLTP de chaque version relevées dans le configurateur DS Store. À recouper avec les mesures terrain pour l'autonomie réelle.",
+    protocolUrl: null,
+    trustLevel: "medium",
+  },
+  "mg-fr": {
+    id: "mg-fr",
+    name: "MG Motor France (tarifs et caractéristiques)",
+    type: "manufacturer",
+    url: "https://www.mgmotor.fr/",
+    description:
+      "Tarifs et fiches techniques officiels : prix catalogue, équipements, batteries, temps de recharge et autonomie WLTP de chaque version. Le prix affiché en ligne peut être celui d'une offre du mois. À recouper avec les mesures terrain pour l'autonomie réelle.",
+    protocolUrl: null,
+    trustLevel: "medium",
+  },
+  "fiat-fr": {
+    id: "fiat-fr",
+    name: "Fiat France (tarifs et caractéristiques)",
+    type: "manufacturer",
+    url: "https://www.fiat.fr/modeles/grande-panda-electrique",
+    description:
+      "Brochure officielle : équipements, packs, options, masses et temps de recharge. Autonomie et consommation WLTP de chaque version relevées dans le configurateur, dont les prix en ligne déduisent la remise du moment. À recouper avec les mesures terrain pour l'autonomie réelle.",
+    protocolUrl: null,
+    trustLevel: "medium",
+  },
+  "opel-fr": {
+    id: "opel-fr",
+    name: "Opel France (tarifs et caractéristiques)",
+    type: "manufacturer",
+    url: "https://www.opel.fr/tools/brochures-price-lists.html",
+    description:
+      "Grilles « Tarifs » officielles (décembre 2026 pour le Grandland et le Frontera) : prix catalogue, équipements, masses, temps de recharge. Autonomie et consommation WLTP de chaque version relevées dans le configurateur Opel Store. À recouper avec les mesures terrain pour l'autonomie réelle.",
     protocolUrl: null,
     trustLevel: "medium",
   },

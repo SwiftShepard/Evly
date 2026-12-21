@@ -152,7 +152,7 @@ export default function TemperatureSlider({ chemistry = "NMC", heatPump, initial
         <div className="flex flex-col gap-3 mt-1">
           <div className="flex items-center justify-between pt-1 border-t border-[var(--color-border)] border-dashed">
             <span id={pacLabelId} className="font-mono text-[9px] uppercase tracking-[0.08em] text-[var(--color-text-faint)]">
-              Pompe à chaleur (PAC){pac === null && " · non renseignée"}
+              Pompe à chaleur (PAC){pac === null && (heatPump === "option" ? " · en option" : " · non renseignée")}
             </span>
             <button
               type="button"

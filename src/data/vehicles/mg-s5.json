@@ -1,0 +1,753 @@
+{
+  "slug": "mg-s5",
+  "brand": "MG",
+  "model": "S5 EV",
+  "variant": "49 / 64 kWh",
+  "bodyType": "SUV compact",
+  "segment": "C",
+  "productionCountry": "Chine",
+  "assemblyPlant": "Chine (usine non précisée par MG)",
+  "releaseYear": 2025,
+  "marketAvailability": "Disponible",
+  "power_kW": 170,
+  "power_hp": 231,
+  "torque_Nm": 350,
+  "drivetrain": "RWD",
+  "motors": 1,
+  "acceleration_0_100_s": 6.3,
+  "topSpeed_kmh": 190,
+  "usableCapacity_kWh": 62.2,
+  "grossCapacity_kWh": 64,
+  "chemistry": "NMC",
+  "heatPump": "none",
+  "architecture_V": 400,
+  "mass_kg": 1755,
+  "wltp_max_km": 480,
+  "wltp_min_km": 340,
+  "realRange": {
+    "mixed_km": 356,
+    "highway_130_km": 265,
+    "urban_km": 460,
+    "winter_minus5_km": 239,
+    "confidence": "bjorn_nyland",
+    "highway_120_km": 294
+  },
+  "consumption_mixed_kWh_per_100km": 15.5,
+  "consumption_highway_kWh_per_100km": 22.8,
+  "consumption_winter_kWh_per_100km": 26,
+  "dragCoefficient_Cx": 0.28,
+  "chargingDC": {
+    "peakPower_kW": 140,
+    "time_10_80_min": 26,
+    "kWh_added_30min": 46,
+    "confidence": "tested"
+  },
+  "chargingAC": {
+    "onboardCharger_kW": 11,
+    "phases": 3,
+    "time_0_100_h": 7
+  },
+  "plugAndCharge": false,
+  "v2l": true,
+  "v2g": false,
+  "v2l_option_EUR": null,
+  "chargingCurve": [
+    {
+      "soc": 10,
+      "power": 128
+    },
+    {
+      "soc": 15,
+      "power": 135
+    },
+    {
+      "soc": 20,
+      "power": 136
+    },
+    {
+      "soc": 25,
+      "power": 136
+    },
+    {
+      "soc": 30,
+      "power": 137
+    },
+    {
+      "soc": 35,
+      "power": 138
+    },
+    {
+      "soc": 40,
+      "power": 139
+    },
+    {
+      "soc": 45,
+      "power": 139
+    },
+    {
+      "soc": 46,
+      "power": 140
+    },
+    {
+      "soc": 50,
+      "power": 116
+    },
+    {
+      "soc": 55,
+      "power": 116
+    },
+    {
+      "soc": 60,
+      "power": 87
+    },
+    {
+      "soc": 65,
+      "power": 70
+    },
+    {
+      "soc": 70,
+      "power": 64
+    },
+    {
+      "soc": 75,
+      "power": 59
+    },
+    {
+      "soc": 80,
+      "power": 54
+    },
+    {
+      "soc": 85,
+      "power": 31
+    },
+    {
+      "soc": 90,
+      "power": 24
+    },
+    {
+      "soc": 95,
+      "power": 15
+    },
+    {
+      "soc": 100,
+      "power": 4
+    }
+  ],
+  "rangeTests": [
+    {
+      "sourceId": "nyland",
+      "testDate": null,
+      "speed_kmh": 90,
+      "range_km": 418,
+      "consumption_kWh_100km": 15.4,
+      "temperature_C": 16,
+      "wheelSize_inches": 18,
+      "tyreModel": "Bridgestone Turanza",
+      "protocol": "nyland",
+      "videoUrl": null,
+      "notes": "Essai Nyland « MGS5 64 kWh » (été, route sèche)."
+    },
+    {
+      "sourceId": "nyland",
+      "testDate": null,
+      "speed_kmh": 120,
+      "range_km": 294,
+      "consumption_kWh_100km": 21.9,
+      "temperature_C": 17,
+      "wheelSize_inches": 18,
+      "tyreModel": "Bridgestone Turanza",
+      "protocol": "nyland",
+      "videoUrl": null,
+      "notes": "Essai Nyland « MGS5 64 kWh » (été, route sèche)."
+    },
+    {
+      "sourceId": "automobile-propre",
+      "testDate": "2025-11",
+      "speed_kmh": null,
+      "range_km": 401,
+      "consumption_kWh_100km": 15.5,
+      "temperature_C": 14,
+      "wheelSize_inches": 18,
+      "tyreModel": "Bridgestone Turanza T005 225/55 R18",
+      "protocol": "tested-other",
+      "videoUrl": null,
+      "url": "https://www.bevolt.com/fr-fr/automobile/essais-et-tests/supertests-electrique/272996-supertest-mg-s5-ev-les-consommations-et-autonomies-mesurees-de-notre-essai/",
+      "notes": "Supertest Automobile Propre (Luxury 64 kWh), parcours mixte."
+    },
+    {
+      "sourceId": "automobile-propre",
+      "testDate": "2025-11",
+      "speed_kmh": 90,
+      "range_km": 432,
+      "consumption_kWh_100km": 14.4,
+      "temperature_C": null,
+      "wheelSize_inches": 18,
+      "tyreModel": "Bridgestone Turanza T005 225/55 R18",
+      "protocol": "tested-other",
+      "videoUrl": null,
+      "url": "https://www.bevolt.com/fr-fr/automobile/essais-et-tests/supertests-electrique/272996-supertest-mg-s5-ev-les-consommations-et-autonomies-mesurees-de-notre-essai/",
+      "notes": "Supertest Automobile Propre (Luxury 64 kWh), vitesse stabilisée."
+    },
+    {
+      "sourceId": "automobile-propre",
+      "testDate": "2025-11",
+      "speed_kmh": 110,
+      "range_km": 346,
+      "consumption_kWh_100km": 18,
+      "temperature_C": null,
+      "wheelSize_inches": 18,
+      "tyreModel": "Bridgestone Turanza T005 225/55 R18",
+      "protocol": "tested-other",
+      "videoUrl": null,
+      "url": "https://www.bevolt.com/fr-fr/automobile/essais-et-tests/supertests-electrique/272996-supertest-mg-s5-ev-les-consommations-et-autonomies-mesurees-de-notre-essai/",
+      "notes": "Supertest Automobile Propre (Luxury 64 kWh), vitesse stabilisée."
+    },
+    {
+      "sourceId": "automobile-propre",
+      "testDate": "2025-11",
+      "speed_kmh": 130,
+      "range_km": 273,
+      "consumption_kWh_100km": 22.8,
+      "temperature_C": null,
+      "wheelSize_inches": 18,
+      "tyreModel": "Bridgestone Turanza T005 225/55 R18",
+      "protocol": "tested-other",
+      "videoUrl": null,
+      "url": "https://www.bevolt.com/fr-fr/automobile/essais-et-tests/supertests-electrique/272996-supertest-mg-s5-ev-les-consommations-et-autonomies-mesurees-de-notre-essai/",
+      "notes": "Supertest Automobile Propre (Luxury 64 kWh), vitesse stabilisée."
+    }
+  ],
+  "thousandKmChallenge": {
+    "sourceId": "nyland",
+    "totalTime_minutes": 620,
+    "averageSpeed_kmh": 96.8,
+    "averageConsumption_Wh_km": 253,
+    "chargingStops": null,
+    "averageTemperature_C": 5,
+    "testDate": "2025-05",
+    "videoUrl": null,
+    "confidence": "tested"
+  },
+  "length_mm": 4476,
+  "width_mm": 1849,
+  "height_mm": 1621,
+  "wheelbase_mm": 2730,
+  "trunkCapacity_L": 453,
+  "trunkCapacityFolded_L": 1441,
+  "frunkCapacity_L": null,
+  "trims": [
+    {
+      "name": "Comfort 49 kWh",
+      "price_EUR": 32490,
+      "batteryUsed": "49 kWh LFP",
+      "equipmentHighlights": [
+        "Écran de 12,8\", navigation, CarPlay et Android Auto sans fil",
+        "Sièges avant et volant chauffants",
+        "Caméra de recul, régulateur adaptatif et V2L"
+      ]
+    },
+    {
+      "name": "Comfort 64 kWh",
+      "price_EUR": 35990,
+      "batteryUsed": "64 kWh NMC",
+      "equipmentHighlights": [
+        "Écran de 12,8\", navigation, CarPlay et Android Auto sans fil",
+        "Sièges avant et volant chauffants",
+        "Caméra de recul, régulateur adaptatif et V2L"
+      ]
+    },
+    {
+      "name": "Luxury 64 kWh",
+      "price_EUR": 38490,
+      "batteryUsed": "64 kWh NMC",
+      "equipmentHighlights": [
+        "Pompe à chaleur",
+        "Caméra 360°, hayon électrique et recharge par induction",
+        "Siège conducteur électrique et jantes alliage 18\""
+      ]
+    }
+  ],
+  "leasingSocialEligible": false,
+  "leasingSocial_EUR_per_month": null,
+  "availableAids": [],
+  "configurations": [
+    {
+      "id": "mg-s5-comfort-49",
+      "label": "Comfort · 49 kWh",
+      "battery": "standard",
+      "trim": "Comfort",
+      "wheelSize_inches": 17,
+      "tyreType": "summer",
+      "options": [],
+      "power_kW": 125,
+      "power_hp": 170,
+      "torque_Nm": 250,
+      "acceleration_0_100_s": 8,
+      "topSpeed_kmh": 170,
+      "chemistry": "LFP",
+      "usableCapacity_kWh": 47.1,
+      "price_EUR": 32490,
+      "monthlyLease_EUR": null,
+      "leasingSocialEligible": false,
+      "wltp_km": 340,
+      "wltp_consumption_kWh_100km": 16.6,
+      "realRange": {
+        "mixed_km": 260,
+        "highway_130_km": 194,
+        "urban_km": 336,
+        "winter_minus5_km": 153,
+        "confidence": "estimated"
+      },
+      "rangeTests": [],
+      "chargingDC_peak_kW": 120,
+      "chargingDC_10_80_min": 24,
+      "chargingDC_kWh_30min": 36,
+      "chargingCurve": null,
+      "chargingDC_confidence": "manufacturer",
+      "availability": "available",
+      "notes": null,
+      "chargingAC": {
+        "onboardCharger_kW": 7,
+        "phases": 1,
+        "time_0_100_h": 7.5
+      }
+    },
+    {
+      "id": "mg-s5-comfort-64",
+      "label": "Comfort · 64 kWh",
+      "battery": "long-range",
+      "trim": "Comfort",
+      "wheelSize_inches": 17,
+      "tyreType": "summer",
+      "options": [],
+      "usableCapacity_kWh": 62.2,
+      "price_EUR": 35990,
+      "monthlyLease_EUR": null,
+      "leasingSocialEligible": false,
+      "wltp_km": 480,
+      "wltp_consumption_kWh_100km": 15.5,
+      "realRange": {
+        "mixed_km": 356,
+        "highway_130_km": 265,
+        "urban_km": 460,
+        "winter_minus5_km": 239,
+        "confidence": "bjorn_nyland",
+        "highway_120_km": 294
+      },
+      "rangeTests": [
+        {
+          "sourceId": "nyland",
+          "testDate": null,
+          "speed_kmh": 90,
+          "range_km": 418,
+          "consumption_kWh_100km": 15.4,
+          "temperature_C": 16,
+          "wheelSize_inches": 18,
+          "tyreModel": "Bridgestone Turanza",
+          "protocol": "nyland",
+          "videoUrl": null,
+          "notes": "Essai Nyland « MGS5 64 kWh » (été, route sèche)."
+        },
+        {
+          "sourceId": "nyland",
+          "testDate": null,
+          "speed_kmh": 120,
+          "range_km": 294,
+          "consumption_kWh_100km": 21.9,
+          "temperature_C": 17,
+          "wheelSize_inches": 18,
+          "tyreModel": "Bridgestone Turanza",
+          "protocol": "nyland",
+          "videoUrl": null,
+          "notes": "Essai Nyland « MGS5 64 kWh » (été, route sèche)."
+        },
+        {
+          "sourceId": "automobile-propre",
+          "testDate": "2025-11",
+          "speed_kmh": null,
+          "range_km": 401,
+          "consumption_kWh_100km": 15.5,
+          "temperature_C": 14,
+          "wheelSize_inches": 18,
+          "tyreModel": "Bridgestone Turanza T005 225/55 R18",
+          "protocol": "tested-other",
+          "videoUrl": null,
+          "url": "https://www.bevolt.com/fr-fr/automobile/essais-et-tests/supertests-electrique/272996-supertest-mg-s5-ev-les-consommations-et-autonomies-mesurees-de-notre-essai/",
+          "notes": "Supertest Automobile Propre (Luxury 64 kWh), parcours mixte."
+        },
+        {
+          "sourceId": "automobile-propre",
+          "testDate": "2025-11",
+          "speed_kmh": 90,
+          "range_km": 432,
+          "consumption_kWh_100km": 14.4,
+          "temperature_C": null,
+          "wheelSize_inches": 18,
+          "tyreModel": "Bridgestone Turanza T005 225/55 R18",
+          "protocol": "tested-other",
+          "videoUrl": null,
+          "url": "https://www.bevolt.com/fr-fr/automobile/essais-et-tests/supertests-electrique/272996-supertest-mg-s5-ev-les-consommations-et-autonomies-mesurees-de-notre-essai/",
+          "notes": "Supertest Automobile Propre (Luxury 64 kWh), vitesse stabilisée."
+        },
+        {
+          "sourceId": "automobile-propre",
+          "testDate": "2025-11",
+          "speed_kmh": 110,
+          "range_km": 346,
+          "consumption_kWh_100km": 18,
+          "temperature_C": null,
+          "wheelSize_inches": 18,
+          "tyreModel": "Bridgestone Turanza T005 225/55 R18",
+          "protocol": "tested-other",
+          "videoUrl": null,
+          "url": "https://www.bevolt.com/fr-fr/automobile/essais-et-tests/supertests-electrique/272996-supertest-mg-s5-ev-les-consommations-et-autonomies-mesurees-de-notre-essai/",
+          "notes": "Supertest Automobile Propre (Luxury 64 kWh), vitesse stabilisée."
+        },
+        {
+          "sourceId": "automobile-propre",
+          "testDate": "2025-11",
+          "speed_kmh": 130,
+          "range_km": 273,
+          "consumption_kWh_100km": 22.8,
+          "temperature_C": null,
+          "wheelSize_inches": 18,
+          "tyreModel": "Bridgestone Turanza T005 225/55 R18",
+          "protocol": "tested-other",
+          "videoUrl": null,
+          "url": "https://www.bevolt.com/fr-fr/automobile/essais-et-tests/supertests-electrique/272996-supertest-mg-s5-ev-les-consommations-et-autonomies-mesurees-de-notre-essai/",
+          "notes": "Supertest Automobile Propre (Luxury 64 kWh), vitesse stabilisée."
+        }
+      ],
+      "chargingDC_peak_kW": 140,
+      "chargingDC_10_80_min": 26,
+      "chargingDC_kWh_30min": 46,
+      "chargingCurve": [
+        {
+          "soc": 10,
+          "power": 128
+        },
+        {
+          "soc": 15,
+          "power": 135
+        },
+        {
+          "soc": 20,
+          "power": 136
+        },
+        {
+          "soc": 25,
+          "power": 136
+        },
+        {
+          "soc": 30,
+          "power": 137
+        },
+        {
+          "soc": 35,
+          "power": 138
+        },
+        {
+          "soc": 40,
+          "power": 139
+        },
+        {
+          "soc": 45,
+          "power": 139
+        },
+        {
+          "soc": 46,
+          "power": 140
+        },
+        {
+          "soc": 50,
+          "power": 116
+        },
+        {
+          "soc": 55,
+          "power": 116
+        },
+        {
+          "soc": 60,
+          "power": 87
+        },
+        {
+          "soc": 65,
+          "power": 70
+        },
+        {
+          "soc": 70,
+          "power": 64
+        },
+        {
+          "soc": 75,
+          "power": 59
+        },
+        {
+          "soc": 80,
+          "power": 54
+        },
+        {
+          "soc": 85,
+          "power": 31
+        },
+        {
+          "soc": 90,
+          "power": 24
+        },
+        {
+          "soc": 95,
+          "power": 15
+        },
+        {
+          "soc": 100,
+          "power": 4
+        }
+      ],
+      "chargingDC_confidence": "tested",
+      "availability": "available",
+      "notes": null
+    },
+    {
+      "id": "mg-s5-luxury-64",
+      "label": "Luxury · 64 kWh",
+      "battery": "long-range",
+      "trim": "Luxury",
+      "wheelSize_inches": 18,
+      "tyreType": "summer",
+      "options": [],
+      "heatPump": "standard",
+      "usableCapacity_kWh": 62.2,
+      "price_EUR": 38490,
+      "monthlyLease_EUR": null,
+      "leasingSocialEligible": false,
+      "wltp_km": 465,
+      "wltp_consumption_kWh_100km": 16,
+      "realRange": {
+        "mixed_km": 356,
+        "highway_130_km": 265,
+        "urban_km": 460,
+        "winter_minus5_km": 274,
+        "confidence": "bjorn_nyland",
+        "highway_120_km": 294
+      },
+      "rangeTests": [
+        {
+          "sourceId": "nyland",
+          "testDate": null,
+          "speed_kmh": 90,
+          "range_km": 418,
+          "consumption_kWh_100km": 15.4,
+          "temperature_C": 16,
+          "wheelSize_inches": 18,
+          "tyreModel": "Bridgestone Turanza",
+          "protocol": "nyland",
+          "videoUrl": null,
+          "notes": "Essai Nyland « MGS5 64 kWh » (été, route sèche)."
+        },
+        {
+          "sourceId": "nyland",
+          "testDate": null,
+          "speed_kmh": 120,
+          "range_km": 294,
+          "consumption_kWh_100km": 21.9,
+          "temperature_C": 17,
+          "wheelSize_inches": 18,
+          "tyreModel": "Bridgestone Turanza",
+          "protocol": "nyland",
+          "videoUrl": null,
+          "notes": "Essai Nyland « MGS5 64 kWh » (été, route sèche)."
+        },
+        {
+          "sourceId": "automobile-propre",
+          "testDate": "2025-11",
+          "speed_kmh": null,
+          "range_km": 401,
+          "consumption_kWh_100km": 15.5,
+          "temperature_C": 14,
+          "wheelSize_inches": 18,
+          "tyreModel": "Bridgestone Turanza T005 225/55 R18",
+          "protocol": "tested-other",
+          "videoUrl": null,
+          "url": "https://www.bevolt.com/fr-fr/automobile/essais-et-tests/supertests-electrique/272996-supertest-mg-s5-ev-les-consommations-et-autonomies-mesurees-de-notre-essai/",
+          "notes": "Supertest Automobile Propre (Luxury 64 kWh), parcours mixte."
+        },
+        {
+          "sourceId": "automobile-propre",
+          "testDate": "2025-11",
+          "speed_kmh": 90,
+          "range_km": 432,
+          "consumption_kWh_100km": 14.4,
+          "temperature_C": null,
+          "wheelSize_inches": 18,
+          "tyreModel": "Bridgestone Turanza T005 225/55 R18",
+          "protocol": "tested-other",
+          "videoUrl": null,
+          "url": "https://www.bevolt.com/fr-fr/automobile/essais-et-tests/supertests-electrique/272996-supertest-mg-s5-ev-les-consommations-et-autonomies-mesurees-de-notre-essai/",
+          "notes": "Supertest Automobile Propre (Luxury 64 kWh), vitesse stabilisée."
+        },
+        {
+          "sourceId": "automobile-propre",
+          "testDate": "2025-11",
+          "speed_kmh": 110,
+          "range_km": 346,
+          "consumption_kWh_100km": 18,
+          "temperature_C": null,
+          "wheelSize_inches": 18,
+          "tyreModel": "Bridgestone Turanza T005 225/55 R18",
+          "protocol": "tested-other",
+          "videoUrl": null,
+          "url": "https://www.bevolt.com/fr-fr/automobile/essais-et-tests/supertests-electrique/272996-supertest-mg-s5-ev-les-consommations-et-autonomies-mesurees-de-notre-essai/",
+          "notes": "Supertest Automobile Propre (Luxury 64 kWh), vitesse stabilisée."
+        },
+        {
+          "sourceId": "automobile-propre",
+          "testDate": "2025-11",
+          "speed_kmh": 130,
+          "range_km": 273,
+          "consumption_kWh_100km": 22.8,
+          "temperature_C": null,
+          "wheelSize_inches": 18,
+          "tyreModel": "Bridgestone Turanza T005 225/55 R18",
+          "protocol": "tested-other",
+          "videoUrl": null,
+          "url": "https://www.bevolt.com/fr-fr/automobile/essais-et-tests/supertests-electrique/272996-supertest-mg-s5-ev-les-consommations-et-autonomies-mesurees-de-notre-essai/",
+          "notes": "Supertest Automobile Propre (Luxury 64 kWh), vitesse stabilisée."
+        }
+      ],
+      "chargingDC_peak_kW": 140,
+      "chargingDC_10_80_min": 26,
+      "chargingDC_kWh_30min": 46,
+      "chargingCurve": [
+        {
+          "soc": 10,
+          "power": 128
+        },
+        {
+          "soc": 15,
+          "power": 135
+        },
+        {
+          "soc": 20,
+          "power": 136
+        },
+        {
+          "soc": 25,
+          "power": 136
+        },
+        {
+          "soc": 30,
+          "power": 137
+        },
+        {
+          "soc": 35,
+          "power": 138
+        },
+        {
+          "soc": 40,
+          "power": 139
+        },
+        {
+          "soc": 45,
+          "power": 139
+        },
+        {
+          "soc": 46,
+          "power": 140
+        },
+        {
+          "soc": 50,
+          "power": 116
+        },
+        {
+          "soc": 55,
+          "power": 116
+        },
+        {
+          "soc": 60,
+          "power": 87
+        },
+        {
+          "soc": 65,
+          "power": 70
+        },
+        {
+          "soc": 70,
+          "power": 64
+        },
+        {
+          "soc": 75,
+          "power": 59
+        },
+        {
+          "soc": 80,
+          "power": 54
+        },
+        {
+          "soc": 85,
+          "power": 31
+        },
+        {
+          "soc": 90,
+          "power": 24
+        },
+        {
+          "soc": 95,
+          "power": 15
+        },
+        {
+          "soc": 100,
+          "power": 4
+        }
+      ],
+      "chargingDC_confidence": "tested",
+      "availability": "available",
+      "notes": null
+    }
+  ],
+  "warranty": {
+    "vehicle_years": 7,
+    "vehicle_km": 150000,
+    "battery_years": 7,
+    "battery_km": 150000,
+    "battery_soh_minimum_percent": 70
+  },
+  "keyFeatures": [
+    {
+      "category": "technologie",
+      "label": "Écran de 12,8\" avec navigation et prise de courant extérieure (V2L) de série"
+    },
+    {
+      "category": "confort",
+      "label": "Sièges avant et volant chauffants de série, pompe à chaleur sur Luxury seulement"
+    },
+    {
+      "category": "securite",
+      "label": "Régulateur adaptatif, surveillance des angles morts et maintien dans la voie de série"
+    },
+    {
+      "category": "technologie",
+      "label": "Préchauffage de la batterie avant une recharge rapide"
+    }
+  ],
+  "verdict": {
+    "strengths": [
+      "273 km mesurés à 130 km/h avec la 64 kWh, et 26 à 28 min de 10 à 80 % selon les essais",
+      "Équipement complet dès la Comfort : navigation, sièges et volant chauffants, V2L",
+      "Garantie de 7 ans ou 150 000 km"
+    ],
+    "weaknesses": [
+      "Fabriquée en Chine : ni prime CEE ni leasing social",
+      "Pompe à chaleur réservée à la Luxury à 38 490 €",
+      "Chargeur AC limité à 7 kW sur la 49 kWh"
+    ],
+    "idealUserProfile": "Famille qui veut un SUV compact bien équipé, capable de vraies étapes sur autoroute, sans compter sur les aides.",
+    "notIdealFor": "Foyers qui ont droit à la prime CEE ou au leasing social : une rivale fabriquée en Europe peut alors revenir moins cher."
+  },
+  "lastUpdated": "2026-12-21",
+  "sources": [
+    "mg-fr",
+    "automobile-propre",
+    "nyland"
+  ],
+  "imageCredit": "Constructeur"
+}

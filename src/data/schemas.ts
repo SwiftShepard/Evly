@@ -161,9 +161,15 @@ const VehicleConfigurationSchema = z.object({
   /** Chimie de cette version quand elle diffère du reste de la gamme (37 kWh LFP / 52 kWh NMC) */
   chemistry: z.enum(["NMC", "LFP", "NCM"]).optional(),
   topSpeed_kmh: z.number().int().positive().optional(),
+  /** Pompe à chaleur de cette version quand elle diffère du modèle (MG S5 : Luxury seulement) */
+  heatPump: z.enum(["standard", "option", "none"]).optional(),
 
   // Données qui dépendent de la configuration
   usableCapacity_kWh: z.number().positive().optional(),
+  // Seulement si la version diffère du modèle (4 roues motrices, coffre réduit) ; absents, ceux du modèle
+  drivetrain: z.enum(["FWD", "RWD", "AWD"]).optional(),
+  motors: z.number().int().min(1).max(4).optional(),
+  trunkCapacity_L: z.number().int().nonnegative().optional(),
   price_EUR: z.number().int().positive().nullable(), // null = prix non encore communiqué
   monthlyLease_EUR: z.number().int().nonnegative().nullable(),
   leasingSocialEligible: z.boolean(),
@@ -192,6 +198,10 @@ const VehicleConfigurationSchema = z.object({
   // Origine des valeurs de recharge de cette version (« tested » : courbe relevée par Nyland) ;
   // absente, la confiance du modèle s'applique
   chargingDC_confidence: ConfidenceSchema.optional(),
+  /** Prix de la charge rapide quand elle est en option sur cette version (ë-C3 30 kWh : 500 €) ; absent, de série */
+  chargingDC_option_EUR: z.number().int().positive().optional(),
+  /** Recharge à domicile de cette version quand elle diffère du modèle (MG S5 49 kWh : 7 kW au lieu de 11) */
+  chargingAC: ChargingAcSchema.optional(),
 
   // Métadonnées
   availability: z.enum(["available", "discontinued", "upcoming"]).default("available"),
@@ -244,7 +254,8 @@ export const VehicleSchema = z.object({
   consumption_mixed_kWh_per_100km: z.number().positive(),
   consumption_highway_kWh_per_100km: z.number().positive(),
   consumption_winter_kWh_per_100km: z.number().positive(),
-  dragCoefficient_Cx: z.number().positive(),
+  /** null : Cx non publié par le constructeur (ë-C3 Aircross) */
+  dragCoefficient_Cx: z.number().positive().nullable(),
 
   // Recharge (de la config par défaut)
   chargingDC: ChargingDcSchema,

@@ -24,9 +24,9 @@
   "wltp_max_km": 646,
   "wltp_min_km": 423,
   "realRange": {
-    "mixed_km": 354,
-    "highway_130_km": 266,
-    "urban_km": 453,
+    "mixed_km": 353,
+    "highway_130_km": 265,
+    "urban_km": 451,
     "winter_minus5_km": 225,
     "confidence": "estimated"
   },
@@ -138,9 +138,9 @@
       "wltp_km": 423,
       "wltp_consumption_kWh_100km": 13.7,
       "realRange": {
-        "mixed_km": 299,
+        "mixed_km": 298,
         "highway_130_km": 224,
-        "urban_km": 383,
+        "urban_km": 381,
         "winter_minus5_km": 190,
         "confidence": "estimated"
       },
@@ -178,9 +178,9 @@
       "wltp_km": 501,
       "wltp_consumption_kWh_100km": 12.8,
       "realRange": {
-        "mixed_km": 354,
-        "highway_130_km": 266,
-        "urban_km": 453,
+        "mixed_km": 353,
+        "highway_130_km": 265,
+        "urban_km": 451,
         "winter_minus5_km": 225,
         "confidence": "estimated"
       },
@@ -218,10 +218,10 @@
       "wltp_km": 646,
       "wltp_consumption_kWh_100km": 13.9,
       "realRange": {
-        "mixed_km": 457,
-        "highway_130_km": 343,
-        "urban_km": 585,
-        "winter_minus5_km": 291,
+        "mixed_km": 455,
+        "highway_130_km": 342,
+        "urban_km": 582,
+        "winter_minus5_km": 290,
         "confidence": "estimated"
       },
       "rangeTests": [],
@@ -258,10 +258,10 @@
       "wltp_km": 630,
       "wltp_consumption_kWh_100km": 14.2,
       "realRange": {
-        "mixed_km": 446,
-        "highway_130_km": 335,
-        "urban_km": 571,
-        "winter_minus5_km": 284,
+        "mixed_km": 444,
+        "highway_130_km": 333,
+        "urban_km": 568,
+        "winter_minus5_km": 283,
         "confidence": "estimated"
       },
       "rangeTests": [],

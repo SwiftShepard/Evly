@@ -26,7 +26,7 @@
   "wltp_min_km": 504,
   "realRange": {
     "mixed_km": 540,
-    "highway_130_km": 405,
+    "highway_130_km": 406,
     "urban_km": 691,
     "winter_minus5_km": 369,
     "confidence": "estimated"
@@ -272,7 +272,7 @@
       "realRange": {
         "mixed_km": 396,
         "highway_130_km": 297,
-        "urban_km": 507,
+        "urban_km": 506,
         "winter_minus5_km": 271,
         "confidence": "estimated"
       },
@@ -485,7 +485,7 @@
       "wltp_consumption_kWh_100km": 16.7,
       "realRange": {
         "mixed_km": 379,
-        "highway_130_km": 284,
+        "highway_130_km": 285,
         "urban_km": 485,
         "winter_minus5_km": 259,
         "confidence": "estimated"
@@ -592,8 +592,8 @@
       "wltp_consumption_kWh_100km": 17.3,
       "realRange": {
         "mixed_km": 367,
-        "highway_130_km": 275,
-        "urban_km": 470,
+        "highway_130_km": 276,
+        "urban_km": 469,
         "winter_minus5_km": 251,
         "confidence": "estimated"
       },
@@ -695,7 +695,7 @@
       "wltp_consumption_kWh_100km": 16.1,
       "realRange": {
         "mixed_km": 540,
-        "highway_130_km": 405,
+        "highway_130_km": 406,
         "urban_km": 691,
         "winter_minus5_km": 369,
         "confidence": "estimated"
@@ -799,8 +799,8 @@
       "wltp_consumption_kWh_100km": 16.3,
       "realRange": {
         "mixed_km": 536,
-        "highway_130_km": 402,
-        "urban_km": 686,
+        "highway_130_km": 403,
+        "urban_km": 685,
         "winter_minus5_km": 367,
         "confidence": "estimated"
       },
@@ -903,7 +903,7 @@
       "wltp_consumption_kWh_100km": 17,
       "realRange": {
         "mixed_km": 515,
-        "highway_130_km": 386,
+        "highway_130_km": 387,
         "urban_km": 659,
         "winter_minus5_km": 352,
         "confidence": "estimated"
@@ -1007,8 +1007,8 @@
       "wltp_consumption_kWh_100km": 17.5,
       "realRange": {
         "mixed_km": 500,
-        "highway_130_km": 375,
-        "urban_km": 640,
+        "highway_130_km": 376,
+        "urban_km": 639,
         "winter_minus5_km": 342,
         "confidence": "estimated"
       },
@@ -1116,7 +1116,7 @@
       "realRange": {
         "mixed_km": 478,
         "highway_130_km": 359,
-        "urban_km": 612,
+        "urban_km": 611,
         "winter_minus5_km": 327,
         "confidence": "estimated"
       },

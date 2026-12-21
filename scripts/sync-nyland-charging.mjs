@@ -40,7 +40,7 @@ const MAPPING = {
   "byd-dolphin": [{ car: "BYD Dolphin 60 kWh", kWh: 60.4, configs: ["comfort", "design"] }],
   "byd-seal-u": [{ car: "BYD Seal U 89 kWh", kWh: 87, configs: ["design"] }],
   "byd-seal": [{ car: "BYD Seal 84 kWh", kWh: 82.5, configs: ["design-rwd", "excellence-awd"] }],
-  "citroen-e-c3": [{ car: "Citroen e-C3 45 kWh", kWh: 44, configs: ["you-44", "max-44"] }],
+  "citroen-e-c3": [{ car: "Citroen e-C3 45 kWh", kWh: 43.8, configs: ["you-44", "tonic-44", "plus-44", "collection-44", "max-44", "outdoor-44"] }],
   "citroen-e-c4": [
     { car: "Citroen e-C4 50 kWh", kWh: 46.3, configs: ["you-136", "plus-136", "x-you-136", "x-plus-136"] },
     { car: "Citroen e-C4X 54 kWh", kWh: 51, configs: ["plus-156", "max-156", "x-plus-156", "x-max-156"] },
@@ -74,6 +74,7 @@ const MAPPING = {
   "mg-marvel-r": [{ car: "MG Marvel R 70 kWh September 2022", kWh: 70, configs: ["comfort", "luxury", "performance"] }],
   "mg-mg4": [{ car: "MG4 64 kWh", kWh: 61.7, configs: ["luxury", "xpower"] }],
   "mg-mg5": [{ car: "MG5 61 kWh", kWh: 57.4, configs: ["luxury-61"] }],
+  "mg-s5": [{ car: "MGS5 64 kWh", kWh: 62.2, configs: ["comfort-64", "luxury-64"] }],
   "mg-zs-ev": [{ car: "MG ZS EV 72 kWh", kWh: 68.3, configs: ["comfort-70", "luxury-70"] }],
   "mini-cooper": [{ car: "Mini Cooper SE 54 kWh", kWh: 49.2, configs: ["se-classic"] }],
   "nio-et5": [

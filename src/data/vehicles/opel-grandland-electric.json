@@ -1,0 +1,1151 @@
+{
+  "slug": "opel-grandland-electric",
+  "brand": "Opel",
+  "model": "Grandland Electric",
+  "variant": "73 / 97 kWh · FWD/AWD",
+  "bodyType": "SUV familial",
+  "segment": "C",
+  "productionCountry": "Allemagne",
+  "assemblyPlant": "Eisenach",
+  "releaseYear": 2024,
+  "marketAvailability": "Disponible",
+  "power_kW": 170,
+  "power_hp": 230,
+  "torque_Nm": 345,
+  "drivetrain": "FWD",
+  "motors": 1,
+  "acceleration_0_100_s": 8.8,
+  "topSpeed_kmh": 170,
+  "usableCapacity_kWh": 97,
+  "grossCapacity_kWh": 104,
+  "chemistry": "NMC",
+  "heatPump": "option",
+  "architecture_V": 400,
+  "mass_kg": 2255,
+  "wltp_max_km": 694,
+  "wltp_min_km": 487,
+  "realRange": {
+    "mixed_km": 506,
+    "highway_130_km": 380,
+    "urban_km": 647,
+    "winter_minus5_km": 346,
+    "confidence": "estimated"
+  },
+  "consumption_mixed_kWh_per_100km": 17.3,
+  "consumption_highway_kWh_per_100km": 25.5,
+  "consumption_winter_kWh_per_100km": 28,
+  "dragCoefficient_Cx": 0.28,
+  "chargingDC": {
+    "peakPower_kW": 160,
+    "time_10_80_min": 39,
+    "kWh_added_30min": 56,
+    "confidence": "tested"
+  },
+  "chargingAC": {
+    "onboardCharger_kW": 11,
+    "phases": 3,
+    "time_0_100_h": 10
+  },
+  "plugAndCharge": false,
+  "v2l": true,
+  "v2g": false,
+  "v2l_option_EUR": 0,
+  "chargingCurve": [
+    {
+      "soc": 10,
+      "power": 156
+    },
+    {
+      "soc": 12,
+      "power": 159
+    },
+    {
+      "soc": 15,
+      "power": 158
+    },
+    {
+      "soc": 20,
+      "power": 156
+    },
+    {
+      "soc": 25,
+      "power": 153
+    },
+    {
+      "soc": 30,
+      "power": 143
+    },
+    {
+      "soc": 35,
+      "power": 131
+    },
+    {
+      "soc": 40,
+      "power": 118
+    },
+    {
+      "soc": 45,
+      "power": 107
+    },
+    {
+      "soc": 50,
+      "power": 99
+    },
+    {
+      "soc": 55,
+      "power": 93
+    },
+    {
+      "soc": 60,
+      "power": 86
+    },
+    {
+      "soc": 65,
+      "power": 79
+    },
+    {
+      "soc": 70,
+      "power": 71
+    },
+    {
+      "soc": 75,
+      "power": 63
+    },
+    {
+      "soc": 80,
+      "power": 59
+    },
+    {
+      "soc": 85,
+      "power": 55
+    },
+    {
+      "soc": 90,
+      "power": 46
+    }
+  ],
+  "rangeTests": [
+    {
+      "sourceId": "adac",
+      "testDate": "2025-12",
+      "speed_kmh": null,
+      "range_km": 550,
+      "consumption_kWh_100km": 20.2,
+      "temperature_C": null,
+      "wheelSize_inches": 20,
+      "tyreModel": "Michelin e.Primacy 235/50 R20",
+      "protocol": "tested-other",
+      "videoUrl": null,
+      "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/opel/grandland/2generation/345308/",
+      "notes": "Ecotest ADAC (Long Range GS, 97 kWh), cycle mixte ; consommation pertes de charge comprises (110,9 kWh pour remplir 96,9 kWh utiles)."
+    },
+    {
+      "sourceId": "auto-bild",
+      "testDate": "2025-09",
+      "speed_kmh": null,
+      "range_km": 538,
+      "consumption_kWh_100km": 19.7,
+      "temperature_C": 21,
+      "wheelSize_inches": 20,
+      "tyreModel": "Michelin Pilot Sport 4 SUV 235/50 R20",
+      "protocol": "tested-other",
+      "videoUrl": null,
+      "url": "https://www.autobild.de/artikel/opel-grandland-electric-lr-gs-test-28289191.html",
+      "notes": "Essai Auto Bild (Long Range GS, 97 kWh), boucle de 155 km ; autonomie telle que publiée."
+    }
+  ],
+  "thousandKmChallenge": null,
+  "length_mm": 4650,
+  "width_mm": 1905,
+  "height_mm": 1665,
+  "wheelbase_mm": 2784,
+  "trunkCapacity_L": 550,
+  "trunkCapacityFolded_L": 1645,
+  "frunkCapacity_L": 0,
+  "trims": [
+    {
+      "name": "Edition 213 ch 73 kWh",
+      "price_EUR": 43990,
+      "batteryUsed": "73 kWh",
+      "equipmentHighlights": [
+        "Deux écrans de 10\" (16\" avec le pack Infotainment à 800 €)",
+        "Caméra de recul panoramique 180° et régulateur adaptatif",
+        "Jantes 19\""
+      ]
+    },
+    {
+      "name": "GS 213 ch 73 kWh",
+      "price_EUR": 46690,
+      "batteryUsed": "73 kWh",
+      "equipmentHighlights": [
+        "Écran de 16\" avec navigation et recharge par induction",
+        "Sièges avant certifiés AGR et volant chauffants",
+        "Hayon motorisé et jantes alliage 19\""
+      ]
+    },
+    {
+      "name": "Ultimate 213 ch 73 kWh",
+      "price_EUR": 50290,
+      "batteryUsed": "73 kWh",
+      "equipmentHighlights": [
+        "Toit ouvrant panoramique et jantes alliage 20\"",
+        "Affichage tête haute et système audio Focal à 10 haut-parleurs",
+        "Sellerie Alcantara, siège conducteur électrique à mémoire"
+      ]
+    },
+    {
+      "name": "Edition 230 ch 97 kWh",
+      "price_EUR": 46090,
+      "batteryUsed": "97 kWh",
+      "equipmentHighlights": [
+        "Deux écrans de 10\" (16\" avec le pack Infotainment à 800 €)",
+        "Caméra de recul panoramique 180° et régulateur adaptatif",
+        "Jantes 19\""
+      ]
+    },
+    {
+      "name": "GS 230 ch 97 kWh",
+      "price_EUR": 50390,
+      "batteryUsed": "97 kWh",
+      "equipmentHighlights": [
+        "Écran de 16\" avec navigation et recharge par induction",
+        "Sièges avant certifiés AGR et volant chauffants",
+        "Hayon motorisé et jantes alliage 19\""
+      ]
+    },
+    {
+      "name": "Ultimate 230 ch 97 kWh",
+      "price_EUR": 54690,
+      "batteryUsed": "97 kWh",
+      "equipmentHighlights": [
+        "Toit ouvrant panoramique et jantes alliage 20\"",
+        "Affichage tête haute et système audio Focal à 10 haut-parleurs",
+        "Sellerie Alcantara, siège conducteur électrique à mémoire"
+      ]
+    },
+    {
+      "name": "Ultimate AWD 325 ch 73 kWh",
+      "price_EUR": 53690,
+      "batteryUsed": "73 kWh",
+      "equipmentHighlights": [
+        "Quatre roues motrices, 0 à 100 km/h en 6,1 s",
+        "Cuir Nappa, sièges avant ventilés et massants",
+        "Jantes 20\" à cache aérodynamique"
+      ]
+    }
+  ],
+  "leasingSocialEligible": false,
+  "leasingSocial_EUR_per_month": null,
+  "availableAids": [
+    {
+      "label": "Prime CEE",
+      "amount_EUR": 3620,
+      "conditions": "Coup de pouce CEE (règles du 1er septembre 2026) : montant selon le revenu fiscal du foyer, pour les versions sous le plafond de 47 000 € (Edition 73 et 97 kWh, GS 73 kWh)."
+    },
+    {
+      "label": "Majoration Batterie Européenne",
+      "amount_EUR": 2000,
+      "conditions": "Surbonification « production européenne » pour 2 des 4 versions homologuées (codes TVV) de la liste ADEME du 17 décembre 2026 : à confirmer selon la version."
+    }
+  ],
+  "configurations": [
+    {
+      "id": "opel-grandland-electric-edition-73",
+      "label": "Edition 213 ch · 73 kWh",
+      "battery": "standard",
+      "trim": "Edition",
+      "wheelSize_inches": 19,
+      "tyreType": "summer",
+      "options": [],
+      "power_kW": 157,
+      "power_hp": 213,
+      "torque_Nm": 345,
+      "acceleration_0_100_s": 9,
+      "topSpeed_kmh": 170,
+      "usableCapacity_kWh": 73,
+      "price_EUR": 43990,
+      "monthlyLease_EUR": null,
+      "leasingSocialEligible": false,
+      "wltp_km": 521,
+      "wltp_consumption_kWh_100km": 17,
+      "realRange": {
+        "mixed_km": 380,
+        "highway_130_km": 285,
+        "urban_km": 486,
+        "winter_minus5_km": 260,
+        "confidence": "estimated"
+      },
+      "rangeTests": [],
+      "chargingDC_peak_kW": 160,
+      "chargingDC_10_80_min": 32,
+      "chargingDC_kWh_30min": 50,
+      "chargingCurve": [
+        {
+          "soc": 10,
+          "power": 148
+        },
+        {
+          "soc": 15,
+          "power": 160
+        },
+        {
+          "soc": 16,
+          "power": 160
+        },
+        {
+          "soc": 20,
+          "power": 160
+        },
+        {
+          "soc": 25,
+          "power": 159
+        },
+        {
+          "soc": 30,
+          "power": 135
+        },
+        {
+          "soc": 35,
+          "power": 135
+        },
+        {
+          "soc": 40,
+          "power": 136
+        },
+        {
+          "soc": 45,
+          "power": 122
+        },
+        {
+          "soc": 50,
+          "power": 109
+        },
+        {
+          "soc": 55,
+          "power": 83
+        },
+        {
+          "soc": 60,
+          "power": 74
+        },
+        {
+          "soc": 65,
+          "power": 74
+        },
+        {
+          "soc": 70,
+          "power": 75
+        },
+        {
+          "soc": 75,
+          "power": 64
+        },
+        {
+          "soc": 80,
+          "power": 51
+        },
+        {
+          "soc": 85,
+          "power": 27
+        },
+        {
+          "soc": 90,
+          "power": 24
+        }
+      ],
+      "chargingDC_confidence": "estimated",
+      "availability": "available",
+      "notes": null
+    },
+    {
+      "id": "opel-grandland-electric-gs-73",
+      "label": "GS 213 ch · 73 kWh",
+      "battery": "standard",
+      "trim": "GS",
+      "wheelSize_inches": 19,
+      "tyreType": "summer",
+      "options": [],
+      "power_kW": 157,
+      "power_hp": 213,
+      "torque_Nm": 345,
+      "acceleration_0_100_s": 9,
+      "topSpeed_kmh": 170,
+      "usableCapacity_kWh": 73,
+      "price_EUR": 46690,
+      "monthlyLease_EUR": null,
+      "leasingSocialEligible": false,
+      "wltp_km": 519,
+      "wltp_consumption_kWh_100km": 17.1,
+      "realRange": {
+        "mixed_km": 378,
+        "highway_130_km": 284,
+        "urban_km": 483,
+        "winter_minus5_km": 259,
+        "confidence": "estimated"
+      },
+      "rangeTests": [],
+      "chargingDC_peak_kW": 160,
+      "chargingDC_10_80_min": 32,
+      "chargingDC_kWh_30min": 50,
+      "chargingCurve": [
+        {
+          "soc": 10,
+          "power": 148
+        },
+        {
+          "soc": 15,
+          "power": 160
+        },
+        {
+          "soc": 16,
+          "power": 160
+        },
+        {
+          "soc": 20,
+          "power": 160
+        },
+        {
+          "soc": 25,
+          "power": 159
+        },
+        {
+          "soc": 30,
+          "power": 135
+        },
+        {
+          "soc": 35,
+          "power": 135
+        },
+        {
+          "soc": 40,
+          "power": 136
+        },
+        {
+          "soc": 45,
+          "power": 122
+        },
+        {
+          "soc": 50,
+          "power": 109
+        },
+        {
+          "soc": 55,
+          "power": 83
+        },
+        {
+          "soc": 60,
+          "power": 74
+        },
+        {
+          "soc": 65,
+          "power": 74
+        },
+        {
+          "soc": 70,
+          "power": 75
+        },
+        {
+          "soc": 75,
+          "power": 64
+        },
+        {
+          "soc": 80,
+          "power": 51
+        },
+        {
+          "soc": 85,
+          "power": 27
+        },
+        {
+          "soc": 90,
+          "power": 24
+        }
+      ],
+      "chargingDC_confidence": "estimated",
+      "availability": "available",
+      "notes": null
+    },
+    {
+      "id": "opel-grandland-electric-ultimate-73",
+      "label": "Ultimate 213 ch · 73 kWh",
+      "battery": "standard",
+      "trim": "Ultimate",
+      "wheelSize_inches": 20,
+      "tyreType": "summer",
+      "options": [],
+      "power_kW": 157,
+      "power_hp": 213,
+      "torque_Nm": 345,
+      "acceleration_0_100_s": 9,
+      "topSpeed_kmh": 170,
+      "usableCapacity_kWh": 73,
+      "price_EUR": 50290,
+      "monthlyLease_EUR": null,
+      "leasingSocialEligible": false,
+      "wltp_km": 511,
+      "wltp_consumption_kWh_100km": 17.4,
+      "realRange": {
+        "mixed_km": 372,
+        "highway_130_km": 279,
+        "urban_km": 476,
+        "winter_minus5_km": 254,
+        "confidence": "estimated"
+      },
+      "rangeTests": [],
+      "chargingDC_peak_kW": 160,
+      "chargingDC_10_80_min": 32,
+      "chargingDC_kWh_30min": 50,
+      "chargingCurve": [
+        {
+          "soc": 10,
+          "power": 148
+        },
+        {
+          "soc": 15,
+          "power": 160
+        },
+        {
+          "soc": 16,
+          "power": 160
+        },
+        {
+          "soc": 20,
+          "power": 160
+        },
+        {
+          "soc": 25,
+          "power": 159
+        },
+        {
+          "soc": 30,
+          "power": 135
+        },
+        {
+          "soc": 35,
+          "power": 135
+        },
+        {
+          "soc": 40,
+          "power": 136
+        },
+        {
+          "soc": 45,
+          "power": 122
+        },
+        {
+          "soc": 50,
+          "power": 109
+        },
+        {
+          "soc": 55,
+          "power": 83
+        },
+        {
+          "soc": 60,
+          "power": 74
+        },
+        {
+          "soc": 65,
+          "power": 74
+        },
+        {
+          "soc": 70,
+          "power": 75
+        },
+        {
+          "soc": 75,
+          "power": 64
+        },
+        {
+          "soc": 80,
+          "power": 51
+        },
+        {
+          "soc": 85,
+          "power": 27
+        },
+        {
+          "soc": 90,
+          "power": 24
+        }
+      ],
+      "chargingDC_confidence": "estimated",
+      "availability": "available",
+      "notes": null
+    },
+    {
+      "id": "opel-grandland-electric-edition-97",
+      "label": "Edition 230 ch · 97 kWh",
+      "battery": "long-range",
+      "trim": "Edition",
+      "wheelSize_inches": 19,
+      "tyreType": "summer",
+      "options": [],
+      "power_kW": 170,
+      "power_hp": 230,
+      "torque_Nm": 345,
+      "acceleration_0_100_s": 8.8,
+      "topSpeed_kmh": 170,
+      "usableCapacity_kWh": 97,
+      "price_EUR": 46090,
+      "monthlyLease_EUR": null,
+      "leasingSocialEligible": false,
+      "wltp_km": 694,
+      "wltp_consumption_kWh_100km": 17.3,
+      "realRange": {
+        "mixed_km": 506,
+        "highway_130_km": 380,
+        "urban_km": 647,
+        "winter_minus5_km": 346,
+        "confidence": "estimated"
+      },
+      "rangeTests": [
+        {
+          "sourceId": "adac",
+          "testDate": "2025-12",
+          "speed_kmh": null,
+          "range_km": 550,
+          "consumption_kWh_100km": 20.2,
+          "temperature_C": null,
+          "wheelSize_inches": 20,
+          "tyreModel": "Michelin e.Primacy 235/50 R20",
+          "protocol": "tested-other",
+          "videoUrl": null,
+          "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/opel/grandland/2generation/345308/",
+          "notes": "Ecotest ADAC (Long Range GS, 97 kWh), cycle mixte ; consommation pertes de charge comprises (110,9 kWh pour remplir 96,9 kWh utiles)."
+        },
+        {
+          "sourceId": "auto-bild",
+          "testDate": "2025-09",
+          "speed_kmh": null,
+          "range_km": 538,
+          "consumption_kWh_100km": 19.7,
+          "temperature_C": 21,
+          "wheelSize_inches": 20,
+          "tyreModel": "Michelin Pilot Sport 4 SUV 235/50 R20",
+          "protocol": "tested-other",
+          "videoUrl": null,
+          "url": "https://www.autobild.de/artikel/opel-grandland-electric-lr-gs-test-28289191.html",
+          "notes": "Essai Auto Bild (Long Range GS, 97 kWh), boucle de 155 km ; autonomie telle que publiée."
+        }
+      ],
+      "chargingDC_peak_kW": 159,
+      "chargingDC_10_80_min": 39,
+      "chargingDC_kWh_30min": 56,
+      "chargingCurve": [
+        {
+          "soc": 10,
+          "power": 156
+        },
+        {
+          "soc": 12,
+          "power": 159
+        },
+        {
+          "soc": 15,
+          "power": 158
+        },
+        {
+          "soc": 20,
+          "power": 156
+        },
+        {
+          "soc": 25,
+          "power": 153
+        },
+        {
+          "soc": 30,
+          "power": 143
+        },
+        {
+          "soc": 35,
+          "power": 131
+        },
+        {
+          "soc": 40,
+          "power": 118
+        },
+        {
+          "soc": 45,
+          "power": 107
+        },
+        {
+          "soc": 50,
+          "power": 99
+        },
+        {
+          "soc": 55,
+          "power": 93
+        },
+        {
+          "soc": 60,
+          "power": 86
+        },
+        {
+          "soc": 65,
+          "power": 79
+        },
+        {
+          "soc": 70,
+          "power": 71
+        },
+        {
+          "soc": 75,
+          "power": 63
+        },
+        {
+          "soc": 80,
+          "power": 59
+        },
+        {
+          "soc": 85,
+          "power": 55
+        },
+        {
+          "soc": 90,
+          "power": 46
+        }
+      ],
+      "chargingDC_confidence": "tested",
+      "availability": "available",
+      "notes": null
+    },
+    {
+      "id": "opel-grandland-electric-gs-97",
+      "label": "GS 230 ch · 97 kWh",
+      "battery": "long-range",
+      "trim": "GS",
+      "wheelSize_inches": 19,
+      "tyreType": "summer",
+      "options": [],
+      "power_kW": 170,
+      "power_hp": 230,
+      "torque_Nm": 345,
+      "acceleration_0_100_s": 8.8,
+      "topSpeed_kmh": 170,
+      "usableCapacity_kWh": 97,
+      "price_EUR": 50390,
+      "monthlyLease_EUR": null,
+      "leasingSocialEligible": false,
+      "wltp_km": 692,
+      "wltp_consumption_kWh_100km": 17.4,
+      "realRange": {
+        "mixed_km": 504,
+        "highway_130_km": 379,
+        "urban_km": 645,
+        "winter_minus5_km": 345,
+        "confidence": "estimated"
+      },
+      "rangeTests": [
+        {
+          "sourceId": "adac",
+          "testDate": "2025-12",
+          "speed_kmh": null,
+          "range_km": 550,
+          "consumption_kWh_100km": 20.2,
+          "temperature_C": null,
+          "wheelSize_inches": 20,
+          "tyreModel": "Michelin e.Primacy 235/50 R20",
+          "protocol": "tested-other",
+          "videoUrl": null,
+          "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/opel/grandland/2generation/345308/",
+          "notes": "Ecotest ADAC (Long Range GS, 97 kWh), cycle mixte ; consommation pertes de charge comprises (110,9 kWh pour remplir 96,9 kWh utiles)."
+        },
+        {
+          "sourceId": "auto-bild",
+          "testDate": "2025-09",
+          "speed_kmh": null,
+          "range_km": 538,
+          "consumption_kWh_100km": 19.7,
+          "temperature_C": 21,
+          "wheelSize_inches": 20,
+          "tyreModel": "Michelin Pilot Sport 4 SUV 235/50 R20",
+          "protocol": "tested-other",
+          "videoUrl": null,
+          "url": "https://www.autobild.de/artikel/opel-grandland-electric-lr-gs-test-28289191.html",
+          "notes": "Essai Auto Bild (Long Range GS, 97 kWh), boucle de 155 km ; autonomie telle que publiée."
+        }
+      ],
+      "chargingDC_peak_kW": 159,
+      "chargingDC_10_80_min": 39,
+      "chargingDC_kWh_30min": 56,
+      "chargingCurve": [
+        {
+          "soc": 10,
+          "power": 156
+        },
+        {
+          "soc": 12,
+          "power": 159
+        },
+        {
+          "soc": 15,
+          "power": 158
+        },
+        {
+          "soc": 20,
+          "power": 156
+        },
+        {
+          "soc": 25,
+          "power": 153
+        },
+        {
+          "soc": 30,
+          "power": 143
+        },
+        {
+          "soc": 35,
+          "power": 131
+        },
+        {
+          "soc": 40,
+          "power": 118
+        },
+        {
+          "soc": 45,
+          "power": 107
+        },
+        {
+          "soc": 50,
+          "power": 99
+        },
+        {
+          "soc": 55,
+          "power": 93
+        },
+        {
+          "soc": 60,
+          "power": 86
+        },
+        {
+          "soc": 65,
+          "power": 79
+        },
+        {
+          "soc": 70,
+          "power": 71
+        },
+        {
+          "soc": 75,
+          "power": 63
+        },
+        {
+          "soc": 80,
+          "power": 59
+        },
+        {
+          "soc": 85,
+          "power": 55
+        },
+        {
+          "soc": 90,
+          "power": 46
+        }
+      ],
+      "chargingDC_confidence": "tested",
+      "availability": "available",
+      "notes": null
+    },
+    {
+      "id": "opel-grandland-electric-ultimate-97",
+      "label": "Ultimate 230 ch · 97 kWh",
+      "battery": "long-range",
+      "trim": "Ultimate",
+      "wheelSize_inches": 20,
+      "tyreType": "summer",
+      "options": [],
+      "power_kW": 170,
+      "power_hp": 230,
+      "torque_Nm": 345,
+      "acceleration_0_100_s": 8.8,
+      "topSpeed_kmh": 170,
+      "usableCapacity_kWh": 97,
+      "price_EUR": 54690,
+      "monthlyLease_EUR": null,
+      "leasingSocialEligible": false,
+      "wltp_km": 667,
+      "wltp_consumption_kWh_100km": 18.2,
+      "realRange": {
+        "mixed_km": 486,
+        "highway_130_km": 365,
+        "urban_km": 622,
+        "winter_minus5_km": 332,
+        "confidence": "estimated"
+      },
+      "rangeTests": [
+        {
+          "sourceId": "adac",
+          "testDate": "2025-12",
+          "speed_kmh": null,
+          "range_km": 550,
+          "consumption_kWh_100km": 20.2,
+          "temperature_C": null,
+          "wheelSize_inches": 20,
+          "tyreModel": "Michelin e.Primacy 235/50 R20",
+          "protocol": "tested-other",
+          "videoUrl": null,
+          "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/opel/grandland/2generation/345308/",
+          "notes": "Ecotest ADAC (Long Range GS, 97 kWh), cycle mixte ; consommation pertes de charge comprises (110,9 kWh pour remplir 96,9 kWh utiles)."
+        },
+        {
+          "sourceId": "auto-bild",
+          "testDate": "2025-09",
+          "speed_kmh": null,
+          "range_km": 538,
+          "consumption_kWh_100km": 19.7,
+          "temperature_C": 21,
+          "wheelSize_inches": 20,
+          "tyreModel": "Michelin Pilot Sport 4 SUV 235/50 R20",
+          "protocol": "tested-other",
+          "videoUrl": null,
+          "url": "https://www.autobild.de/artikel/opel-grandland-electric-lr-gs-test-28289191.html",
+          "notes": "Essai Auto Bild (Long Range GS, 97 kWh), boucle de 155 km ; autonomie telle que publiée."
+        }
+      ],
+      "chargingDC_peak_kW": 159,
+      "chargingDC_10_80_min": 39,
+      "chargingDC_kWh_30min": 56,
+      "chargingCurve": [
+        {
+          "soc": 10,
+          "power": 156
+        },
+        {
+          "soc": 12,
+          "power": 159
+        },
+        {
+          "soc": 15,
+          "power": 158
+        },
+        {
+          "soc": 20,
+          "power": 156
+        },
+        {
+          "soc": 25,
+          "power": 153
+        },
+        {
+          "soc": 30,
+          "power": 143
+        },
+        {
+          "soc": 35,
+          "power": 131
+        },
+        {
+          "soc": 40,
+          "power": 118
+        },
+        {
+          "soc": 45,
+          "power": 107
+        },
+        {
+          "soc": 50,
+          "power": 99
+        },
+        {
+          "soc": 55,
+          "power": 93
+        },
+        {
+          "soc": 60,
+          "power": 86
+        },
+        {
+          "soc": 65,
+          "power": 79
+        },
+        {
+          "soc": 70,
+          "power": 71
+        },
+        {
+          "soc": 75,
+          "power": 63
+        },
+        {
+          "soc": 80,
+          "power": 59
+        },
+        {
+          "soc": 85,
+          "power": 55
+        },
+        {
+          "soc": 90,
+          "power": 46
+        }
+      ],
+      "chargingDC_confidence": "tested",
+      "availability": "available",
+      "notes": null
+    },
+    {
+      "id": "opel-grandland-electric-ultimate-awd-73",
+      "label": "Ultimate AWD 325 ch · 73 kWh",
+      "battery": "standard",
+      "trim": "Ultimate AWD",
+      "wheelSize_inches": 20,
+      "tyreType": "summer",
+      "options": [],
+      "power_kW": 239,
+      "power_hp": 325,
+      "torque_Nm": 509,
+      "acceleration_0_100_s": 6.1,
+      "topSpeed_kmh": 180,
+      "drivetrain": "AWD",
+      "motors": 2,
+      "trunkCapacity_L": 485,
+      "usableCapacity_kWh": 73,
+      "price_EUR": 53690,
+      "monthlyLease_EUR": null,
+      "leasingSocialEligible": false,
+      "wltp_km": 487,
+      "wltp_consumption_kWh_100km": 17.9,
+      "realRange": {
+        "mixed_km": 355,
+        "highway_130_km": 267,
+        "urban_km": 454,
+        "winter_minus5_km": 243,
+        "confidence": "estimated"
+      },
+      "rangeTests": [],
+      "chargingDC_peak_kW": 160,
+      "chargingDC_10_80_min": 33,
+      "chargingDC_kWh_30min": 49,
+      "chargingCurve": [
+        {
+          "soc": 10,
+          "power": 148
+        },
+        {
+          "soc": 15,
+          "power": 160
+        },
+        {
+          "soc": 16,
+          "power": 160
+        },
+        {
+          "soc": 20,
+          "power": 160
+        },
+        {
+          "soc": 25,
+          "power": 159
+        },
+        {
+          "soc": 30,
+          "power": 135
+        },
+        {
+          "soc": 35,
+          "power": 135
+        },
+        {
+          "soc": 40,
+          "power": 136
+        },
+        {
+          "soc": 45,
+          "power": 122
+        },
+        {
+          "soc": 50,
+          "power": 109
+        },
+        {
+          "soc": 55,
+          "power": 83
+        },
+        {
+          "soc": 60,
+          "power": 74
+        },
+        {
+          "soc": 65,
+          "power": 74
+        },
+        {
+          "soc": 70,
+          "power": 75
+        },
+        {
+          "soc": 75,
+          "power": 64
+        },
+        {
+          "soc": 80,
+          "power": 51
+        },
+        {
+          "soc": 85,
+          "power": 27
+        },
+        {
+          "soc": 90,
+          "power": 24
+        }
+      ],
+      "chargingDC_confidence": "estimated",
+      "availability": "available",
+      "notes": "Quatre roues motrices : coffre de 485 L au lieu de 550 L."
+    }
+  ],
+  "warranty": {
+    "vehicle_years": 8,
+    "vehicle_km": 160000,
+    "vehicle_condition": "si entretien dans le réseau Opel (2 ans sinon)",
+    "battery_years": 8,
+    "battery_km": 160000,
+    "battery_soh_minimum_percent": 70
+  },
+  "keyFeatures": [
+    {
+      "category": "technologie",
+      "label": "Chargeur 11 kW avec V2L de série, 22 kW en option à 750 €"
+    },
+    {
+      "category": "securite",
+      "label": "Conduite semi-autonome Intelli-Drive avec changement de voie (de série sur Ultimate, pack Techno à 800 € sinon)"
+    },
+    {
+      "category": "confort",
+      "label": "Sièges avant ergonomiques certifiés AGR, chauffants dès la finition GS"
+    },
+    {
+      "category": "design",
+      "label": "Calandre Vizor 3D et logo illuminés (dès la GS)"
+    },
+    {
+      "category": "technologie",
+      "label": "Phares Matrix IntelliLux LED Pixel HD (de série sur Ultimate, 800 € sur GS)"
+    }
+  ],
+  "verdict": {
+    "strengths": [
+      "Jusqu'à 694 km WLTP avec la batterie de 97 kWh, pour 2 100 € de plus que la 73 kWh en Edition",
+      "Edition 97 kWh sous le plafond de 47 000 € de la prime CEE",
+      "Coffre de 550 L et V2L de série"
+    ],
+    "weaknesses": [
+      "39 min mesurées par l'ADAC de 10 à 80 % sur la 97 kWh (architecture 400 V)",
+      "Pompe à chaleur en option à 800 €, même sur l'Ultimate",
+      "Plus de 2,2 tonnes et pas de coffre avant"
+    ],
+    "idealUserProfile": "Famille qui fait de longs trajets et veut un grand coffre et beaucoup d'autonomie sans dépasser 47 000 €.",
+    "notIdealFor": "Conducteurs pressés sur autoroute, qui veulent les recharges les plus rapides, ou qui cherchent un SUV léger et compact."
+  },
+  "lastUpdated": "2026-12-21",
+  "sources": [
+    "opel-fr",
+    "adac",
+    "auto-bild",
+    "ademe-ecoscore"
+  ],
+  "imageCredit": "Constructeur"
+}

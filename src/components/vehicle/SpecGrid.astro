@@ -67,7 +67,9 @@ const blocks: Block[] = [
       vehicle.mass_kg
         ? { label: "Masse pack", value: `${vehicle.mass_kg} kg` }
         : null,
-      { label: "Cx aérodynamique", value: vehicle.dragCoefficient_Cx.toString().replace(".", ",") },
+      vehicle.dragCoefficient_Cx !== null
+        ? { label: "Cx aérodynamique", value: vehicle.dragCoefficient_Cx.toString().replace(".", ",") }
+        : null,
     ].filter((row): row is Row => row !== null),
   },
   {
@@ -81,8 +83,8 @@ const blocks: Block[] = [
       },
       {
         label: "AC embarqué",
-        value: `${vehicle.chargingAC.onboardCharger_kW} kW`,
-        hint: `${vehicle.chargingAC.phases} phases`,
+        value: `${vehicle.chargingAC.onboardCharger_kW.toString().replace(".", ",")} kW`,
+        hint: `${vehicle.chargingAC.phases} phase${vehicle.chargingAC.phases > 1 ? "s" : ""}`,
       },
       { label: "0 → 100 % AC", value: formatHours(vehicle.chargingAC.time_0_100_h) },
       { label: "Plug & Charge", value: vehicle.plugAndCharge ? "Oui" : "Non" },

@@ -55,6 +55,7 @@ const longDate = (iso: string) => {
   const d = new Date(`${iso}T12:00:00`);
   return `${d.getDate() === 1 ? "1er" : d.getDate()} ${d.toLocaleDateString("fr-FR", { month: "long", year: "numeric" })}`;
 };
+const monthYear = (iso: string) => new Date(`${iso}T12:00:00`).toLocaleDateString("fr-FR", { month: "long", year: "numeric" });
 const eur = (n: number) => formatPrice(Math.round(n));
 // « 5,60 € » : toujours deux décimales
 const eur2 = eurCents;
@@ -185,7 +186,7 @@ const jsonLd = {
   <div class="eo container-edit pt-2 pb-8 md:pt-3 md:pb-12 flex flex-col gap-10">
     <BentoGrid>
       <Tile size="full" variant="elevated" class="md:!p-8">
-        <span class="label-eyebrow fade-rise">Électrique ou {energy} · prix relevés en octobre 2026</span>
+        <span class="label-eyebrow fade-rise">Électrique ou {energy} · prix relevés en {monthYear(twin.sourceDate ?? ICE_TWINS_DATE)}</span>
         <h1 class="display-2 mt-3 max-w-4xl fade-rise fade-rise-delay-1">{question}</h1>
         <p class="mt-4 max-w-3xl text-base md:text-lg text-[var(--color-text-muted)] leading-relaxed fade-rise fade-rise-delay-2">{verdict}</p>
         <p class="eo-mine" data-eo-mine hidden></p>
@@ -304,7 +305,7 @@ const jsonLd = {
             <li>{formatNumber(twin.co2)} g de CO2 par km homologués</li>
             <li>{twinKind}</li>
           </ul>
-          <a href={twin.source} class="eo-link" rel="noopener" target="_blank">Fiche de L'argus ↗</a>
+          <a href={twin.source} class="eo-link" rel="noopener" target="_blank">{twin.sourceName ? "Tarifs du constructeur ↗" : "Fiche de L'argus ↗"}</a>
         </Tile>
       </BentoGrid>
     </section>
@@ -312,7 +313,7 @@ const jsonLd = {
     <section aria-labelledby="hyp-title" class="no-glossary">
       <h2 id="hyp-title" class="eo-title">Les hypothèses</h2>
       <ul class="eo-hyp">
-        <li>Prix catalogue de la version thermique relevé sur L'argus le {longDate(ICE_TWINS_DATE)} (tarif du {longDate(twin.priceDate)}){twin.note ? `. ${twin.note}` : ""}.{staleTariff}</li>
+        <li>Prix catalogue de la version thermique relevé sur {twin.sourceName ?? "L'argus"} le {longDate(twin.sourceDate ?? ICE_TWINS_DATE)} (tarif du {longDate(twin.priceDate)}){twin.note ? `. ${twin.note}` : ""}.{staleTariff}</li>
         <li>
           Consommation réelle du thermique : l'homologation WLTP plus {formatNumber(REAL_WORLD_GAP.petrol * 100, 1)} %, l'écart mesuré par la
           Commission européenne sur les relevés embarqués de 617 000 voitures (<a href={REAL_WORLD_GAP.sourceUrl} rel="noopener" target="_blank">rapport COM(2024) 122</a>).

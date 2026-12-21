@@ -30,7 +30,8 @@ const MANUAL_ALIASES: Record<string, string[]> = {
   "renault-scenic": ["Scénic électrique"],
   "renault-kangoo": ["Kangoo électrique"],
   "renault-grand-kangoo": ["Grand Kangoo électrique"],
-  "citroen-e-c3": ["Citroën C3 électrique", "ë-C3 Aircross"],
+  "citroen-e-c3": ["Citroën C3 électrique"],
+  "citroen-e-c3-aircross": ["Citroën C3 Aircross électrique"],
   "citroen-e-c4": ["Citroën C4 électrique"],
   "citroen-e-c5-aircross": ["Citroën C5 Aircross électrique"],
   "citroen-e-berlingo": ["Berlingo électrique"],
@@ -50,6 +51,7 @@ const MANUAL_ALIASES: Record<string, string[]> = {
   "hyundai-ioniq-5": ["Ioniq5"],
   "hyundai-ioniq-6": ["Ioniq6"],
   "mg-mg4": ["MG 4"],
+  "mg-s5": ["MGS5", "MG S5 électrique"],
   "skoda-enyaq": ["Enyaq iV"],
   "bmw-i3-neue-klasse": ["BMW i3 2026"],
   "bmw-ix3-neue-klasse": ["BMW iX3 2026"],
@@ -281,7 +283,8 @@ export function getVehicleSeoFacts(v: Vehicle): VehicleSeoFacts {
 
   const batteries = [
     ...v.configurations.map((c) => c.usableCapacity_kWh ?? parseKwh(c.label) ?? parseKwh(c.trim)),
-    ...v.trims.map((t) => parseKwh(t.batteryUsed)),
+    // Le nom commercial des finitions (« 54 kWh » bruts) ne sert que si une version n'a pas sa capacité utile
+    ...(v.configurations.every((c) => c.usableCapacity_kWh) ? [] : v.trims.map((t) => parseKwh(t.batteryUsed))),
   ].filter((k): k is number => k != null);
   if (batteries.length === 0) batteries.push(v.usableCapacity_kWh);
 

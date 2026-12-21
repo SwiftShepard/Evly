@@ -58,6 +58,21 @@ function arenaev({ url, date, version, temp, speeds }) {
   );
 }
 
+/**
+ * Essai alVolante : moyenne mesurée, puis autonomies relevées sur autoroute à 110 et 130 km/h, sans
+ * 90 km/h stabilisé (essai joint). Le magazine publie les km : consommation = capacité utile / km.
+ */
+function alvolante({ url, date, version, capacity, mean, km110, km130, road, wheel = null }) {
+  const base = { source: "alvolante", url, date, wheel };
+  const conso = (km) => Math.round((capacity / km) * 1000) / 10;
+  const note = ` Consommation calculée sur les ${kWh(capacity)} kWh utiles.`;
+  return [
+    t({ ...base, conso: mean[0], range: mean[1], notes: `Essai alVolante (${version}), moyenne de l'essai ; ${road} km relevés sur route.` }),
+    t({ ...base, speed: 110, conso: conso(km110), range: km110, notes: `Essai alVolante (${version}), autoroute à 110 km/h.${note}` }),
+    t({ ...base, speed: 130, conso: conso(km130), range: km130, notes: `Essai alVolante (${version}), autoroute à 130 km/h.${note}` }),
+  ];
+}
+
 export const PRESS_TESTS = {
   "renault-4": [{
     configs: ["evolution-52", "techno-52", "iconic-52"],
@@ -228,6 +243,8 @@ export const PRESS_TESTS = {
     derive: false,
     tests: [
       t({ source: "auto-express", url: "https://www.autoexpress.co.uk/features/367456/electric-cars-driven-until-they-die-truth-about-ev-range", date: "2025-07", conso: 20.0, range: 216, temp: 20, notes: "Essai Auto Express (La Prima 44 kWh), conduite normale sur route et autoroute jusqu'à batterie vide par environ 20 °C : 134 miles parcourus à 3,1 miles/kWh, convertis en km et en kWh/100 km." }),
+      // 5,2 km/kWh publiés, soit 19,2 kWh/100 km
+      ...alvolante({ url: "https://www.alvolante.it/prova/fiat-grande-panda-elettrica", date: "2025-12", version: "La Prima 44 kWh", capacity: 43.8, mean: [19.2, 240], km110: 188, km130: 148, road: 286, wheel: 17 }),
     ],
   }],
   "byd-dolphin-surf": [{
@@ -304,6 +321,48 @@ export const PRESS_TESTS = {
       date: "2025-05", version: "Junior Elettrica Veloce 280 ch", temp: 14,
       speeds: [[60, 11.3, 449], [90, 16.1, 315], [130, 24.5, 207]],
     }),
+  }],
+  "mg-s5": [{
+    // Essai de la Luxury ; la Comfort 64 a la même batterie et le même moteur. Joint aux mesures Nyland, qui priment.
+    configs: ["comfort-64", "luxury-64"],
+    derive: true,
+    // Capacité utile mesurée par Automobile Propre (62,2 kWh annoncés)
+    capacity: 63,
+    tests: supertest({
+      url: "https://www.bevolt.com/fr-fr/automobile/essais-et-tests/supertests-electrique/272996-supertest-mg-s5-ev-les-consommations-et-autonomies-mesurees-de-notre-essai/",
+      date: "2025-11", wheel: 18, tyre: "Bridgestone Turanza T005 225/55 R18", version: "Luxury 64 kWh",
+      loopTemp: 14, loop: [15.5, 401],
+      speeds: [[90, 14.4, 432], [110, 18.0, 346], [130, 22.8, 273]],
+    }),
+  }],
+  "citroen-e-c3-aircross": [{
+    // Seule la 44 kWh a été essayée, sans vitesses stabilisées publiées : essais joints, autonomie estimée.
+    configs: ["you-44"],
+    derive: false,
+    tests: [
+      t({ source: "auto-bild", url: "https://www.autobild.de/artikel/citroen-c3-aircross-e-c3-aircross-28300367.html", date: "2025-09", conso: 18.4, range: 255, wheel: 17, notes: "Essai Auto Bild (44 kWh), boucle de 155 km. L'article donne aussi 222 km d'autonomie à 130 km/h." }),
+      t({ source: "largus", url: "https://www.largus.fr/actualite-automobile/essai-citroen-c3-aircross-electrique-2025-mieux-que-l-hybride-30038825.html", date: "2025-02", conso: 19.3, range: 217, temp: 10, wheel: 17, notes: "Essai L'argus (44 kWh), 175 km entre routes à 90 km/h et voie rapide à 110 km/h, avec du vent. L'article compte une recharge tous les 160 km environ à 130 km/h." }),
+    ],
+  }],
+  "opel-frontera-electric": [{
+    // Seule la 44 kWh a été essayée, sans 90 km/h stabilisé : essais joints, autonomie estimée.
+    configs: ["edition-44", "gs-44", "ultimate-44"],
+    derive: false,
+    tests: [
+      // 4,7 km/kWh publiés, soit 21,3 kWh/100 km
+      ...alvolante({ url: "https://www.alvolante.it/prova/opel-frontera-electric-44-kwh", date: "2026-02", version: "GS 44 kWh", capacity: 43.8, mean: [21.3, 239], km110: 218, km130: 166, road: 275 }),
+      t({ source: AP, url: "https://www.bevolt.com/fr-fr/automobile/essais-et-tests/essais-de-voitures-electriques/315435-opel-frontera-electrique-essai-44-kwh-autonomie-prix/", date: "2026-05", conso: 22, temp: 0, wheel: 17, notes: "Essai Bevolt (GS 44 kWh), 1 700 km en hiver entre -2 et 2 °C ; l'article en tire 190 à 210 km d'autonomie." }),
+    ],
+  }],
+  "opel-grandland-electric": [{
+    // Long Range GS allemande (97 kWh, 231 ch), celle de la fiche. Ni 90 ni 120 km/h : essais joints.
+    // La 82 kWh essayée par auto motor und sport n'est pas vendue en France.
+    configs: ["edition-97", "gs-97", "ultimate-97"],
+    derive: false,
+    tests: [
+      t({ source: "adac", url: "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/opel/grandland/2generation/345308/", date: "2025-12", conso: 20.2, range: 550, wheel: 20, tyre: "Michelin e.Primacy 235/50 R20", notes: "Ecotest ADAC (Long Range GS, 97 kWh), cycle mixte ; consommation pertes de charge comprises (110,9 kWh pour remplir 96,9 kWh utiles)." }),
+      t({ source: "auto-bild", url: "https://www.autobild.de/artikel/opel-grandland-electric-lr-gs-test-28289191.html", date: "2025-09", conso: 19.7, range: 538, temp: 21, wheel: 20, tyre: "Michelin Pilot Sport 4 SUV 235/50 R20", notes: "Essai Auto Bild (Long Range GS, 97 kWh), boucle de 155 km ; autonomie telle que publiée." }),
+    ],
   }],
 };
 

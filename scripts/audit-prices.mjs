@@ -41,8 +41,10 @@ async function fetchReferencePrices() {
       },
       "citroen-e-c3": {
         "trims": {
-          "ë-C3 You": 23300,
-          "ë-C3 Aircross": 27400
+          "You 30 kWh": 20390,
+          "You 44 kWh": 23850,
+          "Plus 44 kWh": 26050,
+          "Max 44 kWh": 28350
         }
       },
       "renault-5": {

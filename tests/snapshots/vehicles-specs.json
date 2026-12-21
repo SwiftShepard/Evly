@@ -396,19 +396,40 @@
   {
     "slug": "citroen-e-c3",
     "brand": "Citroën",
-    "model": "ë-C3 & Aircross",
+    "model": "ë-C3",
     "power_kW": 83,
-    "usableCapacity_kWh": 44,
+    "usableCapacity_kWh": 43.8,
     "wltp_min_km": 205,
-    "wltp_max_km": 399,
-    "configurations_count": 6,
+    "wltp_max_km": 323,
+    "configurations_count": 9,
     "configuration_ids": [
-      "citroen-e-c3-aircross-extended-54",
-      "citroen-e-c3-aircross-max-54",
-      "citroen-e-c3-aircross-you-44",
+      "citroen-e-c3-collection-44",
       "citroen-e-c3-max-44",
+      "citroen-e-c3-outdoor-44",
+      "citroen-e-c3-plus-30",
+      "citroen-e-c3-plus-44",
+      "citroen-e-c3-tonic-30",
+      "citroen-e-c3-tonic-44",
       "citroen-e-c3-you-30",
       "citroen-e-c3-you-44"
+    ]
+  },
+  {
+    "slug": "citroen-e-c3-aircross",
+    "brand": "Citroën",
+    "model": "ë-C3 Aircross",
+    "power_kW": 83,
+    "usableCapacity_kWh": 52.8,
+    "wltp_min_km": 309,
+    "wltp_max_km": 401,
+    "configurations_count": 6,
+    "configuration_ids": [
+      "citroen-e-c3-aircross-collection-54",
+      "citroen-e-c3-aircross-max-54",
+      "citroen-e-c3-aircross-outdoor-54",
+      "citroen-e-c3-aircross-plus-54",
+      "citroen-e-c3-aircross-you-44",
+      "citroen-e-c3-aircross-you-54"
     ]
   },
   {
@@ -688,14 +709,17 @@
     "brand": "Fiat",
     "model": "Grande Panda",
     "power_kW": 83,
-    "usableCapacity_kWh": 44,
-    "wltp_min_km": 320,
-    "wltp_max_km": 320,
-    "configurations_count": 3,
+    "usableCapacity_kWh": 52.8,
+    "wltp_min_km": 318,
+    "wltp_max_km": 400,
+    "configurations_count": 6,
     "configuration_ids": [
       "fiat-grande-panda-icone-44",
+      "fiat-grande-panda-icone-54",
       "fiat-grande-panda-la-prima-44",
-      "fiat-grande-panda-pop-44"
+      "fiat-grande-panda-la-prima-54",
+      "fiat-grande-panda-pop-44",
+      "fiat-grande-panda-pop-54"
     ]
   },
   {
@@ -1548,6 +1572,21 @@
     ]
   },
   {
+    "slug": "mg-s5",
+    "brand": "MG",
+    "model": "S5 EV",
+    "power_kW": 170,
+    "usableCapacity_kWh": 62.2,
+    "wltp_min_km": 340,
+    "wltp_max_km": 480,
+    "configurations_count": 3,
+    "configuration_ids": [
+      "mg-s5-comfort-49",
+      "mg-s5-comfort-64",
+      "mg-s5-luxury-64"
+    ]
+  },
+  {
     "slug": "mg-zs-ev",
     "brand": "MG",
     "model": "ZS EV",
@@ -1732,15 +1771,36 @@
     "brand": "Opel",
     "model": "Frontera Electric",
     "power_kW": 83,
-    "usableCapacity_kWh": 44,
-    "wltp_min_km": 305,
-    "wltp_max_km": 402,
-    "configurations_count": 4,
+    "usableCapacity_kWh": 52.8,
+    "wltp_min_km": 307,
+    "wltp_max_km": 401,
+    "configurations_count": 6,
     "configuration_ids": [
       "opel-frontera-electric-edition-44",
       "opel-frontera-electric-edition-52",
       "opel-frontera-electric-gs-44",
-      "opel-frontera-electric-gs-52"
+      "opel-frontera-electric-gs-52",
+      "opel-frontera-electric-ultimate-44",
+      "opel-frontera-electric-ultimate-52"
+    ]
+  },
+  {
+    "slug": "opel-grandland-electric",
+    "brand": "Opel",
+    "model": "Grandland Electric",
+    "power_kW": 170,
+    "usableCapacity_kWh": 97,
+    "wltp_min_km": 487,
+    "wltp_max_km": 694,
+    "configurations_count": 7,
+    "configuration_ids": [
+      "opel-grandland-electric-edition-73",
+      "opel-grandland-electric-edition-97",
+      "opel-grandland-electric-gs-73",
+      "opel-grandland-electric-gs-97",
+      "opel-grandland-electric-ultimate-73",
+      "opel-grandland-electric-ultimate-97",
+      "opel-grandland-electric-ultimate-awd-73"
     ]
   },
   {

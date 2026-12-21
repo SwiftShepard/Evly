@@ -39,7 +39,7 @@ export const getStaticPaths = (async () => {
             { value: f.priceMin != null ? formatPrice(f.priceMin) : "NC", label: f.priceMin != null ? "Prix d'entrée" : "Prix non communiqué" },
             f.dcMin != null
               ? { value: `${f.dcMin} min`, label: "Recharge 10 → 80 %" }
-              : { value: `${v.chargingAC.onboardCharger_kW} kW`, label: "Recharge AC" },
+              : { value: `${v.chargingAC.onboardCharger_kW.toString().replace(".", ",")} kW`, label: "Recharge AC" },
           ],
         },
       },

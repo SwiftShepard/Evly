@@ -2,7 +2,7 @@
   "slug": "fiat-grande-panda",
   "brand": "Fiat",
   "model": "Grande Panda",
-  "variant": "44 kWh",
+  "variant": "44 / 54 kWh",
   "bodyType": "Citadine",
   "segment": "B",
   "productionCountry": "Serbie",
@@ -11,39 +11,40 @@
   "marketAvailability": "Disponible",
   "power_kW": 83,
   "power_hp": 113,
-  "torque_Nm": 124,
+  "torque_Nm": 122,
   "drivetrain": "FWD",
   "motors": 1,
   "acceleration_0_100_s": 11.5,
   "topSpeed_kmh": 132,
-  "usableCapacity_kWh": 44,
-  "grossCapacity_kWh": 46,
-  "chemistry": "NMC",
+  "usableCapacity_kWh": 52.8,
+  "grossCapacity_kWh": 54,
+  "chemistry": "LFP",
+  "heatPump": "none",
   "architecture_V": 400,
-  "mass_kg": 1500,
-  "wltp_max_km": 320,
-  "wltp_min_km": 320,
+  "mass_kg": 1555,
+  "wltp_max_km": 400,
+  "wltp_min_km": 318,
   "realRange": {
-    "mixed_km": 226,
-    "highway_130_km": 170,
-    "urban_km": 289,
-    "winter_minus5_km": 155,
+    "mixed_km": 282,
+    "highway_130_km": 212,
+    "urban_km": 361,
+    "winter_minus5_km": 166,
     "confidence": "estimated"
   },
-  "consumption_mixed_kWh_per_100km": 15,
-  "consumption_highway_kWh_per_100km": 20,
-  "consumption_winter_kWh_per_100km": 19,
-  "dragCoefficient_Cx": 0.32,
+  "consumption_mixed_kWh_per_100km": 16.3,
+  "consumption_highway_kWh_per_100km": 24.9,
+  "consumption_winter_kWh_per_100km": 31.8,
+  "dragCoefficient_Cx": null,
   "chargingDC": {
     "peakPower_kW": 100,
-    "time_10_80_min": 27,
-    "kWh_added_30min": 34,
+    "time_10_80_min": 31,
+    "kWh_added_30min": 36,
     "confidence": "estimated"
   },
   "chargingAC": {
-    "onboardCharger_kW": 11,
-    "phases": 3,
-    "time_0_100_h": 4
+    "onboardCharger_kW": 7.4,
+    "phases": 1,
+    "time_0_100_h": 8.5
   },
   "plugAndCharge": false,
   "v2l": false,
@@ -51,11 +52,15 @@
   "v2l_option_EUR": null,
   "chargingCurve": [
     {
-      "soc": 0,
-      "power": 92
+      "soc": 10,
+      "power": 100
     },
     {
-      "soc": 10,
+      "soc": 15,
+      "power": 100
+    },
+    {
+      "soc": 19,
       "power": 100
     },
     {
@@ -63,16 +68,60 @@
       "power": 100
     },
     {
+      "soc": 25,
+      "power": 98
+    },
+    {
+      "soc": 30,
+      "power": 99
+    },
+    {
+      "soc": 35,
+      "power": 99
+    },
+    {
+      "soc": 40,
+      "power": 88
+    },
+    {
+      "soc": 45,
+      "power": 88
+    },
+    {
       "soc": 50,
-      "power": 71
+      "power": 84
+    },
+    {
+      "soc": 55,
+      "power": 84
+    },
+    {
+      "soc": 60,
+      "power": 58
+    },
+    {
+      "soc": 65,
+      "power": 58
+    },
+    {
+      "soc": 70,
+      "power": 46
+    },
+    {
+      "soc": 75,
+      "power": 48
     },
     {
       "soc": 80,
-      "power": 32
+      "power": 26
     },
     {
-      "soc": 100,
-      "power": 6
+      "soc": 85,
+      "power": 26
+    },
+    {
+      "soc": 90,
+      "power": 10
     }
   ],
   "rangeTests": [
@@ -89,15 +138,57 @@
       "videoUrl": null,
       "url": "https://www.autoexpress.co.uk/features/367456/electric-cars-driven-until-they-die-truth-about-ev-range",
       "notes": "Essai Auto Express (La Prima 44 kWh), conduite normale sur route et autoroute jusqu'à batterie vide par environ 20 °C : 134 miles parcourus à 3,1 miles/kWh, convertis en km et en kWh/100 km."
+    },
+    {
+      "sourceId": "alvolante",
+      "testDate": "2025-12",
+      "speed_kmh": null,
+      "range_km": 240,
+      "consumption_kWh_100km": 19.2,
+      "temperature_C": null,
+      "wheelSize_inches": 17,
+      "tyreModel": null,
+      "protocol": "tested-other",
+      "videoUrl": null,
+      "url": "https://www.alvolante.it/prova/fiat-grande-panda-elettrica",
+      "notes": "Essai alVolante (La Prima 44 kWh), moyenne de l'essai ; 286 km relevés sur route."
+    },
+    {
+      "sourceId": "alvolante",
+      "testDate": "2025-12",
+      "speed_kmh": 110,
+      "range_km": 188,
+      "consumption_kWh_100km": 23.3,
+      "temperature_C": null,
+      "wheelSize_inches": 17,
+      "tyreModel": null,
+      "protocol": "tested-other",
+      "videoUrl": null,
+      "url": "https://www.alvolante.it/prova/fiat-grande-panda-elettrica",
+      "notes": "Essai alVolante (La Prima 44 kWh), autoroute à 110 km/h. Consommation calculée sur les 43,8 kWh utiles."
+    },
+    {
+      "sourceId": "alvolante",
+      "testDate": "2025-12",
+      "speed_kmh": 130,
+      "range_km": 148,
+      "consumption_kWh_100km": 29.6,
+      "temperature_C": null,
+      "wheelSize_inches": 17,
+      "tyreModel": null,
+      "protocol": "tested-other",
+      "videoUrl": null,
+      "url": "https://www.alvolante.it/prova/fiat-grande-panda-elettrica",
+      "notes": "Essai alVolante (La Prima 44 kWh), autoroute à 130 km/h. Consommation calculée sur les 43,8 kWh utiles."
     }
   ],
   "thousandKmChallenge": null,
   "length_mm": 3999,
   "width_mm": 1763,
-  "height_mm": 1597,
+  "height_mm": 1576,
   "wheelbase_mm": 2540,
   "trunkCapacity_L": 361,
-  "trunkCapacityFolded_L": 1240,
+  "trunkCapacityFolded_L": 1315,
   "frunkCapacity_L": null,
   "trims": [
     {
@@ -105,8 +196,9 @@
       "price_EUR": 23900,
       "batteryUsed": "44 kWh",
       "equipmentHighlights": [
-        "Tarif d'attaque",
-        "Câble de recharge intégré"
+        "Station d'accueil pour smartphone à la place de l'écran central",
+        "Climatisation manuelle et radars arrière",
+        "Roues de 16\""
       ]
     },
     {
@@ -114,9 +206,9 @@
       "price_EUR": 25800,
       "batteryUsed": "44 kWh",
       "equipmentHighlights": [
-        "Écran tactile 10,25\"",
-        "Climatisation automatique",
-        "Jantes 17\""
+        "Écran de 10,25\" avec CarPlay et Android Auto sans fil",
+        "Feux PixLED et régulateur de vitesse",
+        "Climatisation manuelle, automatique avec le Pack Tech à 1 000 €"
       ]
     },
     {
@@ -124,8 +216,39 @@
       "price_EUR": 28800,
       "batteryUsed": "44 kWh",
       "equipmentHighlights": [
-        "Toit pano",
-        "Sellerie premium"
+        "Navigation, climatisation automatique et caméra de recul",
+        "Recharge sans fil du smartphone, radars avant et arrière",
+        "Jantes alliage 17\" et barres de toit"
+      ]
+    },
+    {
+      "name": "Pop 54 kWh",
+      "price_EUR": 25900,
+      "batteryUsed": "54 kWh",
+      "equipmentHighlights": [
+        "Station d'accueil pour smartphone à la place de l'écran central",
+        "Climatisation manuelle et radars arrière",
+        "Roues de 16\""
+      ]
+    },
+    {
+      "name": "Icône 54 kWh",
+      "price_EUR": 27800,
+      "batteryUsed": "54 kWh",
+      "equipmentHighlights": [
+        "Écran de 10,25\" avec CarPlay et Android Auto sans fil",
+        "Feux PixLED et régulateur de vitesse",
+        "Climatisation manuelle, automatique avec le Pack Tech à 1 000 €"
+      ]
+    },
+    {
+      "name": "La Prima 54 kWh",
+      "price_EUR": 30800,
+      "batteryUsed": "54 kWh",
+      "equipmentHighlights": [
+        "Navigation, climatisation automatique et caméra de recul",
+        "Recharge sans fil du smartphone, radars avant et arrière",
+        "Jantes alliage 17\" et barres de toit"
       ]
     }
   ],
@@ -134,8 +257,8 @@
   "availableAids": [
     {
       "label": "Prime CEE",
-      "amount_EUR": 5700,
-      "conditions": "Socle de base de la Prime CEE 2026 pour véhicule éligible à l'éco-score ADEME."
+      "amount_EUR": 3620,
+      "conditions": "Coup de pouce CEE (règles du 1er septembre 2026) : montant selon le revenu fiscal du foyer. Assemblée en Serbie, hors Espace économique européen : pas de prime majorée. Toutes les versions sont sous le plafond de 47 000 €."
     }
   ],
   "configurations": [
@@ -144,19 +267,21 @@
       "label": "Pop · 44 kWh",
       "battery": "standard",
       "trim": "Pop",
-      "wheelSize_inches": 17,
+      "wheelSize_inches": 16,
       "tyreType": "summer",
       "options": [],
+      "acceleration_0_100_s": 11,
+      "usableCapacity_kWh": 43.8,
       "price_EUR": 23900,
       "monthlyLease_EUR": 95,
       "leasingSocialEligible": true,
-      "wltp_km": 320,
-      "wltp_consumption_kWh_100km": 15,
+      "wltp_km": 318,
+      "wltp_consumption_kWh_100km": 16.9,
       "realRange": {
-        "mixed_km": 226,
-        "highway_130_km": 170,
-        "urban_km": 289,
-        "winter_minus5_km": 155,
+        "mixed_km": 224,
+        "highway_130_km": 168,
+        "urban_km": 286,
+        "winter_minus5_km": 132,
         "confidence": "estimated"
       },
       "rangeTests": [
@@ -173,58 +298,156 @@
           "videoUrl": null,
           "url": "https://www.autoexpress.co.uk/features/367456/electric-cars-driven-until-they-die-truth-about-ev-range",
           "notes": "Essai Auto Express (La Prima 44 kWh), conduite normale sur route et autoroute jusqu'à batterie vide par environ 20 °C : 134 miles parcourus à 3,1 miles/kWh, convertis en km et en kWh/100 km."
-        }
-      ],
-      "chargingDC_peak_kW": 100,
-      "chargingDC_10_80_min": 27,
-      "chargingDC_kWh_30min": 50,
-      "chargingCurve": [
-        {
-          "soc": 0,
-          "power": 92
         },
         {
+          "sourceId": "alvolante",
+          "testDate": "2025-12",
+          "speed_kmh": null,
+          "range_km": 240,
+          "consumption_kWh_100km": 19.2,
+          "temperature_C": null,
+          "wheelSize_inches": 17,
+          "tyreModel": null,
+          "protocol": "tested-other",
+          "videoUrl": null,
+          "url": "https://www.alvolante.it/prova/fiat-grande-panda-elettrica",
+          "notes": "Essai alVolante (La Prima 44 kWh), moyenne de l'essai ; 286 km relevés sur route."
+        },
+        {
+          "sourceId": "alvolante",
+          "testDate": "2025-12",
+          "speed_kmh": 110,
+          "range_km": 188,
+          "consumption_kWh_100km": 23.3,
+          "temperature_C": null,
+          "wheelSize_inches": 17,
+          "tyreModel": null,
+          "protocol": "tested-other",
+          "videoUrl": null,
+          "url": "https://www.alvolante.it/prova/fiat-grande-panda-elettrica",
+          "notes": "Essai alVolante (La Prima 44 kWh), autoroute à 110 km/h. Consommation calculée sur les 43,8 kWh utiles."
+        },
+        {
+          "sourceId": "alvolante",
+          "testDate": "2025-12",
+          "speed_kmh": 130,
+          "range_km": 148,
+          "consumption_kWh_100km": 29.6,
+          "temperature_C": null,
+          "wheelSize_inches": 17,
+          "tyreModel": null,
+          "protocol": "tested-other",
+          "videoUrl": null,
+          "url": "https://www.alvolante.it/prova/fiat-grande-panda-elettrica",
+          "notes": "Essai alVolante (La Prima 44 kWh), autoroute à 130 km/h. Consommation calculée sur les 43,8 kWh utiles."
+        }
+      ],
+      "chargingDC_peak_kW": 89,
+      "chargingDC_10_80_min": 32,
+      "chargingDC_kWh_30min": 30,
+      "chargingCurve": [
+        {
           "soc": 10,
-          "power": 100
+          "power": 88
+        },
+        {
+          "soc": 15,
+          "power": 88
+        },
+        {
+          "soc": 19,
+          "power": 89
         },
         {
           "soc": 20,
-          "power": 100
+          "power": 89
+        },
+        {
+          "soc": 25,
+          "power": 78
+        },
+        {
+          "soc": 30,
+          "power": 79
+        },
+        {
+          "soc": 35,
+          "power": 79
+        },
+        {
+          "soc": 40,
+          "power": 70
+        },
+        {
+          "soc": 45,
+          "power": 70
         },
         {
           "soc": 50,
-          "power": 71
+          "power": 67
+        },
+        {
+          "soc": 55,
+          "power": 67
+        },
+        {
+          "soc": 60,
+          "power": 46
+        },
+        {
+          "soc": 65,
+          "power": 46
+        },
+        {
+          "soc": 70,
+          "power": 37
+        },
+        {
+          "soc": 75,
+          "power": 38
         },
         {
           "soc": 80,
-          "power": 32
+          "power": 21
         },
         {
-          "soc": 100,
-          "power": 6
+          "soc": 85,
+          "power": 21
+        },
+        {
+          "soc": 90,
+          "power": 8
         }
       ],
+      "chargingDC_confidence": "estimated",
       "availability": "available",
-      "notes": null
+      "notes": null,
+      "chargingAC": {
+        "onboardCharger_kW": 7.4,
+        "phases": 1,
+        "time_0_100_h": 7
+      }
     },
     {
       "id": "fiat-grande-panda-icone-44",
       "label": "Icône · 44 kWh",
       "battery": "standard",
       "trim": "Icône",
-      "wheelSize_inches": 17,
+      "wheelSize_inches": 16,
       "tyreType": "summer",
       "options": [],
+      "acceleration_0_100_s": 11,
+      "usableCapacity_kWh": 43.8,
       "price_EUR": 25800,
-      "monthlyLease_EUR": null,
-      "leasingSocialEligible": false,
-      "wltp_km": 320,
-      "wltp_consumption_kWh_100km": 15,
+      "monthlyLease_EUR": 105,
+      "leasingSocialEligible": true,
+      "wltp_km": 326,
+      "wltp_consumption_kWh_100km": 16.5,
       "realRange": {
-        "mixed_km": 226,
-        "highway_130_km": 170,
-        "urban_km": 289,
-        "winter_minus5_km": 155,
+        "mixed_km": 230,
+        "highway_130_km": 173,
+        "urban_km": 294,
+        "winter_minus5_km": 135,
         "confidence": "estimated"
       },
       "rangeTests": [
@@ -241,39 +464,135 @@
           "videoUrl": null,
           "url": "https://www.autoexpress.co.uk/features/367456/electric-cars-driven-until-they-die-truth-about-ev-range",
           "notes": "Essai Auto Express (La Prima 44 kWh), conduite normale sur route et autoroute jusqu'à batterie vide par environ 20 °C : 134 miles parcourus à 3,1 miles/kWh, convertis en km et en kWh/100 km."
-        }
-      ],
-      "chargingDC_peak_kW": 100,
-      "chargingDC_10_80_min": 27,
-      "chargingDC_kWh_30min": 50,
-      "chargingCurve": [
-        {
-          "soc": 0,
-          "power": 92
         },
         {
+          "sourceId": "alvolante",
+          "testDate": "2025-12",
+          "speed_kmh": null,
+          "range_km": 240,
+          "consumption_kWh_100km": 19.2,
+          "temperature_C": null,
+          "wheelSize_inches": 17,
+          "tyreModel": null,
+          "protocol": "tested-other",
+          "videoUrl": null,
+          "url": "https://www.alvolante.it/prova/fiat-grande-panda-elettrica",
+          "notes": "Essai alVolante (La Prima 44 kWh), moyenne de l'essai ; 286 km relevés sur route."
+        },
+        {
+          "sourceId": "alvolante",
+          "testDate": "2025-12",
+          "speed_kmh": 110,
+          "range_km": 188,
+          "consumption_kWh_100km": 23.3,
+          "temperature_C": null,
+          "wheelSize_inches": 17,
+          "tyreModel": null,
+          "protocol": "tested-other",
+          "videoUrl": null,
+          "url": "https://www.alvolante.it/prova/fiat-grande-panda-elettrica",
+          "notes": "Essai alVolante (La Prima 44 kWh), autoroute à 110 km/h. Consommation calculée sur les 43,8 kWh utiles."
+        },
+        {
+          "sourceId": "alvolante",
+          "testDate": "2025-12",
+          "speed_kmh": 130,
+          "range_km": 148,
+          "consumption_kWh_100km": 29.6,
+          "temperature_C": null,
+          "wheelSize_inches": 17,
+          "tyreModel": null,
+          "protocol": "tested-other",
+          "videoUrl": null,
+          "url": "https://www.alvolante.it/prova/fiat-grande-panda-elettrica",
+          "notes": "Essai alVolante (La Prima 44 kWh), autoroute à 130 km/h. Consommation calculée sur les 43,8 kWh utiles."
+        }
+      ],
+      "chargingDC_peak_kW": 89,
+      "chargingDC_10_80_min": 32,
+      "chargingDC_kWh_30min": 30,
+      "chargingCurve": [
+        {
           "soc": 10,
-          "power": 100
+          "power": 88
+        },
+        {
+          "soc": 15,
+          "power": 88
+        },
+        {
+          "soc": 19,
+          "power": 89
         },
         {
           "soc": 20,
-          "power": 100
+          "power": 89
+        },
+        {
+          "soc": 25,
+          "power": 78
+        },
+        {
+          "soc": 30,
+          "power": 79
+        },
+        {
+          "soc": 35,
+          "power": 79
+        },
+        {
+          "soc": 40,
+          "power": 70
+        },
+        {
+          "soc": 45,
+          "power": 70
         },
         {
           "soc": 50,
-          "power": 71
+          "power": 67
+        },
+        {
+          "soc": 55,
+          "power": 67
+        },
+        {
+          "soc": 60,
+          "power": 46
+        },
+        {
+          "soc": 65,
+          "power": 46
+        },
+        {
+          "soc": 70,
+          "power": 37
+        },
+        {
+          "soc": 75,
+          "power": 38
         },
         {
           "soc": 80,
-          "power": 32
+          "power": 21
         },
         {
-          "soc": 100,
-          "power": 6
+          "soc": 85,
+          "power": 21
+        },
+        {
+          "soc": 90,
+          "power": 8
         }
       ],
+      "chargingDC_confidence": "estimated",
       "availability": "available",
-      "notes": null
+      "notes": null,
+      "chargingAC": {
+        "onboardCharger_kW": 7.4,
+        "phases": 1,
+        "time_0_100_h": 7
+      }
     },
     {
       "id": "fiat-grande-panda-la-prima-44",
@@ -283,16 +602,18 @@
       "wheelSize_inches": 17,
       "tyreType": "summer",
       "options": [],
+      "acceleration_0_100_s": 11.5,
+      "usableCapacity_kWh": 43.8,
       "price_EUR": 28800,
-      "monthlyLease_EUR": 95,
-      "leasingSocialEligible": false,
-      "wltp_km": 320,
-      "wltp_consumption_kWh_100km": 15,
+      "monthlyLease_EUR": 115,
+      "leasingSocialEligible": true,
+      "wltp_km": 324,
+      "wltp_consumption_kWh_100km": 16.6,
       "realRange": {
-        "mixed_km": 226,
-        "highway_130_km": 170,
-        "urban_km": 289,
-        "winter_minus5_km": 155,
+        "mixed_km": 228,
+        "highway_130_km": 171,
+        "urban_km": 292,
+        "winter_minus5_km": 134,
         "confidence": "estimated"
       },
       "rangeTests": [
@@ -309,18 +630,173 @@
           "videoUrl": null,
           "url": "https://www.autoexpress.co.uk/features/367456/electric-cars-driven-until-they-die-truth-about-ev-range",
           "notes": "Essai Auto Express (La Prima 44 kWh), conduite normale sur route et autoroute jusqu'à batterie vide par environ 20 °C : 134 miles parcourus à 3,1 miles/kWh, convertis en km et en kWh/100 km."
-        }
-      ],
-      "chargingDC_peak_kW": 100,
-      "chargingDC_10_80_min": 27,
-      "chargingDC_kWh_30min": 50,
-      "chargingCurve": [
-        {
-          "soc": 0,
-          "power": 92
         },
         {
+          "sourceId": "alvolante",
+          "testDate": "2025-12",
+          "speed_kmh": null,
+          "range_km": 240,
+          "consumption_kWh_100km": 19.2,
+          "temperature_C": null,
+          "wheelSize_inches": 17,
+          "tyreModel": null,
+          "protocol": "tested-other",
+          "videoUrl": null,
+          "url": "https://www.alvolante.it/prova/fiat-grande-panda-elettrica",
+          "notes": "Essai alVolante (La Prima 44 kWh), moyenne de l'essai ; 286 km relevés sur route."
+        },
+        {
+          "sourceId": "alvolante",
+          "testDate": "2025-12",
+          "speed_kmh": 110,
+          "range_km": 188,
+          "consumption_kWh_100km": 23.3,
+          "temperature_C": null,
+          "wheelSize_inches": 17,
+          "tyreModel": null,
+          "protocol": "tested-other",
+          "videoUrl": null,
+          "url": "https://www.alvolante.it/prova/fiat-grande-panda-elettrica",
+          "notes": "Essai alVolante (La Prima 44 kWh), autoroute à 110 km/h. Consommation calculée sur les 43,8 kWh utiles."
+        },
+        {
+          "sourceId": "alvolante",
+          "testDate": "2025-12",
+          "speed_kmh": 130,
+          "range_km": 148,
+          "consumption_kWh_100km": 29.6,
+          "temperature_C": null,
+          "wheelSize_inches": 17,
+          "tyreModel": null,
+          "protocol": "tested-other",
+          "videoUrl": null,
+          "url": "https://www.alvolante.it/prova/fiat-grande-panda-elettrica",
+          "notes": "Essai alVolante (La Prima 44 kWh), autoroute à 130 km/h. Consommation calculée sur les 43,8 kWh utiles."
+        }
+      ],
+      "chargingDC_peak_kW": 89,
+      "chargingDC_10_80_min": 32,
+      "chargingDC_kWh_30min": 30,
+      "chargingCurve": [
+        {
           "soc": 10,
+          "power": 88
+        },
+        {
+          "soc": 15,
+          "power": 88
+        },
+        {
+          "soc": 19,
+          "power": 89
+        },
+        {
+          "soc": 20,
+          "power": 89
+        },
+        {
+          "soc": 25,
+          "power": 78
+        },
+        {
+          "soc": 30,
+          "power": 79
+        },
+        {
+          "soc": 35,
+          "power": 79
+        },
+        {
+          "soc": 40,
+          "power": 70
+        },
+        {
+          "soc": 45,
+          "power": 70
+        },
+        {
+          "soc": 50,
+          "power": 67
+        },
+        {
+          "soc": 55,
+          "power": 67
+        },
+        {
+          "soc": 60,
+          "power": 46
+        },
+        {
+          "soc": 65,
+          "power": 46
+        },
+        {
+          "soc": 70,
+          "power": 37
+        },
+        {
+          "soc": 75,
+          "power": 38
+        },
+        {
+          "soc": 80,
+          "power": 21
+        },
+        {
+          "soc": 85,
+          "power": 21
+        },
+        {
+          "soc": 90,
+          "power": 8
+        }
+      ],
+      "chargingDC_confidence": "estimated",
+      "availability": "available",
+      "notes": null,
+      "chargingAC": {
+        "onboardCharger_kW": 7.4,
+        "phases": 1,
+        "time_0_100_h": 7
+      }
+    },
+    {
+      "id": "fiat-grande-panda-pop-54",
+      "label": "Pop · 54 kWh",
+      "battery": "long-range",
+      "trim": "Pop",
+      "wheelSize_inches": 16,
+      "tyreType": "summer",
+      "options": [],
+      "acceleration_0_100_s": 11.5,
+      "usableCapacity_kWh": 52.8,
+      "price_EUR": 25900,
+      "monthlyLease_EUR": null,
+      "leasingSocialEligible": false,
+      "wltp_km": 392,
+      "wltp_consumption_kWh_100km": 16.7,
+      "realRange": {
+        "mixed_km": 276,
+        "highway_130_km": 207,
+        "urban_km": 353,
+        "winter_minus5_km": 163,
+        "confidence": "estimated"
+      },
+      "rangeTests": [],
+      "chargingDC_peak_kW": 100,
+      "chargingDC_10_80_min": 31,
+      "chargingDC_kWh_30min": 36,
+      "chargingCurve": [
+        {
+          "soc": 10,
+          "power": 100
+        },
+        {
+          "soc": 15,
+          "power": 100
+        },
+        {
+          "soc": 19,
           "power": 100
         },
         {
@@ -328,41 +804,318 @@
           "power": 100
         },
         {
+          "soc": 25,
+          "power": 98
+        },
+        {
+          "soc": 30,
+          "power": 99
+        },
+        {
+          "soc": 35,
+          "power": 99
+        },
+        {
+          "soc": 40,
+          "power": 88
+        },
+        {
+          "soc": 45,
+          "power": 88
+        },
+        {
           "soc": 50,
-          "power": 71
+          "power": 84
+        },
+        {
+          "soc": 55,
+          "power": 84
+        },
+        {
+          "soc": 60,
+          "power": 58
+        },
+        {
+          "soc": 65,
+          "power": 58
+        },
+        {
+          "soc": 70,
+          "power": 46
+        },
+        {
+          "soc": 75,
+          "power": 48
         },
         {
           "soc": 80,
-          "power": 32
+          "power": 26
         },
         {
-          "soc": 100,
-          "power": 6
+          "soc": 85,
+          "power": 26
+        },
+        {
+          "soc": 90,
+          "power": 10
         }
       ],
+      "chargingDC_confidence": "estimated",
       "availability": "available",
-      "notes": null
+      "notes": null,
+      "chargingAC": {
+        "onboardCharger_kW": 7.4,
+        "phases": 1,
+        "time_0_100_h": 8.5
+      }
+    },
+    {
+      "id": "fiat-grande-panda-icone-54",
+      "label": "Icône · 54 kWh",
+      "battery": "long-range",
+      "trim": "Icône",
+      "wheelSize_inches": 16,
+      "tyreType": "summer",
+      "options": [],
+      "acceleration_0_100_s": 11.5,
+      "usableCapacity_kWh": 52.8,
+      "price_EUR": 27800,
+      "monthlyLease_EUR": null,
+      "leasingSocialEligible": false,
+      "wltp_km": 400,
+      "wltp_consumption_kWh_100km": 16.3,
+      "realRange": {
+        "mixed_km": 282,
+        "highway_130_km": 212,
+        "urban_km": 361,
+        "winter_minus5_km": 166,
+        "confidence": "estimated"
+      },
+      "rangeTests": [],
+      "chargingDC_peak_kW": 100,
+      "chargingDC_10_80_min": 31,
+      "chargingDC_kWh_30min": 36,
+      "chargingCurve": [
+        {
+          "soc": 10,
+          "power": 100
+        },
+        {
+          "soc": 15,
+          "power": 100
+        },
+        {
+          "soc": 19,
+          "power": 100
+        },
+        {
+          "soc": 20,
+          "power": 100
+        },
+        {
+          "soc": 25,
+          "power": 98
+        },
+        {
+          "soc": 30,
+          "power": 99
+        },
+        {
+          "soc": 35,
+          "power": 99
+        },
+        {
+          "soc": 40,
+          "power": 88
+        },
+        {
+          "soc": 45,
+          "power": 88
+        },
+        {
+          "soc": 50,
+          "power": 84
+        },
+        {
+          "soc": 55,
+          "power": 84
+        },
+        {
+          "soc": 60,
+          "power": 58
+        },
+        {
+          "soc": 65,
+          "power": 58
+        },
+        {
+          "soc": 70,
+          "power": 46
+        },
+        {
+          "soc": 75,
+          "power": 48
+        },
+        {
+          "soc": 80,
+          "power": 26
+        },
+        {
+          "soc": 85,
+          "power": 26
+        },
+        {
+          "soc": 90,
+          "power": 10
+        }
+      ],
+      "chargingDC_confidence": "estimated",
+      "availability": "available",
+      "notes": null,
+      "chargingAC": {
+        "onboardCharger_kW": 7.4,
+        "phases": 1,
+        "time_0_100_h": 8.5
+      }
+    },
+    {
+      "id": "fiat-grande-panda-la-prima-54",
+      "label": "La Prima · 54 kWh",
+      "battery": "long-range",
+      "trim": "La Prima",
+      "wheelSize_inches": 17,
+      "tyreType": "summer",
+      "options": [],
+      "acceleration_0_100_s": 12,
+      "usableCapacity_kWh": 52.8,
+      "price_EUR": 30800,
+      "monthlyLease_EUR": null,
+      "leasingSocialEligible": false,
+      "wltp_km": 397,
+      "wltp_consumption_kWh_100km": 16.4,
+      "realRange": {
+        "mixed_km": 280,
+        "highway_130_km": 210,
+        "urban_km": 358,
+        "winter_minus5_km": 165,
+        "confidence": "estimated"
+      },
+      "rangeTests": [],
+      "chargingDC_peak_kW": 100,
+      "chargingDC_10_80_min": 31,
+      "chargingDC_kWh_30min": 36,
+      "chargingCurve": [
+        {
+          "soc": 10,
+          "power": 100
+        },
+        {
+          "soc": 15,
+          "power": 100
+        },
+        {
+          "soc": 19,
+          "power": 100
+        },
+        {
+          "soc": 20,
+          "power": 100
+        },
+        {
+          "soc": 25,
+          "power": 98
+        },
+        {
+          "soc": 30,
+          "power": 99
+        },
+        {
+          "soc": 35,
+          "power": 99
+        },
+        {
+          "soc": 40,
+          "power": 88
+        },
+        {
+          "soc": 45,
+          "power": 88
+        },
+        {
+          "soc": 50,
+          "power": 84
+        },
+        {
+          "soc": 55,
+          "power": 84
+        },
+        {
+          "soc": 60,
+          "power": 58
+        },
+        {
+          "soc": 65,
+          "power": 58
+        },
+        {
+          "soc": 70,
+          "power": 46
+        },
+        {
+          "soc": 75,
+          "power": 48
+        },
+        {
+          "soc": 80,
+          "power": 26
+        },
+        {
+          "soc": 85,
+          "power": 26
+        },
+        {
+          "soc": 90,
+          "power": 10
+        }
+      ],
+      "chargingDC_confidence": "estimated",
+      "availability": "available",
+      "notes": null,
+      "chargingAC": {
+        "onboardCharger_kW": 7.4,
+        "phases": 1,
+        "time_0_100_h": 8.5
+      }
     }
   ],
   "warranty": {
-    "vehicle_years": 5,
-    "vehicle_km": 100000,
+    "vehicle_years": 8,
+    "vehicle_km": 160000,
+    "vehicle_condition": "si entretien dans le réseau Fiat (2 ans sinon)",
     "battery_years": 8,
     "battery_km": 160000,
     "battery_soh_minimum_percent": 70
   },
   "keyFeatures": [
     {
-      "category": "securite",
-      "label": "Freinage d'urgence et maintien dans la voie de série (norme GSR2)"
+      "category": "technologie",
+      "label": "Câble de recharge rétractable de 4 m, logé dans la calandre"
     },
     {
       "category": "technologie",
-      "label": "Câble de recharge intégré à la voiture"
+      "label": "Chargeur 7,4 kW de série ; l'option 11 kW triphasé à 300 € supprime le câble intégré"
+    },
+    {
+      "category": "technologie",
+      "label": "Écran de 10,25\" dès la finition Icône, station pour smartphone sur Pop"
     },
     {
       "category": "confort",
-      "label": "Toit panoramique et sellerie premium (selon finition)"
+      "label": "Pack Hiver à 500 € sur La Prima (sièges, volant et pare-brise chauffants)"
+    },
+    {
+      "category": "securite",
+      "label": "Freinage d'urgence et maintien dans la voie de série (norme GSR2)"
     },
     {
       "category": "design",
@@ -371,22 +1124,26 @@
   ],
   "verdict": {
     "strengths": [
-      "Prix d'attaque le plus bas du segment B électrique en 2026",
-      "Câble de recharge intégré de série",
-      "Éligibilité officielle au Leasing Social à 95 €/mois"
+      "Dès 23 900 €, avec 361 L de coffre pour 4 m de long",
+      "La batterie de 54 kWh porte l'autonomie WLTP à 400 km pour 2 000 € de plus",
+      "Câble de recharge intégré de série : rien à sortir du coffre à la maison"
     ],
     "weaknesses": [
-      "Production hors-UE limitant la Prime CEE hors programme social",
-      "Performances modestes (113 ch)"
+      "Autoroute : 148 km à 130 km/h mesurés par alVolante avec la 44 kWh",
+      "Pas de pompe à chaleur, alors que la batterie LFP craint déjà le froid",
+      "Leasing social réservé à la 44 kWh, et ses volumes 2026 sont épuisés depuis fin septembre"
     ],
-    "idealUserProfile": "Acheteur recherchant le ticket d'entrée le plus bas en VE familial compact. Idéal pour usage urbain et petite famille.",
-    "notIdealFor": "Conducteurs effectuant fréquemment de longs trajets autoroutiers ou recherchant des accélérations sportives."
+    "idealUserProfile": "Conducteur qui roule surtout en ville et autour de chez lui, et veut une citadine pratique au budget serré.",
+    "notIdealFor": "Trajets réguliers sur autoroute : 132 km/h au maximum et des arrêts fréquents, même avec la 54 kWh."
   },
-  "lastUpdated": "2026-10-08",
+  "lastUpdated": "2026-12-21",
   "sources": [
-    "nyland",
-    "la-chaine-ev",
-    "auto-express"
+    "fiat-fr",
+    "largus",
+    "alvolante",
+    "auto-express",
+    "ev-database",
+    "ademe-ecoscore"
   ],
   "imageCredit": "Constructeur"
 }

@@ -28,6 +28,9 @@ export interface IceTwin {
   /** Le même modèle en thermique, ou un équivalent d'une autre gamme */
   sameModel: boolean;
   source: string;
+  /** Source autre que L'argus (tarif constructeur plus récent) : son nom et le jour du relevé (ISO) */
+  sourceName?: string;
+  sourceDate?: string;
   /** Date du tarif sur la fiche (ISO) */
   priceDate: string;
   note?: string;
@@ -67,8 +70,13 @@ export const ICE_TWINS: IceTwin[] = [
   { ev: "mini-cooper", evConfig: "mini-cooper-e-essential", slug: "mini-cooper", name: "Mini Cooper", version: "C 156 ch Essential DKG7", energy: "essence", price: 28_500, wltpL100: 5.9, co2: 133, sameModel: true, source: `${LARGUS}Mini/Cooper+3+Portes/IV+-F66-J01/2026/Berline+3+Portes/C+156ch+Essential+DKG7-2837248.html`, priceDate: "2024-02-07" },
   { ev: "mini-countryman", evConfig: "mini-countryman-e-essential", slug: "mini-countryman", name: "Mini Countryman", version: "C 170 ch Essential DKG7", energy: "essence", price: 38_090, wltpL100: 5.9, co2: 133, sameModel: true, source: `${LARGUS}Mini/Countryman/III+U25/2026/SUV+5+Portes/C+170ch+Essential+DKG7-2804446.html`, priceDate: "2023-11-01" },
   { ev: "volvo-ex40", evConfig: "volvo-ex40-start-sm", slug: "volvo-xc40", name: "Volvo XC40", version: "B3 163 ch Start DCT7", energy: "essence", price: 45_400, wltpL100: 6.6, co2: 149, sameModel: true, source: `${LARGUS}Volvo/Xc40/I/2026/SUV+5+Portes/B3+163ch+Start+DCT+7-3065933.html`, priceDate: "2026-09-10" },
+  { ev: "citroen-e-c3-aircross", evConfig: "citroen-e-c3-aircross-you-44", slug: "citroen-c3-aircross", name: "Citroën C3 Aircross", version: "1.2 Hybride 110 ch You, boîte automatique", energy: "hybride", price: 23_390, wltpL100: 5.2, co2: 118, sameModel: true, source: `${LARGUS}Citroen/C3+Aircross/II/2026/SUV+5+Portes/12+Hybride+110ch+YOU+e-DCS6-3034404.html`, sourceDate: "2026-12-21", priceDate: "2026-04-01" },
   { ev: "citroen-e-c5-aircross", evConfig: "citroen-e-c5-aircross-you-73", slug: "citroen-c5-aircross", name: "Citroën C5 Aircross", version: "1.2 Hybride 145 ch You, boîte automatique", energy: "hybride", price: 35_990, wltpL100: 5.4, co2: 121, sameModel: true, source: `${LARGUS}Citroen/C5+Aircross/II/2026/SUV+5+Portes/12+Hybride+145ch+YOU+boîte+automatique-2961956.html`, priceDate: "2025-07-17" },
   { ev: "opel-astra", evConfig: "opel-astra-berline-gs-54", slug: "opel-astra", name: "Opel Astra", version: "1.2 Turbo Hybrid 145 ch GS e-DCT6", energy: "hybride", price: 35_690, wltpL100: 4.7, co2: 106, sameModel: true, source: `${LARGUS}Opel/Astra/VI/2026/Berline+5+Portes/12+Turbo+Hybrid+145ch+GS+e-DCT+6-3011522.html`, priceDate: "2026-02-03" },
+  {
+    ev: "opel-grandland-electric", evConfig: "opel-grandland-electric-edition-73", slug: "opel-grandland", name: "Opel Grandland", version: "1.2 Turbo Hybrid 145 ch Edition e-DCT6", energy: "hybride", price: 37_990, wltpL100: 5.4, co2: 121, sameModel: true, source: "https://www.opel.fr/tools/brochures-price-lists.html", sourceName: "le tarif Opel", sourceDate: "2026-12-21", priceDate: "2026-12-01",
+    note: "L'argus en est resté au tarif d'avril 2025 (38 990 €)",
+  },
   { ev: "peugeot-e-408", evConfig: "peugeot-e-408-allure-58", slug: "peugeot-408", name: "Peugeot 408", version: "Hybrid 145 ch Allure e-DCS6", energy: "hybride", price: 39_350, wltpL100: 5.0, co2: 113, sameModel: true, source: `${LARGUS}Peugeot/408/I/2026/Berline+5+Portes/Hybrid+145ch+Allure+e-DCS6-3007059.html`, priceDate: "2026-02-02" },
   { ev: "lancia-ypsilon", evConfig: "lancia-ypsilon-ypsilon", slug: "lancia-ypsilon", name: "Lancia Ypsilon", version: "1.2 Turbo 100 ch", energy: "essence", price: 22_300, wltpL100: 5.2, co2: 119, sameModel: true, source: `${LARGUS}Lancia/Ypsilon/III/2026/Berline+5+Portes/12+Turbo+100ch-3037825.html`, priceDate: "2026-04-07" },
   { ev: "alfa-romeo-junior", evConfig: "alfa-romeo-junior-junior", slug: "alfa-romeo-junior", name: "Alfa Romeo Junior", version: "1.2 Ibrida 145 ch e-DCT6", energy: "hybride", price: 30_500, wltpL100: 4.8, co2: 108, sameModel: true, source: `${LARGUS}Alfa-Romeo/Junior/I/2026/SUV+5+Portes/12+Ibrida+145ch+e-DCT6-3002211.html`, priceDate: "2026-01-09" },

@@ -119,6 +119,9 @@ const trustTone: Record<TrustLevel, "accent" | "warning" | "danger"> = {
   low: "danger",
 };
 
+/** Puissance du chargeur embarqué, décimale à virgule */
+const acKw = (ac: { onboardCharger_kW: number }) => ac.onboardCharger_kW.toString().replace(".", ",");
+
 const tkc = vehicle.thousandKmChallenge;
 const tkcHasData = tkc !== null && (tkc.totalTime_minutes !== null || tkc.averageSpeed_kmh !== null || tkc.averageConsumption_Wh_km !== null || tkc.chargingStops !== null);
 
@@ -329,8 +332,8 @@ const faqEntries: { question: string; answer: string }[] = [
     question: `Combien de temps faut-il pour recharger ${laVehicle} ?`,
     answer:
       seoFacts.dcMin != null
-        ? `Sur une borne rapide (recharge DC), il faut environ ${seoFacts.dcMin} minutes pour remonter de 10 à 80 % de batterie, le temps d'une pause. À la maison ou au travail sur une borne murale (recharge AC de ${vehicle.chargingAC.onboardCharger_kW} kW), comptez plutôt ${formatHours(vehicle.chargingAC.time_0_100_h)} pour une charge complète.`
-        : `${LaVehicle} n'accepte pas la recharge rapide sur borne DC. Sur une prise ou une borne murale (recharge AC de ${vehicle.chargingAC.onboardCharger_kW} kW), une charge complète prend environ ${formatHours(vehicle.chargingAC.time_0_100_h)}.`,
+        ? `Sur une borne rapide (recharge DC), il faut environ ${seoFacts.dcMin} minutes pour remonter de 10 à 80 % de batterie, le temps d'une pause. À la maison ou au travail sur une borne murale (recharge AC de ${acKw(vehicle.chargingAC)} kW), comptez plutôt ${formatHours(vehicle.chargingAC.time_0_100_h)} pour une charge complète.`
+        : `${LaVehicle} n'accepte pas la recharge rapide sur borne DC. Sur une prise ou une borne murale (recharge AC de ${acKw(vehicle.chargingAC)} kW), une charge complète prend environ ${formatHours(vehicle.chargingAC.time_0_100_h)}.`,
   },
   (() => {
     // Avant configViews : la version affichée par défaut, lue directement
@@ -483,8 +486,15 @@ const configViews = configurations.map((config) => {
   const dcPeak = config.chargingDC_peak_kW ?? vehicle.chargingDC.peakPower_kW;
   const dcKwh30 = config.chargingDC_kWh_30min ?? vehicle.chargingDC.kWh_added_30min;
   const dcConfidence = config.chargingDC_confidence ?? vehicle.chargingDC.confidence;
+  const ac = config.chargingAC ?? vehicle.chargingAC;
   const consoMixed = config.wltp_consumption_kWh_100km ?? vehicle.consumption_mixed_kWh_per_100km;
   const rangeTests = config.rangeTests.length > 0 ? config.rangeTests : vehicle.rangeTests;
+
+  const drivetrain = config.drivetrain ?? vehicle.drivetrain;
+  const motors = config.motors ?? vehicle.motors;
+  const trunkLiters = config.trunkCapacity_L ?? vehicle.trunkCapacity_L;
+  // La capacité brute de la fiche est celle de la batterie d'en-tête : tue sur les autres batteries
+  const grossCapacity = batteryCapacity === vehicle.usableCapacity_kWh ? vehicle.grossCapacity_kWh : null;
 
   const specGroups: { title: string; rows: [string, string][] }[] = [
     {
@@ -492,7 +502,7 @@ const configViews = configurations.map((config) => {
       rows: [
         ["Puissance", `${config.power_hp ?? vehicle.power_hp} ch (${config.power_kW ?? vehicle.power_kW} kW)`],
         ["Couple", formatNm(config.torque_Nm ?? vehicle.torque_Nm)],
-        ["Transmission", `${drivetrainLabels[vehicle.drivetrain] ?? vehicle.drivetrain} · ${vehicle.motors} moteur${vehicle.motors > 1 ? "s" : ""}`],
+        ["Transmission", `${drivetrainLabels[drivetrain] ?? drivetrain} · ${motors} moteur${motors > 1 ? "s" : ""}`],
         ["0 → 100 km/h", formatSeconds(config.acceleration_0_100_s ?? vehicle.acceleration_0_100_s)],
         ["Vitesse max", `${config.topSpeed_kmh ?? vehicle.topSpeed_kmh} km/h`],
       ],
@@ -501,11 +511,11 @@ const configViews = configurations.map((config) => {
       title: "Batterie & recharge",
       rows: [
         ["Capacité utile", fmtKwh(batteryCapacity)],
-        ...(vehicle.grossCapacity_kWh ? [["Capacité brute", fmtKwh(vehicle.grossCapacity_kWh)] as [string, string]] : []),
+        ...(grossCapacity ? [["Capacité brute", fmtKwh(grossCapacity)] as [string, string]] : []),
         ["Chimie", vehicle.chemistry],
         ["Architecture", `${vehicle.architecture_V} V`],
         ["Pic DC", `${dcPeak} kW`],
-        ["Chargeur AC", `${formatNumber(vehicle.chargingAC.onboardCharger_kW, Number.isInteger(vehicle.chargingAC.onboardCharger_kW) ? 0 : 1)} kW · ${vehicle.chargingAC.phases} phase${vehicle.chargingAC.phases > 1 ? "s" : ""}`],
+        ["Chargeur AC", `${acKw(ac)} kW · ${ac.phases} phase${ac.phases > 1 ? "s" : ""}`],
       ],
     },
     {
@@ -516,13 +526,13 @@ const configViews = configurations.map((config) => {
         ["Hauteur", formatMm(vehicle.height_mm)],
         ["Empattement", formatMm(vehicle.wheelbase_mm)],
         ...(vehicle.mass_kg ? [["Poids", `${formatNumber(vehicle.mass_kg)} kg`] as [string, string]] : []),
-        ["Cx aéro", formatNumber(vehicle.dragCoefficient_Cx, 2)],
+        ...(vehicle.dragCoefficient_Cx !== null ? [["Cx aéro", formatNumber(vehicle.dragCoefficient_Cx, 2)] as [string, string]] : []),
       ],
     },
     {
       title: "Pratique & garantie",
       rows: [
-        ["Coffre", formatLiters(vehicle.trunkCapacity_L)],
+        ["Coffre", formatLiters(trunkLiters)],
         ["Coffre rabattu", formatLiters(vehicle.trunkCapacityFolded_L)],
         ...(vehicle.frunkCapacity_L ? [["Coffre avant", formatLiters(vehicle.frunkCapacity_L)] as [string, string]] : []),
         ["Garantie véhicule", `${vehicle.warranty.vehicle_years} ans / ${formatNumber(vehicle.warranty.vehicle_km)} km${vehicle.warranty.vehicle_condition ? `, ${vehicle.warranty.vehicle_condition}` : ""}`],
@@ -553,6 +563,7 @@ const configViews = configurations.map((config) => {
     dcPeak,
     dcKwh30,
     dcConfidence,
+    ac,
     consoMixed,
     rangeTests,
     specGroups,
@@ -656,7 +667,7 @@ const configSubtitle = (label: string) => {
                   <div class="flex flex-wrap items-center gap-x-4 gap-y-2 fade-rise">
                     <span class="label-eyebrow">{vehicle.segment}</span>
                     <span class="label-eyebrow">{vehicle.bodyType}</span>
-                    <span class="label-eyebrow">{vehicle.drivetrain} · {vehicle.architecture_V} V</span>
+                    <span class="label-eyebrow">{cv.config.drivetrain ?? vehicle.drivetrain} · {vehicle.architecture_V} V</span>
                     {cv.config.leasingSocialEligible && <Tag tone="accent" mono>Leasing social</Tag>}
                   </div>
 
@@ -768,11 +779,11 @@ const configSubtitle = (label: string) => {
                     <div class="flex flex-col gap-0.5 stat-hint" tabindex="0" aria-describedby={`hint-recharge-${cv.config.id}`}>
                       <dt class="label-eyebrow inline-flex items-center gap-1.5">Recharge 10 → 80 %<svg class="stat-hint-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path stroke-linecap="round" d="M12 11v5M12 8h.01" /></svg></dt>
                       <dd data-numeric class="display-stat text-2xl">{cv.dcMin}<span class="font-mono text-sm text-[var(--color-text-faint)] ml-1">min</span></dd>
-                      <dd class="stat-hint-detail" id={`hint-recharge-${cv.config.id}`}><span>Sur borne rapide, pic à {cv.dcPeak} kW. À domicile (wallbox {vehicle.chargingAC.onboardCharger_kW} kW), 0 → 100 % en {formatHours(vehicle.chargingAC.time_0_100_h)}.</span></dd>
+                      <dd class="stat-hint-detail" id={`hint-recharge-${cv.config.id}`}><span>Sur borne rapide, pic à {cv.dcPeak} kW{cv.config.chargingDC_option_EUR ? ` (en option à ${formatPrice(cv.config.chargingDC_option_EUR)})` : ""}. À domicile (wallbox {acKw(cv.ac)} kW), 0 → 100 % en {formatHours(cv.ac.time_0_100_h)}.</span></dd>
                     </div>
                     <div class="flex flex-col gap-0.5 stat-hint" tabindex="0" aria-describedby={`hint-coffre-${cv.config.id}`}>
                       <dt class="label-eyebrow inline-flex items-center gap-1.5">Coffre<svg class="stat-hint-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path stroke-linecap="round" d="M12 11v5M12 8h.01" /></svg></dt>
-                      <dd data-numeric class="display-stat text-2xl">{vehicle.trunkCapacity_L}<span class="font-mono text-sm text-[var(--color-text-faint)] ml-1">L</span></dd>
+                      <dd data-numeric class="display-stat text-2xl">{cv.config.trunkCapacity_L ?? vehicle.trunkCapacity_L}<span class="font-mono text-sm text-[var(--color-text-faint)] ml-1">L</span></dd>
                       <dd class="stat-hint-detail" id={`hint-coffre-${cv.config.id}`}><span>
                         {vehicle.trunkCapacityFolded_L} L sièges rabattus{vehicle.frunkCapacity_L ? `, +${vehicle.frunkCapacity_L} L de coffre avant` : ""}.
                       </span></dd>
@@ -1022,7 +1033,7 @@ const configSubtitle = (label: string) => {
                       <span data-numeric class="display-stat text-2xl md:text-3xl text-[var(--color-accent)]">{cv.dcMin}</span>
                       <span class="font-mono text-xs text-[var(--color-text-faint)]">min</span>
                     </div>
-                    <span class="font-mono text-[11px] text-[var(--color-text-faint)]">bornes rapides DC</span>
+                    <span class="font-mono text-[11px] text-[var(--color-text-faint)]">{cv.config.chargingDC_option_EUR ? `en option, ${formatPrice(cv.config.chargingDC_option_EUR)}` : "bornes rapides DC"}</span>
                   </div>
                   <div class="flex flex-col gap-1">
                     <span class="font-mono text-[11px] uppercase tracking-[0.12em] text-[var(--color-text-faint)]">Pic DC</span>
@@ -1043,9 +1054,9 @@ const configSubtitle = (label: string) => {
                   <div class="flex flex-col gap-1">
                     <span class="font-mono text-[11px] uppercase tracking-[0.12em] text-[var(--color-text-faint)]">0 → 100 % AC</span>
                     <div class="flex items-baseline gap-1">
-                      <span data-numeric class="display-stat text-2xl md:text-3xl">{formatHours(vehicle.chargingAC.time_0_100_h)}</span>
+                      <span data-numeric class="display-stat text-2xl md:text-3xl">{formatHours(cv.ac.time_0_100_h)}</span>
                     </div>
-                    <span class="font-mono text-[11px] text-[var(--color-text-faint)]">wallbox {vehicle.chargingAC.onboardCharger_kW} kW</span>
+                    <span class="font-mono text-[11px] text-[var(--color-text-faint)]">wallbox {acKw(cv.ac)} kW</span>
                   </div>
                 </div>
 

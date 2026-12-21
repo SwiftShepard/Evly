@@ -25,7 +25,7 @@
   "wltp_min_km": 444,
   "realRange": {
     "mixed_km": 415,
-    "highway_130_km": 311,
+    "highway_130_km": 312,
     "urban_km": 531,
     "winter_minus5_km": 284,
     "confidence": "estimated"
@@ -186,7 +186,7 @@
       "realRange": {
         "mixed_km": 324,
         "highway_130_km": 243,
-        "urban_km": 415,
+        "urban_km": 414,
         "winter_minus5_km": 222,
         "confidence": "estimated"
       },
@@ -238,7 +238,7 @@
       "wltp_consumption_kWh_100km": 14.5,
       "realRange": {
         "mixed_km": 415,
-        "highway_130_km": 311,
+        "highway_130_km": 312,
         "urban_km": 531,
         "winter_minus5_km": 284,
         "confidence": "estimated"

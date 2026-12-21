@@ -111,7 +111,7 @@ export function weekVersions(v: Vehicle): { versions: WeekVersion[]; defaultVers
         range: { mixed_km: rr.mixed_km, highway_130_km: rr.highway_130_km, urban_km: rr.urban_km, winter_minus5_km: rr.winter_minus5_km },
         charging: {
           usableKWh: fam.kwh,
-          acKW: v.chargingAC.onboardCharger_kW,
+          acKW: (ref.chargingAC ?? v.chargingAC).onboardCharger_kW,
           dc30KWh: ref.chargingDC_kWh_30min ?? v.chargingDC.kWh_added_30min,
           dcPeakKW: ref.chargingDC_peak_kW ?? v.chargingDC.peakPower_kW,
           // Version sans charge rapide (Spring d'entrée) : pas de courbe, pas d'arrêt sur borne rapide

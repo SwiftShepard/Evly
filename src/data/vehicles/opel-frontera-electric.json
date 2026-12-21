@@ -2,48 +2,49 @@
   "slug": "opel-frontera-electric",
   "brand": "Opel",
   "model": "Frontera Electric",
-  "variant": "44 & 52 kWh",
+  "variant": "44 / 52 kWh",
   "bodyType": "SUV familial",
   "segment": "B",
-  "productionCountry": "Espagne",
-  "assemblyPlant": "Saragosse",
+  "productionCountry": "Slovaquie",
+  "assemblyPlant": "Trnava",
   "releaseYear": 2024,
   "marketAvailability": "Disponible",
   "power_kW": 83,
   "power_hp": 113,
-  "torque_Nm": 124,
+  "torque_Nm": 125,
   "drivetrain": "FWD",
   "motors": 1,
-  "acceleration_0_100_s": 12.1,
+  "acceleration_0_100_s": 13,
   "topSpeed_kmh": 143,
-  "usableCapacity_kWh": 44,
-  "grossCapacity_kWh": 46,
-  "chemistry": "NMC",
+  "usableCapacity_kWh": 52.8,
+  "grossCapacity_kWh": 54,
+  "chemistry": "LFP",
+  "heatPump": "none",
   "architecture_V": 400,
-  "mass_kg": 1530,
-  "wltp_max_km": 402,
-  "wltp_min_km": 305,
+  "mass_kg": 1610,
+  "wltp_max_km": 401,
+  "wltp_min_km": 307,
   "realRange": {
-    "mixed_km": 222,
-    "highway_130_km": 167,
-    "urban_km": 284,
-    "winter_minus5_km": 152,
+    "mixed_km": 292,
+    "highway_130_km": 219,
+    "urban_km": 373,
+    "winter_minus5_km": 172,
     "confidence": "estimated"
   },
-  "consumption_mixed_kWh_per_100km": 15.8,
-  "consumption_highway_kWh_per_100km": 20.8,
-  "consumption_winter_kWh_per_100km": 19.8,
-  "dragCoefficient_Cx": 0.34,
+  "consumption_mixed_kWh_per_100km": 16,
+  "consumption_highway_kWh_per_100km": 24.1,
+  "consumption_winter_kWh_per_100km": 30.7,
+  "dragCoefficient_Cx": null,
   "chargingDC": {
     "peakPower_kW": 100,
-    "time_10_80_min": 27,
-    "kWh_added_30min": 34,
+    "time_10_80_min": 31,
+    "kWh_added_30min": 36,
     "confidence": "estimated"
   },
   "chargingAC": {
-    "onboardCharger_kW": 11,
-    "phases": 3,
-    "time_0_100_h": 4
+    "onboardCharger_kW": 7.4,
+    "phases": 1,
+    "time_0_100_h": 8.5
   },
   "plugAndCharge": false,
   "v2l": false,
@@ -51,11 +52,15 @@
   "v2l_option_EUR": null,
   "chargingCurve": [
     {
-      "soc": 0,
-      "power": 92
+      "soc": 10,
+      "power": 100
     },
     {
-      "soc": 10,
+      "soc": 15,
+      "power": 100
+    },
+    {
+      "soc": 19,
       "power": 100
     },
     {
@@ -63,25 +68,126 @@
       "power": 100
     },
     {
+      "soc": 25,
+      "power": 98
+    },
+    {
+      "soc": 30,
+      "power": 99
+    },
+    {
+      "soc": 35,
+      "power": 99
+    },
+    {
+      "soc": 40,
+      "power": 88
+    },
+    {
+      "soc": 45,
+      "power": 88
+    },
+    {
       "soc": 50,
-      "power": 71
+      "power": 84
+    },
+    {
+      "soc": 55,
+      "power": 84
+    },
+    {
+      "soc": 60,
+      "power": 58
+    },
+    {
+      "soc": 65,
+      "power": 58
+    },
+    {
+      "soc": 70,
+      "power": 46
+    },
+    {
+      "soc": 75,
+      "power": 48
     },
     {
       "soc": 80,
-      "power": 32
+      "power": 26
     },
     {
-      "soc": 100,
-      "power": 6
+      "soc": 85,
+      "power": 26
+    },
+    {
+      "soc": 90,
+      "power": 10
     }
   ],
-  "rangeTests": [],
+  "rangeTests": [
+    {
+      "sourceId": "alvolante",
+      "testDate": "2026-02",
+      "speed_kmh": null,
+      "range_km": 239,
+      "consumption_kWh_100km": 21.3,
+      "temperature_C": null,
+      "wheelSize_inches": null,
+      "tyreModel": null,
+      "protocol": "tested-other",
+      "videoUrl": null,
+      "url": "https://www.alvolante.it/prova/opel-frontera-electric-44-kwh",
+      "notes": "Essai alVolante (GS 44 kWh), moyenne de l'essai ; 275 km relevés sur route."
+    },
+    {
+      "sourceId": "alvolante",
+      "testDate": "2026-02",
+      "speed_kmh": 110,
+      "range_km": 218,
+      "consumption_kWh_100km": 20.1,
+      "temperature_C": null,
+      "wheelSize_inches": null,
+      "tyreModel": null,
+      "protocol": "tested-other",
+      "videoUrl": null,
+      "url": "https://www.alvolante.it/prova/opel-frontera-electric-44-kwh",
+      "notes": "Essai alVolante (GS 44 kWh), autoroute à 110 km/h. Consommation calculée sur les 43,8 kWh utiles."
+    },
+    {
+      "sourceId": "alvolante",
+      "testDate": "2026-02",
+      "speed_kmh": 130,
+      "range_km": 166,
+      "consumption_kWh_100km": 26.4,
+      "temperature_C": null,
+      "wheelSize_inches": null,
+      "tyreModel": null,
+      "protocol": "tested-other",
+      "videoUrl": null,
+      "url": "https://www.alvolante.it/prova/opel-frontera-electric-44-kwh",
+      "notes": "Essai alVolante (GS 44 kWh), autoroute à 130 km/h. Consommation calculée sur les 43,8 kWh utiles."
+    },
+    {
+      "sourceId": "automobile-propre",
+      "testDate": "2026-05",
+      "speed_kmh": null,
+      "range_km": null,
+      "consumption_kWh_100km": 22,
+      "temperature_C": 0,
+      "wheelSize_inches": 17,
+      "tyreModel": null,
+      "protocol": "tested-other",
+      "videoUrl": null,
+      "url": "https://www.bevolt.com/fr-fr/automobile/essais-et-tests/essais-de-voitures-electriques/315435-opel-frontera-electrique-essai-44-kwh-autonomie-prix/",
+      "notes": "Essai Bevolt (GS 44 kWh), 1 700 km en hiver entre -2 et 2 °C ; l'article en tire 190 à 210 km d'autonomie."
+    }
+  ],
   "thousandKmChallenge": null,
   "length_mm": 4385,
   "width_mm": 1795,
   "height_mm": 1635,
   "wheelbase_mm": 2670,
-  "trunkCapacity_L": 460,
+  "trunkCapacity_L": 451,
   "trunkCapacityFolded_L": 1600,
   "frunkCapacity_L": null,
   "trims": [
@@ -90,18 +196,9 @@
       "price_EUR": 31490,
       "batteryUsed": "44 kWh",
       "equipmentHighlights": [
-        "Entrée de gamme",
-        "5 places"
-      ]
-    },
-    {
-      "name": "Edition 52 kWh",
-      "price_EUR": 32990,
-      "batteryUsed": "52 kWh",
-      "equipmentHighlights": [
-        "Autonomie étendue jusqu'à 402 km WLTP",
-        "Entrée de gamme",
-        "5 places"
+        "Écran de 10\" avec CarPlay et Android Auto sans fil",
+        "Climatisation automatique, caméra de recul et radars arrière",
+        "Roues de 16\""
       ]
     },
     {
@@ -109,18 +206,49 @@
       "price_EUR": 33490,
       "batteryUsed": "44 kWh",
       "equipmentHighlights": [
-        "Look sportif",
-        "Caméra recul"
+        "Sièges avant Intelli-Seat et accès sans clé",
+        "Radars avant et arrière, vitres arrière surteintées",
+        "Toit noir et jantes alliage 17\""
+      ]
+    },
+    {
+      "name": "Ultimate 44 kWh",
+      "price_EUR": 34390,
+      "batteryUsed": "44 kWh",
+      "equipmentHighlights": [
+        "Navigation et recharge sans fil du smartphone",
+        "Sièges avant, volant et pare-brise chauffants",
+        "Jantes alliage 17\""
+      ]
+    },
+    {
+      "name": "Edition 52 kWh",
+      "price_EUR": 33490,
+      "batteryUsed": "52 kWh",
+      "equipmentHighlights": [
+        "Écran de 10\" avec CarPlay et Android Auto sans fil",
+        "Climatisation automatique, caméra de recul et radars arrière",
+        "Roues de 16\""
       ]
     },
     {
       "name": "GS 52 kWh",
-      "price_EUR": 34990,
+      "price_EUR": 35490,
       "batteryUsed": "52 kWh",
       "equipmentHighlights": [
-        "Autonomie étendue jusqu'à 402 km WLTP",
-        "Look sportif",
-        "Caméra recul"
+        "Sièges avant Intelli-Seat et accès sans clé",
+        "Radars avant et arrière, vitres arrière surteintées",
+        "Toit noir et jantes alliage 17\""
+      ]
+    },
+    {
+      "name": "Ultimate 52 kWh",
+      "price_EUR": 36390,
+      "batteryUsed": "52 kWh",
+      "equipmentHighlights": [
+        "Navigation et recharge sans fil du smartphone",
+        "Sièges avant, volant et pare-brise chauffants",
+        "Jantes alliage 17\""
       ]
     }
   ],
@@ -129,8 +257,8 @@
   "availableAids": [
     {
       "label": "Prime CEE",
-      "amount_EUR": 5700,
-      "conditions": "Socle de base de la Prime CEE 2026 pour véhicule éligible à l'éco-score ADEME."
+      "amount_EUR": 3620,
+      "conditions": "Coup de pouce CEE (règles du 1er septembre 2026) : montant selon le revenu fiscal du foyer. Modèle présent dans la liste ADEME de l'éco-score, toutes les versions sous le plafond de 47 000 €."
     }
   ],
   "configurations": [
@@ -139,107 +267,166 @@
       "label": "Edition · 44 kWh",
       "battery": "standard",
       "trim": "Edition",
-      "wheelSize_inches": 17,
+      "wheelSize_inches": 16,
       "tyreType": "summer",
       "options": [],
+      "acceleration_0_100_s": 12.8,
+      "usableCapacity_kWh": 43.8,
       "price_EUR": 31490,
       "monthlyLease_EUR": 99,
       "leasingSocialEligible": true,
-      "wltp_km": 305,
-      "wltp_consumption_kWh_100km": 15.8,
+      "wltp_km": 308,
+      "wltp_consumption_kWh_100km": 18,
       "realRange": {
-        "mixed_km": 222,
-        "highway_130_km": 167,
-        "urban_km": 284,
-        "winter_minus5_km": 152,
+        "mixed_km": 224,
+        "highway_130_km": 168,
+        "urban_km": 286,
+        "winter_minus5_km": 132,
         "confidence": "estimated"
       },
-      "rangeTests": [],
-      "chargingDC_peak_kW": 100,
-      "chargingDC_10_80_min": 27,
-      "chargingDC_kWh_30min": 50,
-      "chargingCurve": [
+      "rangeTests": [
         {
-          "soc": 0,
-          "power": 92
+          "sourceId": "alvolante",
+          "testDate": "2026-02",
+          "speed_kmh": null,
+          "range_km": 239,
+          "consumption_kWh_100km": 21.3,
+          "temperature_C": null,
+          "wheelSize_inches": null,
+          "tyreModel": null,
+          "protocol": "tested-other",
+          "videoUrl": null,
+          "url": "https://www.alvolante.it/prova/opel-frontera-electric-44-kwh",
+          "notes": "Essai alVolante (GS 44 kWh), moyenne de l'essai ; 275 km relevés sur route."
         },
         {
+          "sourceId": "alvolante",
+          "testDate": "2026-02",
+          "speed_kmh": 110,
+          "range_km": 218,
+          "consumption_kWh_100km": 20.1,
+          "temperature_C": null,
+          "wheelSize_inches": null,
+          "tyreModel": null,
+          "protocol": "tested-other",
+          "videoUrl": null,
+          "url": "https://www.alvolante.it/prova/opel-frontera-electric-44-kwh",
+          "notes": "Essai alVolante (GS 44 kWh), autoroute à 110 km/h. Consommation calculée sur les 43,8 kWh utiles."
+        },
+        {
+          "sourceId": "alvolante",
+          "testDate": "2026-02",
+          "speed_kmh": 130,
+          "range_km": 166,
+          "consumption_kWh_100km": 26.4,
+          "temperature_C": null,
+          "wheelSize_inches": null,
+          "tyreModel": null,
+          "protocol": "tested-other",
+          "videoUrl": null,
+          "url": "https://www.alvolante.it/prova/opel-frontera-electric-44-kwh",
+          "notes": "Essai alVolante (GS 44 kWh), autoroute à 130 km/h. Consommation calculée sur les 43,8 kWh utiles."
+        },
+        {
+          "sourceId": "automobile-propre",
+          "testDate": "2026-05",
+          "speed_kmh": null,
+          "range_km": null,
+          "consumption_kWh_100km": 22,
+          "temperature_C": 0,
+          "wheelSize_inches": 17,
+          "tyreModel": null,
+          "protocol": "tested-other",
+          "videoUrl": null,
+          "url": "https://www.bevolt.com/fr-fr/automobile/essais-et-tests/essais-de-voitures-electriques/315435-opel-frontera-electrique-essai-44-kwh-autonomie-prix/",
+          "notes": "Essai Bevolt (GS 44 kWh), 1 700 km en hiver entre -2 et 2 °C ; l'article en tire 190 à 210 km d'autonomie."
+        }
+      ],
+      "chargingDC_peak_kW": 89,
+      "chargingDC_10_80_min": 32,
+      "chargingDC_kWh_30min": 30,
+      "chargingCurve": [
+        {
           "soc": 10,
-          "power": 100
+          "power": 88
+        },
+        {
+          "soc": 15,
+          "power": 88
+        },
+        {
+          "soc": 19,
+          "power": 89
         },
         {
           "soc": 20,
-          "power": 100
+          "power": 89
+        },
+        {
+          "soc": 25,
+          "power": 78
+        },
+        {
+          "soc": 30,
+          "power": 79
+        },
+        {
+          "soc": 35,
+          "power": 79
+        },
+        {
+          "soc": 40,
+          "power": 70
+        },
+        {
+          "soc": 45,
+          "power": 70
         },
         {
           "soc": 50,
-          "power": 71
+          "power": 67
+        },
+        {
+          "soc": 55,
+          "power": 67
+        },
+        {
+          "soc": 60,
+          "power": 46
+        },
+        {
+          "soc": 65,
+          "power": 46
+        },
+        {
+          "soc": 70,
+          "power": 37
+        },
+        {
+          "soc": 75,
+          "power": 38
         },
         {
           "soc": 80,
-          "power": 32
+          "power": 21
         },
         {
-          "soc": 100,
-          "power": 6
+          "soc": 85,
+          "power": 21
+        },
+        {
+          "soc": 90,
+          "power": 8
         }
       ],
+      "chargingDC_confidence": "estimated",
       "availability": "available",
-      "notes": null
-    },
-    {
-      "id": "opel-frontera-electric-edition-52",
-      "label": "Edition · 52 kWh",
-      "battery": "long-range",
-      "trim": "Edition",
-      "wheelSize_inches": 17,
-      "tyreType": "summer",
-      "options": [],
-      "price_EUR": 32990,
-      "monthlyLease_EUR": 99,
-      "leasingSocialEligible": true,
-      "wltp_km": 402,
-      "wltp_consumption_kWh_100km": 15.8,
-      "realRange": {
-        "mixed_km": 293,
-        "highway_130_km": 220,
-        "urban_km": 375,
-        "winter_minus5_km": 200,
-        "confidence": "estimated"
-      },
-      "rangeTests": [],
-      "chargingDC_peak_kW": 100,
-      "chargingDC_10_80_min": 27,
-      "chargingDC_kWh_30min": 50,
-      "chargingCurve": [
-        {
-          "soc": 0,
-          "power": 92
-        },
-        {
-          "soc": 10,
-          "power": 100
-        },
-        {
-          "soc": 20,
-          "power": 100
-        },
-        {
-          "soc": 50,
-          "power": 71
-        },
-        {
-          "soc": 80,
-          "power": 32
-        },
-        {
-          "soc": 100,
-          "power": 6
-        }
-      ],
-      "availability": "available",
-      "notes": "Autonomie étendue 52 kWh",
-      "usableCapacity_kWh": 52
+      "notes": null,
+      "chargingAC": {
+        "onboardCharger_kW": 7.4,
+        "phases": 1,
+        "time_0_100_h": 7
+      }
     },
     {
       "id": "opel-frontera-electric-gs-44",
@@ -249,29 +436,367 @@
       "wheelSize_inches": 17,
       "tyreType": "summer",
       "options": [],
+      "acceleration_0_100_s": 12.8,
+      "usableCapacity_kWh": 43.8,
       "price_EUR": 33490,
+      "monthlyLease_EUR": 109,
+      "leasingSocialEligible": true,
+      "wltp_km": 307,
+      "wltp_consumption_kWh_100km": 18.1,
+      "realRange": {
+        "mixed_km": 224,
+        "highway_130_km": 168,
+        "urban_km": 286,
+        "winter_minus5_km": 132,
+        "confidence": "estimated"
+      },
+      "rangeTests": [
+        {
+          "sourceId": "alvolante",
+          "testDate": "2026-02",
+          "speed_kmh": null,
+          "range_km": 239,
+          "consumption_kWh_100km": 21.3,
+          "temperature_C": null,
+          "wheelSize_inches": null,
+          "tyreModel": null,
+          "protocol": "tested-other",
+          "videoUrl": null,
+          "url": "https://www.alvolante.it/prova/opel-frontera-electric-44-kwh",
+          "notes": "Essai alVolante (GS 44 kWh), moyenne de l'essai ; 275 km relevés sur route."
+        },
+        {
+          "sourceId": "alvolante",
+          "testDate": "2026-02",
+          "speed_kmh": 110,
+          "range_km": 218,
+          "consumption_kWh_100km": 20.1,
+          "temperature_C": null,
+          "wheelSize_inches": null,
+          "tyreModel": null,
+          "protocol": "tested-other",
+          "videoUrl": null,
+          "url": "https://www.alvolante.it/prova/opel-frontera-electric-44-kwh",
+          "notes": "Essai alVolante (GS 44 kWh), autoroute à 110 km/h. Consommation calculée sur les 43,8 kWh utiles."
+        },
+        {
+          "sourceId": "alvolante",
+          "testDate": "2026-02",
+          "speed_kmh": 130,
+          "range_km": 166,
+          "consumption_kWh_100km": 26.4,
+          "temperature_C": null,
+          "wheelSize_inches": null,
+          "tyreModel": null,
+          "protocol": "tested-other",
+          "videoUrl": null,
+          "url": "https://www.alvolante.it/prova/opel-frontera-electric-44-kwh",
+          "notes": "Essai alVolante (GS 44 kWh), autoroute à 130 km/h. Consommation calculée sur les 43,8 kWh utiles."
+        },
+        {
+          "sourceId": "automobile-propre",
+          "testDate": "2026-05",
+          "speed_kmh": null,
+          "range_km": null,
+          "consumption_kWh_100km": 22,
+          "temperature_C": 0,
+          "wheelSize_inches": 17,
+          "tyreModel": null,
+          "protocol": "tested-other",
+          "videoUrl": null,
+          "url": "https://www.bevolt.com/fr-fr/automobile/essais-et-tests/essais-de-voitures-electriques/315435-opel-frontera-electrique-essai-44-kwh-autonomie-prix/",
+          "notes": "Essai Bevolt (GS 44 kWh), 1 700 km en hiver entre -2 et 2 °C ; l'article en tire 190 à 210 km d'autonomie."
+        }
+      ],
+      "chargingDC_peak_kW": 89,
+      "chargingDC_10_80_min": 32,
+      "chargingDC_kWh_30min": 30,
+      "chargingCurve": [
+        {
+          "soc": 10,
+          "power": 88
+        },
+        {
+          "soc": 15,
+          "power": 88
+        },
+        {
+          "soc": 19,
+          "power": 89
+        },
+        {
+          "soc": 20,
+          "power": 89
+        },
+        {
+          "soc": 25,
+          "power": 78
+        },
+        {
+          "soc": 30,
+          "power": 79
+        },
+        {
+          "soc": 35,
+          "power": 79
+        },
+        {
+          "soc": 40,
+          "power": 70
+        },
+        {
+          "soc": 45,
+          "power": 70
+        },
+        {
+          "soc": 50,
+          "power": 67
+        },
+        {
+          "soc": 55,
+          "power": 67
+        },
+        {
+          "soc": 60,
+          "power": 46
+        },
+        {
+          "soc": 65,
+          "power": 46
+        },
+        {
+          "soc": 70,
+          "power": 37
+        },
+        {
+          "soc": 75,
+          "power": 38
+        },
+        {
+          "soc": 80,
+          "power": 21
+        },
+        {
+          "soc": 85,
+          "power": 21
+        },
+        {
+          "soc": 90,
+          "power": 8
+        }
+      ],
+      "chargingDC_confidence": "estimated",
+      "availability": "available",
+      "notes": null,
+      "chargingAC": {
+        "onboardCharger_kW": 7.4,
+        "phases": 1,
+        "time_0_100_h": 7
+      }
+    },
+    {
+      "id": "opel-frontera-electric-ultimate-44",
+      "label": "Ultimate · 44 kWh",
+      "battery": "standard",
+      "trim": "Ultimate",
+      "wheelSize_inches": 17,
+      "tyreType": "summer",
+      "options": [],
+      "acceleration_0_100_s": 12.8,
+      "usableCapacity_kWh": 43.8,
+      "price_EUR": 34390,
       "monthlyLease_EUR": null,
       "leasingSocialEligible": false,
-      "wltp_km": 305,
-      "wltp_consumption_kWh_100km": 15.8,
+      "wltp_km": 307,
+      "wltp_consumption_kWh_100km": 18.1,
       "realRange": {
-        "mixed_km": 222,
-        "highway_130_km": 167,
-        "urban_km": 284,
-        "winter_minus5_km": 152,
+        "mixed_km": 224,
+        "highway_130_km": 168,
+        "urban_km": 286,
+        "winter_minus5_km": 132,
+        "confidence": "estimated"
+      },
+      "rangeTests": [
+        {
+          "sourceId": "alvolante",
+          "testDate": "2026-02",
+          "speed_kmh": null,
+          "range_km": 239,
+          "consumption_kWh_100km": 21.3,
+          "temperature_C": null,
+          "wheelSize_inches": null,
+          "tyreModel": null,
+          "protocol": "tested-other",
+          "videoUrl": null,
+          "url": "https://www.alvolante.it/prova/opel-frontera-electric-44-kwh",
+          "notes": "Essai alVolante (GS 44 kWh), moyenne de l'essai ; 275 km relevés sur route."
+        },
+        {
+          "sourceId": "alvolante",
+          "testDate": "2026-02",
+          "speed_kmh": 110,
+          "range_km": 218,
+          "consumption_kWh_100km": 20.1,
+          "temperature_C": null,
+          "wheelSize_inches": null,
+          "tyreModel": null,
+          "protocol": "tested-other",
+          "videoUrl": null,
+          "url": "https://www.alvolante.it/prova/opel-frontera-electric-44-kwh",
+          "notes": "Essai alVolante (GS 44 kWh), autoroute à 110 km/h. Consommation calculée sur les 43,8 kWh utiles."
+        },
+        {
+          "sourceId": "alvolante",
+          "testDate": "2026-02",
+          "speed_kmh": 130,
+          "range_km": 166,
+          "consumption_kWh_100km": 26.4,
+          "temperature_C": null,
+          "wheelSize_inches": null,
+          "tyreModel": null,
+          "protocol": "tested-other",
+          "videoUrl": null,
+          "url": "https://www.alvolante.it/prova/opel-frontera-electric-44-kwh",
+          "notes": "Essai alVolante (GS 44 kWh), autoroute à 130 km/h. Consommation calculée sur les 43,8 kWh utiles."
+        },
+        {
+          "sourceId": "automobile-propre",
+          "testDate": "2026-05",
+          "speed_kmh": null,
+          "range_km": null,
+          "consumption_kWh_100km": 22,
+          "temperature_C": 0,
+          "wheelSize_inches": 17,
+          "tyreModel": null,
+          "protocol": "tested-other",
+          "videoUrl": null,
+          "url": "https://www.bevolt.com/fr-fr/automobile/essais-et-tests/essais-de-voitures-electriques/315435-opel-frontera-electrique-essai-44-kwh-autonomie-prix/",
+          "notes": "Essai Bevolt (GS 44 kWh), 1 700 km en hiver entre -2 et 2 °C ; l'article en tire 190 à 210 km d'autonomie."
+        }
+      ],
+      "chargingDC_peak_kW": 89,
+      "chargingDC_10_80_min": 32,
+      "chargingDC_kWh_30min": 30,
+      "chargingCurve": [
+        {
+          "soc": 10,
+          "power": 88
+        },
+        {
+          "soc": 15,
+          "power": 88
+        },
+        {
+          "soc": 19,
+          "power": 89
+        },
+        {
+          "soc": 20,
+          "power": 89
+        },
+        {
+          "soc": 25,
+          "power": 78
+        },
+        {
+          "soc": 30,
+          "power": 79
+        },
+        {
+          "soc": 35,
+          "power": 79
+        },
+        {
+          "soc": 40,
+          "power": 70
+        },
+        {
+          "soc": 45,
+          "power": 70
+        },
+        {
+          "soc": 50,
+          "power": 67
+        },
+        {
+          "soc": 55,
+          "power": 67
+        },
+        {
+          "soc": 60,
+          "power": 46
+        },
+        {
+          "soc": 65,
+          "power": 46
+        },
+        {
+          "soc": 70,
+          "power": 37
+        },
+        {
+          "soc": 75,
+          "power": 38
+        },
+        {
+          "soc": 80,
+          "power": 21
+        },
+        {
+          "soc": 85,
+          "power": 21
+        },
+        {
+          "soc": 90,
+          "power": 8
+        }
+      ],
+      "chargingDC_confidence": "estimated",
+      "availability": "available",
+      "notes": null,
+      "chargingAC": {
+        "onboardCharger_kW": 7.4,
+        "phases": 1,
+        "time_0_100_h": 7
+      }
+    },
+    {
+      "id": "opel-frontera-electric-edition-52",
+      "label": "Edition · 52 kWh",
+      "battery": "long-range",
+      "trim": "Edition",
+      "wheelSize_inches": 16,
+      "tyreType": "summer",
+      "options": [],
+      "acceleration_0_100_s": 13,
+      "usableCapacity_kWh": 52.8,
+      "price_EUR": 33490,
+      "monthlyLease_EUR": 139,
+      "leasingSocialEligible": true,
+      "wltp_km": 395,
+      "wltp_consumption_kWh_100km": 16.3,
+      "realRange": {
+        "mixed_km": 288,
+        "highway_130_km": 216,
+        "urban_km": 368,
+        "winter_minus5_km": 170,
         "confidence": "estimated"
       },
       "rangeTests": [],
       "chargingDC_peak_kW": 100,
-      "chargingDC_10_80_min": 27,
-      "chargingDC_kWh_30min": 50,
+      "chargingDC_10_80_min": 31,
+      "chargingDC_kWh_30min": 36,
       "chargingCurve": [
         {
-          "soc": 0,
-          "power": 92
+          "soc": 10,
+          "power": 100
         },
         {
-          "soc": 10,
+          "soc": 15,
+          "power": 100
+        },
+        {
+          "soc": 19,
           "power": 100
         },
         {
@@ -279,20 +804,70 @@
           "power": 100
         },
         {
+          "soc": 25,
+          "power": 98
+        },
+        {
+          "soc": 30,
+          "power": 99
+        },
+        {
+          "soc": 35,
+          "power": 99
+        },
+        {
+          "soc": 40,
+          "power": 88
+        },
+        {
+          "soc": 45,
+          "power": 88
+        },
+        {
           "soc": 50,
-          "power": 71
+          "power": 84
+        },
+        {
+          "soc": 55,
+          "power": 84
+        },
+        {
+          "soc": 60,
+          "power": 58
+        },
+        {
+          "soc": 65,
+          "power": 58
+        },
+        {
+          "soc": 70,
+          "power": 46
+        },
+        {
+          "soc": 75,
+          "power": 48
         },
         {
           "soc": 80,
-          "power": 32
+          "power": 26
         },
         {
-          "soc": 100,
-          "power": 6
+          "soc": 85,
+          "power": 26
+        },
+        {
+          "soc": 90,
+          "power": 10
         }
       ],
+      "chargingDC_confidence": "estimated",
       "availability": "available",
-      "notes": null
+      "notes": null,
+      "chargingAC": {
+        "onboardCharger_kW": 7.4,
+        "phases": 1,
+        "time_0_100_h": 8.5
+      }
     },
     {
       "id": "opel-frontera-electric-gs-52",
@@ -302,29 +877,35 @@
       "wheelSize_inches": 17,
       "tyreType": "summer",
       "options": [],
-      "price_EUR": 34990,
-      "monthlyLease_EUR": null,
-      "leasingSocialEligible": false,
-      "wltp_km": 402,
-      "wltp_consumption_kWh_100km": 15.8,
+      "acceleration_0_100_s": 13,
+      "usableCapacity_kWh": 52.8,
+      "price_EUR": 35490,
+      "monthlyLease_EUR": 149,
+      "leasingSocialEligible": true,
+      "wltp_km": 401,
+      "wltp_consumption_kWh_100km": 16,
       "realRange": {
-        "mixed_km": 293,
-        "highway_130_km": 220,
-        "urban_km": 375,
-        "winter_minus5_km": 200,
+        "mixed_km": 292,
+        "highway_130_km": 219,
+        "urban_km": 373,
+        "winter_minus5_km": 172,
         "confidence": "estimated"
       },
       "rangeTests": [],
       "chargingDC_peak_kW": 100,
-      "chargingDC_10_80_min": 27,
-      "chargingDC_kWh_30min": 50,
+      "chargingDC_10_80_min": 31,
+      "chargingDC_kWh_30min": 36,
       "chargingCurve": [
         {
-          "soc": 0,
-          "power": 92
+          "soc": 10,
+          "power": 100
         },
         {
-          "soc": 10,
+          "soc": 15,
+          "power": 100
+        },
+        {
+          "soc": 19,
           "power": 100
         },
         {
@@ -332,26 +913,185 @@
           "power": 100
         },
         {
+          "soc": 25,
+          "power": 98
+        },
+        {
+          "soc": 30,
+          "power": 99
+        },
+        {
+          "soc": 35,
+          "power": 99
+        },
+        {
+          "soc": 40,
+          "power": 88
+        },
+        {
+          "soc": 45,
+          "power": 88
+        },
+        {
           "soc": 50,
-          "power": 71
+          "power": 84
+        },
+        {
+          "soc": 55,
+          "power": 84
+        },
+        {
+          "soc": 60,
+          "power": 58
+        },
+        {
+          "soc": 65,
+          "power": 58
+        },
+        {
+          "soc": 70,
+          "power": 46
+        },
+        {
+          "soc": 75,
+          "power": 48
         },
         {
           "soc": 80,
-          "power": 32
+          "power": 26
         },
         {
-          "soc": 100,
-          "power": 6
+          "soc": 85,
+          "power": 26
+        },
+        {
+          "soc": 90,
+          "power": 10
         }
       ],
+      "chargingDC_confidence": "estimated",
       "availability": "available",
-      "notes": "Autonomie étendue 52 kWh",
-      "usableCapacity_kWh": 52
+      "notes": null,
+      "chargingAC": {
+        "onboardCharger_kW": 7.4,
+        "phases": 1,
+        "time_0_100_h": 8.5
+      }
+    },
+    {
+      "id": "opel-frontera-electric-ultimate-52",
+      "label": "Ultimate · 52 kWh",
+      "battery": "long-range",
+      "trim": "Ultimate",
+      "wheelSize_inches": 17,
+      "tyreType": "summer",
+      "options": [],
+      "acceleration_0_100_s": 13,
+      "usableCapacity_kWh": 52.8,
+      "price_EUR": 36390,
+      "monthlyLease_EUR": null,
+      "leasingSocialEligible": false,
+      "wltp_km": 400,
+      "wltp_consumption_kWh_100km": 16.1,
+      "realRange": {
+        "mixed_km": 291,
+        "highway_130_km": 219,
+        "urban_km": 372,
+        "winter_minus5_km": 171,
+        "confidence": "estimated"
+      },
+      "rangeTests": [],
+      "chargingDC_peak_kW": 100,
+      "chargingDC_10_80_min": 31,
+      "chargingDC_kWh_30min": 36,
+      "chargingCurve": [
+        {
+          "soc": 10,
+          "power": 100
+        },
+        {
+          "soc": 15,
+          "power": 100
+        },
+        {
+          "soc": 19,
+          "power": 100
+        },
+        {
+          "soc": 20,
+          "power": 100
+        },
+        {
+          "soc": 25,
+          "power": 98
+        },
+        {
+          "soc": 30,
+          "power": 99
+        },
+        {
+          "soc": 35,
+          "power": 99
+        },
+        {
+          "soc": 40,
+          "power": 88
+        },
+        {
+          "soc": 45,
+          "power": 88
+        },
+        {
+          "soc": 50,
+          "power": 84
+        },
+        {
+          "soc": 55,
+          "power": 84
+        },
+        {
+          "soc": 60,
+          "power": 58
+        },
+        {
+          "soc": 65,
+          "power": 58
+        },
+        {
+          "soc": 70,
+          "power": 46
+        },
+        {
+          "soc": 75,
+          "power": 48
+        },
+        {
+          "soc": 80,
+          "power": 26
+        },
+        {
+          "soc": 85,
+          "power": 26
+        },
+        {
+          "soc": 90,
+          "power": 10
+        }
+      ],
+      "chargingDC_confidence": "estimated",
+      "availability": "available",
+      "notes": null,
+      "chargingAC": {
+        "onboardCharger_kW": 7.4,
+        "phases": 1,
+        "time_0_100_h": 8.5
+      }
     }
   ],
   "warranty": {
-    "vehicle_years": 5,
-    "vehicle_km": 100000,
+    "vehicle_years": 8,
+    "vehicle_km": 160000,
+    "vehicle_condition": "si entretien dans le réseau Opel (2 ans sinon)",
     "battery_years": 8,
     "battery_km": 160000,
     "battery_soh_minimum_percent": 70
@@ -359,37 +1099,46 @@
   "keyFeatures": [
     {
       "category": "confort",
-      "label": "5 places (option 7 places sur version essence/PHEV uniquement)"
+      "label": "5 places seulement : le Pack 7 places est réservé aux versions hybrides"
     },
     {
       "category": "technologie",
-      "label": "Écran tactile 10\" central"
+      "label": "Chargeur 7,4 kW de série, 11 kW triphasé en option à 450 €"
+    },
+    {
+      "category": "technologie",
+      "label": "Écran de 10\", CarPlay et Android Auto sans fil dès la finition Edition"
     },
     {
       "category": "securite",
-      "label": "Caméra de recul (selon finition) et freinage d'urgence de série"
+      "label": "Caméra de recul et freinage d'urgence de série"
     },
     {
-      "category": "design",
-      "label": "Style SUV familial assumé, pavillon haut"
+      "category": "confort",
+      "label": "Pack Hiver à 1 000 € sur Edition et 550 € sur GS, de série sur Ultimate (sièges, volant et pare-brise chauffants)"
     }
   ],
   "verdict": {
     "strengths": [
-      "Prix d'attaque parmi les plus bas du SUV familial électrique 2026",
-      "Habitabilité supérieure à un Mokka (segment B+)"
+      "Un SUV familial de 4,39 m avec 451 L de coffre, 1 600 L banquette repliée",
+      "Bien équipé dès l'Edition : écran de 10\", climatisation automatique et caméra de recul",
+      "La batterie de 52 kWh porte l'autonomie WLTP d'environ 308 à 400 km pour 2 000 € de plus"
     ],
     "weaknesses": [
-      "Autonomie modeste (305 km WLTP, ~150 km autoroute)",
-      "113 ch seulement, performances limitées"
+      "Autoroute : 166 km à 130 km/h mesurés par alVolante avec la 44 kWh",
+      "Pas de pompe à chaleur, alors que la batterie LFP craint déjà le froid",
+      "Leasing social : la 44 kWh à 99 € par mois était épuisée fin septembre 2026, la 52 kWh restait dès 139 €"
     ],
-    "idealUserProfile": "Famille cherchant un SUV familial électrique au prix d'attaque le plus bas. Usage urbain et péri-urbain principal.",
-    "notIdealFor": "Gros rouleur ou usage autoroutier régulier : l'autonomie 305 km WLTP est juste."
+    "idealUserProfile": "Famille qui roule surtout autour de chez elle et cherche de la place et un équipement complet sans payer un grand SUV.",
+    "notIdealFor": "Longs trajets réguliers sur autoroute, familles qui ont besoin de 7 places ou conducteurs pressés : 12,8 s de 0 à 100 km/h."
   },
-  "lastUpdated": "2026-12-02",
+  "lastUpdated": "2026-12-21",
   "sources": [
-    "nyland",
-    "la-chaine-ev",
+    "opel-fr",
+    "largus",
+    "alvolante",
+    "automobile-propre",
+    "ev-database",
     "ademe-ecoscore"
   ],
   "imageCredit": "Constructeur"

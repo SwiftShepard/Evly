@@ -25,14 +25,14 @@ for (const file of fs.readdirSync(DIR).filter((f) => f.endsWith(".json"))) {
   const filePath = path.join(DIR, file);
   const text = fs.readFileSync(filePath, "utf8");
   const v = JSON.parse(text);
-  const hp = heatPumpOf(v.heatPump);
   // Objets d'autonomie : plats, avec mixed_km, winter_minus5_km et confidence
   const next = text.replace(/\{[^{}]*"mixed_km"[^{}]*\}/g, (block, offset) => {
-    // Chimie de la version qui contient cette autonomie, si elle est précisée (sinon celle du modèle)
+    // Chimie et pompe à chaleur de la version qui contient cette autonomie, si elles sont précisées (sinon celles du modèle)
     const start = text.lastIndexOf('"id": "', offset);
     const end = text.indexOf('"id": "', offset);
-    const own = start >= 0 ? text.slice(start, end < 0 ? undefined : end).match(/"chemistry":\s*"(LFP|NMC|NCM)"/)?.[1] : undefined;
-    const chemistry = own ?? v.chemistry;
+    const version = start >= 0 ? text.slice(start, end < 0 ? undefined : end) : "";
+    const chemistry = version.match(/"chemistry":\s*"(LFP|NMC|NCM)"/)?.[1] ?? v.chemistry;
+    const hp = heatPumpOf(version.match(/"heatPump":\s*"(standard|option|none)"/)?.[1] ?? v.heatPump);
     const mixed = Number(block.match(/"mixed_km":\s*(\d+)/)?.[1]);
     const conf = block.match(/"confidence":\s*"([a-z_]+)"/)?.[1] ?? "estimated";
     const old = block.match(/"winter_minus5_km":\s*(\d+)/);

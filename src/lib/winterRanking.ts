@@ -46,7 +46,7 @@ export function getWinterRanking(): WinterRow[] {
         mixed: r.mixed_km,
         winter: r.winter_minus5_km,
         chemistry: best.chemistry ?? v.chemistry,
-        heatPump: heatPumpOf(v.heatPump),
+        heatPump: heatPumpOf(best.heatPump ?? v.heatPump),
         measured: isMeasured(r.confidence),
         lossPct: (1 - r.winter_minus5_km / r.mixed_km) * 100,
       };

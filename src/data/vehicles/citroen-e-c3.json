@@ -1,9 +1,9 @@
 {
   "slug": "citroen-e-c3",
   "brand": "Citroën",
-  "model": "ë-C3 & Aircross",
-  "variant": "30 / 44 / 54 kWh",
-  "bodyType": "Citadine / SUV",
+  "model": "ë-C3",
+  "variant": "30 / 44 kWh",
+  "bodyType": "Citadine",
   "segment": "B",
   "productionCountry": "Slovaquie",
   "assemblyPlant": "Trnava",
@@ -11,30 +11,31 @@
   "marketAvailability": "Disponible",
   "power_kW": 83,
   "power_hp": 113,
-  "torque_Nm": 120,
+  "torque_Nm": 125,
   "drivetrain": "FWD",
   "motors": 1,
   "acceleration_0_100_s": 10.4,
   "topSpeed_kmh": 135,
-  "usableCapacity_kWh": 44,
+  "usableCapacity_kWh": 43.8,
   "grossCapacity_kWh": 44.2,
   "chemistry": "LFP",
+  "heatPump": "none",
   "architecture_V": 400,
-  "mass_kg": 1420,
-  "wltp_max_km": 399,
+  "mass_kg": 1491,
+  "wltp_max_km": 323,
   "wltp_min_km": 205,
   "realRange": {
     "mixed_km": 218,
     "highway_130_km": 165,
     "urban_km": 278,
-    "winter_minus5_km": 146,
+    "winter_minus5_km": 135,
     "confidence": "bjorn_nyland",
     "highway_120_km": 183
   },
-  "consumption_mixed_kWh_per_100km": 15,
-  "consumption_highway_kWh_per_100km": 21,
-  "consumption_winter_kWh_per_100km": 19,
-  "dragCoefficient_Cx": 0.32,
+  "consumption_mixed_kWh_per_100km": 16.7,
+  "consumption_highway_kWh_per_100km": 26.5,
+  "consumption_winter_kWh_per_100km": 32.4,
+  "dragCoefficient_Cx": null,
   "chargingDC": {
     "peakPower_kW": 89,
     "time_10_80_min": 31,
@@ -42,9 +43,9 @@
     "confidence": "tested"
   },
   "chargingAC": {
-    "onboardCharger_kW": 11,
-    "phases": 3,
-    "time_0_100_h": 4.5
+    "onboardCharger_kW": 7.4,
+    "phases": 1,
+    "time_0_100_h": 7
   },
   "plugAndCharge": false,
   "v2l": false,
@@ -157,88 +158,98 @@
   "width_mm": 1755,
   "height_mm": 1577,
   "wheelbase_mm": 2540,
-  "trunkCapacity_L": 310,
-  "trunkCapacityFolded_L": 1200,
+  "trunkCapacity_L": 328,
+  "trunkCapacityFolded_L": 1100,
   "frunkCapacity_L": null,
   "trims": [
     {
-      "name": "ë-C3 You 30 kWh",
+      "name": "You 30 kWh",
       "price_EUR": 20390,
       "batteryUsed": "30 kWh",
       "equipmentHighlights": [
-        "Autonomie urbaine 205 km WLTP",
-        "Suspensions Advanced Comfort",
-        "Climatisation"
+        "Station d'accueil pour smartphone à la place de l'écran central",
+        "Climatisation manuelle, aide au stationnement arrière et affichage tête haute",
+        "Roues de 16\""
       ]
     },
     {
-      "name": "ë-C3 You 44 kWh",
+      "name": "Tonic 30 kWh",
+      "price_EUR": 21090,
+      "batteryUsed": "30 kWh",
+      "equipmentHighlights": [
+        "Série spéciale sur base You, avec l'écran tactile de 10,25\"",
+        "CarPlay et Android Auto sans fil",
+        "Toit Rouge Aden et barres de toit"
+      ]
+    },
+    {
+      "name": "Plus 30 kWh",
+      "price_EUR": 23850,
+      "batteryUsed": "30 kWh",
+      "equipmentHighlights": [
+        "Écran tactile de 10,25\" avec CarPlay et Android Auto sans fil",
+        "Sièges Advanced Comfort et projecteurs LED",
+        "Roues de 17\" avec enjoliveurs"
+      ]
+    },
+    {
+      "name": "You 44 kWh",
       "price_EUR": 23850,
       "batteryUsed": "44 kWh",
       "equipmentHighlights": [
-        "Autonomie confort 307 km WLTP",
-        "Suspensions Advanced Comfort",
-        "Station d'accueil smartphone"
+        "Station d'accueil pour smartphone à la place de l'écran central",
+        "Climatisation manuelle, aide au stationnement arrière et affichage tête haute",
+        "Roues de 16\""
       ]
     },
     {
-      "name": "ë-C3 Plus 44 kWh",
+      "name": "Tonic 44 kWh",
+      "price_EUR": 24550,
+      "batteryUsed": "44 kWh",
+      "equipmentHighlights": [
+        "Série spéciale sur base You, avec l'écran tactile de 10,25\"",
+        "CarPlay et Android Auto sans fil",
+        "Toit Rouge Aden et barres de toit"
+      ]
+    },
+    {
+      "name": "Plus 44 kWh",
       "price_EUR": 26050,
       "batteryUsed": "44 kWh",
       "equipmentHighlights": [
-        "Écran central 10,25 pouces",
-        "Jantes alliage 17 pouces",
-        "Rétroviseurs électriques"
+        "Écran tactile de 10,25\" avec CarPlay et Android Auto sans fil",
+        "Sièges Advanced Comfort et projecteurs LED",
+        "Roues de 17\" avec enjoliveurs"
       ]
     },
     {
-      "name": "ë-C3 Max 44 kWh",
+      "name": "Collection 44 kWh",
+      "price_EUR": 27450,
+      "batteryUsed": "44 kWh",
+      "equipmentHighlights": [
+        "Édition limitée avec jantes alliage noires de 17\"",
+        "Sièges Advanced Comfort et caméra de recul",
+        "Vitres arrière surteintées, teinte métallisée comprise"
+      ]
+    },
+    {
+      "name": "Max 44 kWh",
       "price_EUR": 28350,
       "batteryUsed": "44 kWh",
       "equipmentHighlights": [
-        "Sièges Citroën Advanced Comfort",
-        "Caméra de recul",
-        "Toit bi-ton"
+        "Navigation, climatisation automatique et recharge sans fil du smartphone",
+        "Caméra de recul et accès sans clé",
+        "Jantes alliage de 17\", toit bi-ton"
       ]
     },
     {
-      "name": "ë-C3 Aircross You 44 kWh",
-      "price_EUR": 26090,
+      "name": "Outdoor 44 kWh",
+      "price_EUR": 29850,
       "batteryUsed": "44 kWh",
       "equipmentHighlights": [
-        "Format SUV compact (4,39 m)",
-        "Suspensions Advanced Comfort",
-        "Radars de recul"
-      ]
-    },
-    {
-      "name": "ë-C3 Aircross Plus 54 kWh",
-      "price_EUR": 32050,
-      "batteryUsed": "54 kWh",
-      "equipmentHighlights": [
-        "Écran central tactile 10,25 pouces",
-        "Apple CarPlay et Android Auto sans fil",
-        "Climatisation automatique"
-      ]
-    },
-    {
-      "name": "ë-C3 Aircross Max 54 kWh",
-      "price_EUR": 34150,
-      "batteryUsed": "54 kWh",
-      "equipmentHighlights": [
-        "Format SUV 7 places en option",
-        "Toit bi-ton",
-        "Recharge smartphone sans fil"
-      ]
-    },
-    {
-      "name": "ë-C3 Aircross You 54 kWh",
-      "price_EUR": 29950,
-      "batteryUsed": "54 kWh",
-      "equipmentHighlights": [
-        "Autonomie étendue 399 km WLTP",
-        "Suspensions Advanced Comfort",
-        "Style SUV dynamique"
+        "Navigation, climatisation automatique et recharge sans fil du smartphone",
+        "Aide au stationnement avant et arrière, caméra de recul",
+        "Boucliers spécifiques et jantes alliage mates de 17\""
       ]
     }
   ],
@@ -247,58 +258,141 @@
   "availableAids": [
     {
       "label": "Prime CEE",
-      "amount_EUR": 5700,
-      "conditions": "Socle de base de la Prime CEE 2026 pour véhicule éligible à l'éco-score ADEME."
+      "amount_EUR": 3620,
+      "conditions": "Coup de pouce CEE (règles du 1er septembre 2026) : montant selon le revenu fiscal du foyer. Modèle présent dans la liste ADEME de l'éco-score, toutes les versions sous le plafond de 47 000 €."
     }
   ],
   "configurations": [
     {
       "id": "citroen-e-c3-you-30",
-      "label": "ë-C3 You · 30 kWh",
+      "label": "You · 30 kWh",
       "battery": "standard",
-      "trim": "ë-C3 You 30 kWh",
+      "trim": "You",
       "wheelSize_inches": 16,
       "tyreType": "summer",
       "options": [],
+      "topSpeed_kmh": 125,
+      "usableCapacity_kWh": 29.8,
       "price_EUR": 20390,
-      "monthlyLease_EUR": 59,
-      "leasingSocialEligible": false,
+      "monthlyLease_EUR": 94,
+      "leasingSocialEligible": true,
       "wltp_km": 205,
-      "wltp_consumption_kWh_100km": 15,
+      "wltp_consumption_kWh_100km": 17.2,
+      "realRange": {
+        "mixed_km": 139,
+        "highway_130_km": 105,
+        "urban_km": 177,
+        "winter_minus5_km": 82,
+        "confidence": "estimated"
+      },
+      "rangeTests": [],
+      "chargingDC_peak_kW": 30,
+      "chargingDC_10_80_min": 42,
+      "chargingDC_kWh_30min": 15,
+      "chargingCurve": [],
+      "chargingDC_confidence": "manufacturer",
+      "chargingDC_option_EUR": 500,
+      "chargingAC": {
+        "onboardCharger_kW": 7.4,
+        "phases": 1,
+        "time_0_100_h": 4.7
+      },
+      "availability": "available",
+      "notes": "Charge rapide de 30 kW en option à 500 €, incompatible avec le chargeur AC de 11 kW (400 €)."
+    },
+    {
+      "id": "citroen-e-c3-tonic-30",
+      "label": "Tonic · 30 kWh",
+      "battery": "standard",
+      "trim": "Tonic",
+      "wheelSize_inches": 16,
+      "tyreType": "summer",
+      "options": [],
+      "topSpeed_kmh": 125,
+      "usableCapacity_kWh": 29.8,
+      "price_EUR": 21090,
+      "monthlyLease_EUR": null,
+      "leasingSocialEligible": false,
+      "wltp_km": 206,
+      "wltp_consumption_kWh_100km": 17.1,
+      "realRange": {
+        "mixed_km": 140,
+        "highway_130_km": 106,
+        "urban_km": 179,
+        "winter_minus5_km": 82,
+        "confidence": "estimated"
+      },
+      "rangeTests": [],
+      "chargingDC_peak_kW": 30,
+      "chargingDC_10_80_min": 42,
+      "chargingDC_kWh_30min": 15,
+      "chargingCurve": [],
+      "chargingDC_confidence": "manufacturer",
+      "chargingDC_option_EUR": 500,
+      "chargingAC": {
+        "onboardCharger_kW": 7.4,
+        "phases": 1,
+        "time_0_100_h": 4.7
+      },
+      "availability": "available",
+      "notes": "Série spéciale. Charge rapide de 30 kW en option à 500 €, incompatible avec le chargeur AC de 11 kW (400 €)."
+    },
+    {
+      "id": "citroen-e-c3-plus-30",
+      "label": "Plus · 30 kWh",
+      "battery": "standard",
+      "trim": "Plus",
+      "wheelSize_inches": 17,
+      "tyreType": "summer",
+      "options": [],
+      "topSpeed_kmh": 125,
+      "usableCapacity_kWh": 29.8,
+      "price_EUR": 23850,
+      "monthlyLease_EUR": 99,
+      "leasingSocialEligible": true,
+      "wltp_km": 215,
+      "wltp_consumption_kWh_100km": 16.5,
       "realRange": {
         "mixed_km": 146,
         "highway_130_km": 111,
         "urban_km": 186,
-        "winter_minus5_km": 93,
+        "winter_minus5_km": 86,
         "confidence": "estimated"
       },
       "rangeTests": [],
-      "chargingDC_peak_kW": 100,
-      "chargingDC_10_80_min": 26,
-      "chargingDC_kWh_30min": 23,
-      "chargingCurve": null,
+      "chargingDC_peak_kW": 30,
+      "chargingDC_10_80_min": 42,
+      "chargingDC_kWh_30min": 15,
+      "chargingCurve": [],
+      "chargingDC_confidence": "manufacturer",
+      "chargingDC_option_EUR": 500,
+      "chargingAC": {
+        "onboardCharger_kW": 7.4,
+        "phases": 1,
+        "time_0_100_h": 4.7
+      },
       "availability": "available",
-      "notes": "Version Autonomie Urbaine (205 km)",
-      "chargingDC_confidence": "estimated"
+      "notes": "Charge rapide de 30 kW en option à 500 €, incompatible avec le chargeur AC de 11 kW (400 €)."
     },
     {
       "id": "citroen-e-c3-you-44",
-      "label": "ë-C3 You · 44 kWh",
+      "label": "You · 44 kWh",
       "battery": "standard",
-      "trim": "ë-C3 You 44 kWh",
+      "trim": "You",
       "wheelSize_inches": 16,
       "tyreType": "summer",
       "options": [],
+      "usableCapacity_kWh": 43.8,
       "price_EUR": 23850,
-      "monthlyLease_EUR": 94,
+      "monthlyLease_EUR": 99,
       "leasingSocialEligible": true,
       "wltp_km": 307,
-      "wltp_consumption_kWh_100km": 15,
+      "wltp_consumption_kWh_100km": 17.5,
       "realRange": {
         "mixed_km": 218,
         "highway_130_km": 165,
         "urban_km": 278,
-        "winter_minus5_km": 146,
+        "winter_minus5_km": 135,
         "confidence": "bjorn_nyland",
         "highway_120_km": 183
       },
@@ -407,28 +501,422 @@
           "power": 8
         }
       ],
+      "chargingDC_confidence": "tested",
       "availability": "available",
-      "notes": "Version Autonomie Confort You",
-      "chargingDC_confidence": "tested"
+      "notes": "Charge rapide de 100 kW de série ; chargeur AC de 11 kW en option à 400 €."
+    },
+    {
+      "id": "citroen-e-c3-tonic-44",
+      "label": "Tonic · 44 kWh",
+      "battery": "standard",
+      "trim": "Tonic",
+      "wheelSize_inches": 16,
+      "tyreType": "summer",
+      "options": [],
+      "usableCapacity_kWh": 43.8,
+      "price_EUR": 24550,
+      "monthlyLease_EUR": null,
+      "leasingSocialEligible": false,
+      "wltp_km": 309,
+      "wltp_consumption_kWh_100km": 17.4,
+      "realRange": {
+        "mixed_km": 218,
+        "highway_130_km": 165,
+        "urban_km": 278,
+        "winter_minus5_km": 135,
+        "confidence": "bjorn_nyland",
+        "highway_120_km": 183
+      },
+      "rangeTests": [
+        {
+          "sourceId": "nyland",
+          "testDate": null,
+          "speed_kmh": 90,
+          "range_km": 253,
+          "consumption_kWh_100km": 16.9,
+          "temperature_C": 12,
+          "wheelSize_inches": 17,
+          "tyreModel": "LingLong ComfortMaster",
+          "protocol": "nyland",
+          "videoUrl": null,
+          "notes": "Essai Nyland « Citroen e-C3 » (été, route sèche)."
+        },
+        {
+          "sourceId": "nyland",
+          "testDate": null,
+          "speed_kmh": 120,
+          "range_km": 183,
+          "consumption_kWh_100km": 23.4,
+          "temperature_C": 12,
+          "wheelSize_inches": 17,
+          "tyreModel": "LingLong ComfortMaster",
+          "protocol": "nyland",
+          "videoUrl": null,
+          "notes": "Essai Nyland « Citroen e-C3 » (été, route sèche)."
+        }
+      ],
+      "chargingDC_peak_kW": 89,
+      "chargingDC_10_80_min": 31,
+      "chargingDC_kWh_30min": 30,
+      "chargingCurve": [
+        {
+          "soc": 10,
+          "power": 88
+        },
+        {
+          "soc": 15,
+          "power": 88
+        },
+        {
+          "soc": 19,
+          "power": 89
+        },
+        {
+          "soc": 20,
+          "power": 89
+        },
+        {
+          "soc": 25,
+          "power": 78
+        },
+        {
+          "soc": 30,
+          "power": 79
+        },
+        {
+          "soc": 35,
+          "power": 79
+        },
+        {
+          "soc": 40,
+          "power": 70
+        },
+        {
+          "soc": 45,
+          "power": 70
+        },
+        {
+          "soc": 50,
+          "power": 67
+        },
+        {
+          "soc": 55,
+          "power": 67
+        },
+        {
+          "soc": 60,
+          "power": 46
+        },
+        {
+          "soc": 65,
+          "power": 46
+        },
+        {
+          "soc": 70,
+          "power": 37
+        },
+        {
+          "soc": 75,
+          "power": 38
+        },
+        {
+          "soc": 80,
+          "power": 21
+        },
+        {
+          "soc": 85,
+          "power": 21
+        },
+        {
+          "soc": 90,
+          "power": 8
+        }
+      ],
+      "chargingDC_confidence": "tested",
+      "availability": "available",
+      "notes": "Série spéciale. Charge rapide de 100 kW de série ; chargeur AC de 11 kW en option à 400 €."
+    },
+    {
+      "id": "citroen-e-c3-plus-44",
+      "label": "Plus · 44 kWh",
+      "battery": "standard",
+      "trim": "Plus",
+      "wheelSize_inches": 17,
+      "tyreType": "summer",
+      "options": [],
+      "usableCapacity_kWh": 43.8,
+      "price_EUR": 26050,
+      "monthlyLease_EUR": 104,
+      "leasingSocialEligible": true,
+      "wltp_km": 323,
+      "wltp_consumption_kWh_100km": 16.7,
+      "realRange": {
+        "mixed_km": 218,
+        "highway_130_km": 165,
+        "urban_km": 278,
+        "winter_minus5_km": 135,
+        "confidence": "bjorn_nyland",
+        "highway_120_km": 183
+      },
+      "rangeTests": [
+        {
+          "sourceId": "nyland",
+          "testDate": null,
+          "speed_kmh": 90,
+          "range_km": 253,
+          "consumption_kWh_100km": 16.9,
+          "temperature_C": 12,
+          "wheelSize_inches": 17,
+          "tyreModel": "LingLong ComfortMaster",
+          "protocol": "nyland",
+          "videoUrl": null,
+          "notes": "Essai Nyland « Citroen e-C3 » (été, route sèche)."
+        },
+        {
+          "sourceId": "nyland",
+          "testDate": null,
+          "speed_kmh": 120,
+          "range_km": 183,
+          "consumption_kWh_100km": 23.4,
+          "temperature_C": 12,
+          "wheelSize_inches": 17,
+          "tyreModel": "LingLong ComfortMaster",
+          "protocol": "nyland",
+          "videoUrl": null,
+          "notes": "Essai Nyland « Citroen e-C3 » (été, route sèche)."
+        }
+      ],
+      "chargingDC_peak_kW": 89,
+      "chargingDC_10_80_min": 31,
+      "chargingDC_kWh_30min": 30,
+      "chargingCurve": [
+        {
+          "soc": 10,
+          "power": 88
+        },
+        {
+          "soc": 15,
+          "power": 88
+        },
+        {
+          "soc": 19,
+          "power": 89
+        },
+        {
+          "soc": 20,
+          "power": 89
+        },
+        {
+          "soc": 25,
+          "power": 78
+        },
+        {
+          "soc": 30,
+          "power": 79
+        },
+        {
+          "soc": 35,
+          "power": 79
+        },
+        {
+          "soc": 40,
+          "power": 70
+        },
+        {
+          "soc": 45,
+          "power": 70
+        },
+        {
+          "soc": 50,
+          "power": 67
+        },
+        {
+          "soc": 55,
+          "power": 67
+        },
+        {
+          "soc": 60,
+          "power": 46
+        },
+        {
+          "soc": 65,
+          "power": 46
+        },
+        {
+          "soc": 70,
+          "power": 37
+        },
+        {
+          "soc": 75,
+          "power": 38
+        },
+        {
+          "soc": 80,
+          "power": 21
+        },
+        {
+          "soc": 85,
+          "power": 21
+        },
+        {
+          "soc": 90,
+          "power": 8
+        }
+      ],
+      "chargingDC_confidence": "tested",
+      "availability": "available",
+      "notes": "Charge rapide de 100 kW de série ; chargeur AC de 11 kW en option à 400 €."
+    },
+    {
+      "id": "citroen-e-c3-collection-44",
+      "label": "Collection · 44 kWh",
+      "battery": "standard",
+      "trim": "Collection",
+      "wheelSize_inches": 17,
+      "tyreType": "summer",
+      "options": [],
+      "usableCapacity_kWh": 43.8,
+      "price_EUR": 27450,
+      "monthlyLease_EUR": 111,
+      "leasingSocialEligible": true,
+      "wltp_km": 323,
+      "wltp_consumption_kWh_100km": 16.7,
+      "realRange": {
+        "mixed_km": 218,
+        "highway_130_km": 165,
+        "urban_km": 278,
+        "winter_minus5_km": 135,
+        "confidence": "bjorn_nyland",
+        "highway_120_km": 183
+      },
+      "rangeTests": [
+        {
+          "sourceId": "nyland",
+          "testDate": null,
+          "speed_kmh": 90,
+          "range_km": 253,
+          "consumption_kWh_100km": 16.9,
+          "temperature_C": 12,
+          "wheelSize_inches": 17,
+          "tyreModel": "LingLong ComfortMaster",
+          "protocol": "nyland",
+          "videoUrl": null,
+          "notes": "Essai Nyland « Citroen e-C3 » (été, route sèche)."
+        },
+        {
+          "sourceId": "nyland",
+          "testDate": null,
+          "speed_kmh": 120,
+          "range_km": 183,
+          "consumption_kWh_100km": 23.4,
+          "temperature_C": 12,
+          "wheelSize_inches": 17,
+          "tyreModel": "LingLong ComfortMaster",
+          "protocol": "nyland",
+          "videoUrl": null,
+          "notes": "Essai Nyland « Citroen e-C3 » (été, route sèche)."
+        }
+      ],
+      "chargingDC_peak_kW": 89,
+      "chargingDC_10_80_min": 31,
+      "chargingDC_kWh_30min": 30,
+      "chargingCurve": [
+        {
+          "soc": 10,
+          "power": 88
+        },
+        {
+          "soc": 15,
+          "power": 88
+        },
+        {
+          "soc": 19,
+          "power": 89
+        },
+        {
+          "soc": 20,
+          "power": 89
+        },
+        {
+          "soc": 25,
+          "power": 78
+        },
+        {
+          "soc": 30,
+          "power": 79
+        },
+        {
+          "soc": 35,
+          "power": 79
+        },
+        {
+          "soc": 40,
+          "power": 70
+        },
+        {
+          "soc": 45,
+          "power": 70
+        },
+        {
+          "soc": 50,
+          "power": 67
+        },
+        {
+          "soc": 55,
+          "power": 67
+        },
+        {
+          "soc": 60,
+          "power": 46
+        },
+        {
+          "soc": 65,
+          "power": 46
+        },
+        {
+          "soc": 70,
+          "power": 37
+        },
+        {
+          "soc": 75,
+          "power": 38
+        },
+        {
+          "soc": 80,
+          "power": 21
+        },
+        {
+          "soc": 85,
+          "power": 21
+        },
+        {
+          "soc": 90,
+          "power": 8
+        }
+      ],
+      "chargingDC_confidence": "tested",
+      "availability": "available",
+      "notes": "Édition limitée. Charge rapide de 100 kW de série ; chargeur AC de 11 kW en option à 400 €."
     },
     {
       "id": "citroen-e-c3-max-44",
-      "label": "ë-C3 Max · 44 kWh",
+      "label": "Max · 44 kWh",
       "battery": "standard",
-      "trim": "ë-C3 Max 44 kWh",
+      "trim": "Max",
       "wheelSize_inches": 17,
       "tyreType": "summer",
       "options": [],
+      "usableCapacity_kWh": 43.8,
       "price_EUR": 28350,
-      "monthlyLease_EUR": 129,
-      "leasingSocialEligible": false,
-      "wltp_km": 307,
-      "wltp_consumption_kWh_100km": 15.2,
+      "monthlyLease_EUR": 114,
+      "leasingSocialEligible": true,
+      "wltp_km": 321,
+      "wltp_consumption_kWh_100km": 16.7,
       "realRange": {
         "mixed_km": 218,
         "highway_130_km": 165,
         "urban_km": 278,
-        "winter_minus5_km": 146,
+        "winter_minus5_km": 135,
         "confidence": "bjorn_nyland",
         "highway_120_km": 183
       },
@@ -537,101 +1025,146 @@
           "power": 8
         }
       ],
+      "chargingDC_confidence": "tested",
       "availability": "available",
-      "notes": "Version Autonomie Confort Max",
-      "chargingDC_confidence": "tested"
+      "notes": "Charge rapide de 100 kW de série ; chargeur AC de 11 kW en option à 400 €."
     },
     {
-      "id": "citroen-e-c3-aircross-you-44",
-      "label": "ë-C3 Aircross You · 44 kWh",
+      "id": "citroen-e-c3-outdoor-44",
+      "label": "Outdoor · 44 kWh",
       "battery": "standard",
-      "trim": "ë-C3 Aircross You 44 kWh",
-      "wheelSize_inches": 16,
-      "tyreType": "summer",
-      "options": [],
-      "price_EUR": 26090,
-      "monthlyLease_EUR": 114,
-      "leasingSocialEligible": true,
-      "wltp_km": 309,
-      "wltp_consumption_kWh_100km": 16,
-      "realRange": {
-        "mixed_km": 219,
-        "highway_130_km": 166,
-        "urban_km": 279,
-        "winter_minus5_km": 139,
-        "confidence": "estimated"
-      },
-      "rangeTests": [],
-      "chargingDC_peak_kW": 100,
-      "chargingDC_10_80_min": 26,
-      "chargingDC_kWh_30min": 35,
-      "chargingCurve": null,
-      "availability": "available",
-      "notes": "SUV compact 5 places",
-      "chargingDC_confidence": "estimated"
-    },
-    {
-      "id": "citroen-e-c3-aircross-max-54",
-      "label": "ë-C3 Aircross Max · 54 kWh",
-      "battery": "standard",
-      "trim": "ë-C3 Aircross Max 54 kWh",
+      "trim": "Outdoor",
       "wheelSize_inches": 17,
       "tyreType": "summer",
       "options": [],
-      "price_EUR": 34150,
-      "monthlyLease_EUR": 219,
+      "usableCapacity_kWh": 43.8,
+      "price_EUR": 29850,
+      "monthlyLease_EUR": null,
       "leasingSocialEligible": false,
-      "wltp_km": 399,
-      "wltp_consumption_kWh_100km": 16.2,
+      "wltp_km": 323,
+      "wltp_consumption_kWh_100km": 16.6,
       "realRange": {
-        "mixed_km": 283,
-        "highway_130_km": 214,
-        "urban_km": 361,
-        "winter_minus5_km": 180,
-        "confidence": "estimated"
+        "mixed_km": 218,
+        "highway_130_km": 165,
+        "urban_km": 278,
+        "winter_minus5_km": 135,
+        "confidence": "bjorn_nyland",
+        "highway_120_km": 183
       },
-      "rangeTests": [],
-      "chargingDC_peak_kW": 100,
-      "chargingDC_10_80_min": 26,
-      "chargingDC_kWh_30min": 35,
-      "chargingCurve": null,
+      "rangeTests": [
+        {
+          "sourceId": "nyland",
+          "testDate": null,
+          "speed_kmh": 90,
+          "range_km": 253,
+          "consumption_kWh_100km": 16.9,
+          "temperature_C": 12,
+          "wheelSize_inches": 17,
+          "tyreModel": "LingLong ComfortMaster",
+          "protocol": "nyland",
+          "videoUrl": null,
+          "notes": "Essai Nyland « Citroen e-C3 » (été, route sèche)."
+        },
+        {
+          "sourceId": "nyland",
+          "testDate": null,
+          "speed_kmh": 120,
+          "range_km": 183,
+          "consumption_kWh_100km": 23.4,
+          "temperature_C": 12,
+          "wheelSize_inches": 17,
+          "tyreModel": "LingLong ComfortMaster",
+          "protocol": "nyland",
+          "videoUrl": null,
+          "notes": "Essai Nyland « Citroen e-C3 » (été, route sèche)."
+        }
+      ],
+      "chargingDC_peak_kW": 89,
+      "chargingDC_10_80_min": 31,
+      "chargingDC_kWh_30min": 30,
+      "chargingCurve": [
+        {
+          "soc": 10,
+          "power": 88
+        },
+        {
+          "soc": 15,
+          "power": 88
+        },
+        {
+          "soc": 19,
+          "power": 89
+        },
+        {
+          "soc": 20,
+          "power": 89
+        },
+        {
+          "soc": 25,
+          "power": 78
+        },
+        {
+          "soc": 30,
+          "power": 79
+        },
+        {
+          "soc": 35,
+          "power": 79
+        },
+        {
+          "soc": 40,
+          "power": 70
+        },
+        {
+          "soc": 45,
+          "power": 70
+        },
+        {
+          "soc": 50,
+          "power": 67
+        },
+        {
+          "soc": 55,
+          "power": 67
+        },
+        {
+          "soc": 60,
+          "power": 46
+        },
+        {
+          "soc": 65,
+          "power": 46
+        },
+        {
+          "soc": 70,
+          "power": 37
+        },
+        {
+          "soc": 75,
+          "power": 38
+        },
+        {
+          "soc": 80,
+          "power": 21
+        },
+        {
+          "soc": 85,
+          "power": 21
+        },
+        {
+          "soc": 90,
+          "power": 8
+        }
+      ],
+      "chargingDC_confidence": "tested",
       "availability": "available",
-      "notes": "SUV compact Autonomie Étendue, finition haut de gamme, option 7 places",
-      "chargingDC_confidence": "estimated"
-    },
-    {
-      "id": "citroen-e-c3-aircross-extended-54",
-      "label": "ë-C3 Aircross You · 54 kWh",
-      "battery": "long-range",
-      "trim": "ë-C3 Aircross You 54 kWh",
-      "wheelSize_inches": 16,
-      "tyreType": "summer",
-      "options": [],
-      "price_EUR": 29950,
-      "monthlyLease_EUR": 239,
-      "leasingSocialEligible": false,
-      "wltp_km": 399,
-      "wltp_consumption_kWh_100km": 15.5,
-      "realRange": {
-        "mixed_km": 283,
-        "highway_130_km": 214,
-        "urban_km": 361,
-        "winter_minus5_km": 180,
-        "confidence": "estimated"
-      },
-      "rangeTests": [],
-      "chargingDC_peak_kW": 100,
-      "chargingDC_10_80_min": 28,
-      "chargingDC_kWh_30min": 40,
-      "chargingCurve": null,
-      "availability": "available",
-      "notes": "SUV compact Autonomie Étendue (399 km)",
-      "chargingDC_confidence": "estimated"
+      "notes": "Charge rapide de 100 kW de série ; chargeur AC de 11 kW en option à 400 €."
     }
   ],
   "warranty": {
-    "vehicle_years": 5,
-    "vehicle_km": 100000,
+    "vehicle_years": 8,
+    "vehicle_km": 160000,
+    "vehicle_condition": "si entretien dans le réseau Citroën (2 ans sinon)",
     "battery_years": 8,
     "battery_km": 160000,
     "battery_soh_minimum_percent": 70
@@ -639,38 +1172,46 @@
   "keyFeatures": [
     {
       "category": "confort",
-      "label": "Suspensions et sièges Citroën Advanced Comfort"
+      "label": "Suspension Citroën Advanced Comfort de série"
     },
     {
       "category": "technologie",
-      "label": "Système multimédia tactile 10,25'' ou station d'accueil smartphone"
+      "label": "Affichage tête haute de série, écran de 10,25\" dès les finitions Tonic et Plus"
+    },
+    {
+      "category": "technologie",
+      "label": "Chargeur 7,4 kW de série, 11 kW triphasé en option à 400 €"
+    },
+    {
+      "category": "technologie",
+      "label": "Charge rapide de 100 kW de série avec la 44 kWh, 30 kW en option à 500 € avec la 30 kWh"
     },
     {
       "category": "securite",
-      "label": "Affichage tête haute Citroën Head-Up Display de série"
-    },
-    {
-      "category": "design",
-      "label": "Style SUV surélevé moderne avec feux LED signature"
+      "label": "Freinage d'urgence, alerte de franchissement de ligne et régulateur de vitesse de série"
     }
   ],
   "verdict": {
     "strengths": [
-      "Excellent rapport prix/prestations, particulièrement en version de base",
-      "Confort de premier ordre grâce aux suspensions Advanced Comfort"
+      "Une citadine électrique dès 20 390 €, en leasing social de 94 à 114 € par mois selon la version (tarifs de juin 2026)",
+      "Suspension Advanced Comfort de série, rare à ce prix",
+      "Avec la 44 kWh, 10 à 80 % en 31 min mesurées sur borne rapide"
     ],
     "weaknesses": [
-      "Vitesse de recharge de 100 kW correcte mais sans plus",
-      "Consommation sur autoroute élevée pour un gabarit citadin"
+      "30 kWh : charge rapide en option à 500 € et limitée à 30 kW, elle vise la ville",
+      "Chargeur AC de 7,4 kW de série, soit 7 h pour remplir la 44 kWh",
+      "Consommation élevée sur autoroute : 183 km mesurés à 120 km/h, et pas de pompe à chaleur"
     ],
-    "idealUserProfile": "Citadins et familles recherchant un véhicule polyvalent, extrêmement confortable et financièrement très accessible.",
-    "notIdealFor": "Conducteurs effectuant régulièrement de très longs trajets autoroutiers à haute vitesse."
+    "idealUserProfile": "Conducteur qui roule surtout en ville et autour, et veut du confort au prix le plus bas.",
+    "notIdealFor": "Longs trajets réguliers sur autoroute, surtout avec la batterie de 30 kWh."
   },
-  "lastUpdated": "2026-12-02",
+  "lastUpdated": "2026-12-21",
   "sources": [
     "citroen-fr",
+    "largus",
     "automobile-propre",
     "nyland",
+    "ev-database",
     "ademe-ecoscore"
   ],
   "imageCredit": "Constructeur"
