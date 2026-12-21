@@ -58,8 +58,8 @@ const TrimSchema = z.object({
 });
 
 const AidSchema = z.object({
+  // Aucun montant ici : ils viennent tous de lib/cee (PRIME_GRID)
   label: z.string().min(1),
-  amount_EUR: z.number().int().nonnegative(),
   conditions: z.string().optional(),
 });
 
@@ -175,10 +175,16 @@ const VehicleConfigurationSchema = z.object({
   leasingSocialEligible: z.boolean(),
   /**
    * false : version absente de la liste ADEME de l'éco-score alors que d'autres versions du modèle
-   * y sont (Inster : seule la 42 kWh Intuitive reste au 24 novembre 2026). Absent : la version suit
+   * y sont (Inster : seule la 42 kWh Intuitive reste au 17 décembre 2026). Absent : la version suit
    * le modèle (`availableAids`). lib/cee la retrouve par son prix, qui doit donc lui être propre.
    */
   ceeEligible: z.literal(false).optional(),
+  /**
+   * Prime « produite en Europe » (voiture et batterie) d'après la liste ADEME, quand elle dépend de
+   * la version : true, toutes ses homologations l'ont (EV2 61 kWh) ; false, aucune (EV2 42 kWh).
+   * Absent : la version suit le modèle. Retrouvée par son prix elle aussi.
+   */
+  ceeEurope: z.boolean().optional(),
 
   // Autonomie pour cette configuration spécifique
   wltp_km: z.number().int().positive().nullable(),
@@ -332,6 +338,18 @@ export const VehicleSchema = z.object({
         code: z.ZodIssueCode.custom,
         path: ["configurations"],
         message: `${c.id} : une version hors éco-score (ceeEligible: false) doit avoir un prix connu et propre, aucune version éligible ne coûtant ${c.price_EUR} €.`,
+      });
+    }
+  }
+
+  // Même règle pour la production européenne : deux versions au même prix ne peuvent pas différer
+  for (const c of v.configurations ?? []) {
+    if (c.ceeEurope === undefined) continue;
+    if (c.price_EUR === null || v.configurations.some((o) => o.price_EUR === c.price_EUR && o.ceeEurope !== c.ceeEurope)) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        path: ["configurations"],
+        message: `${c.id} : \`ceeEurope\` demande un prix connu, et la même valeur sur toute version au même prix (${c.price_EUR} €).`,
       });
     }
   }

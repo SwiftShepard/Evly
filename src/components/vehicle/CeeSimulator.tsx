@@ -1,6 +1,7 @@
-import React, { useState, useEffect } from "react";
+import React, { useState } from "react";
 import type { Vehicle } from "@/data/schemas";
 import { useUserProfile } from "@/lib/userProfile";
+import { useActiveConfigId } from "@/lib/useActiveConfigId";
 import { calculateCeeAid, isVehicleEligibleCEE, HOUSEHOLD_LABELS, PRIME_GRID } from "@/lib/cee";
 import { formatPrice } from "@/lib/format";
 import ProfileOnboardingModal from "@/components/profile/ProfileOnboardingModal";
@@ -13,28 +14,11 @@ export default function CeeSimulator({ vehicle }: Props) {
   const { profile } = useUserProfile();
   const [isModalOpen, setIsModalOpen] = useState(false);
 
-  // Active configuration price
-  const [activeConfigPrice, setActiveConfigPrice] = useState<number | null>(
-    vehicle.configurations[0]?.price_EUR ?? vehicle.trims[0]?.price_EUR ?? null
-  );
-  const [activeConfigLabel, setActiveConfigLabel] = useState<string>(
-    vehicle.configurations[0]?.label ?? vehicle.trims[0]?.name ?? ""
-  );
-
-  // Écouter les changements de configuration
-  useEffect(() => {
-    const handleConfigChange = (e: Event) => {
-      const customEvent = e as CustomEvent;
-      const configId = customEvent.detail.configId;
-      const config = vehicle.configurations.find((c) => c.id === configId);
-      if (config) {
-        setActiveConfigPrice(config.price_EUR);
-        setActiveConfigLabel(config.label);
-      }
-    };
-    window.addEventListener("config-changed", handleConfigChange);
-    return () => window.removeEventListener("config-changed", handleConfigChange);
-  }, [vehicle]);
+  // Version affichée : celle du lien (?config=) ou du sélecteur, sinon la première
+  const activeConfigId = useActiveConfigId(vehicle);
+  const activeConfig = vehicle.configurations.find((c) => c.id === activeConfigId);
+  const activeConfigPrice = activeConfig ? activeConfig.price_EUR : (vehicle.trims[0]?.price_EUR ?? null);
+  const activeConfigLabel = activeConfig?.label ?? vehicle.trims[0]?.name ?? "";
 
   const isEligible = isVehicleEligibleCEE(vehicle, activeConfigPrice);
 

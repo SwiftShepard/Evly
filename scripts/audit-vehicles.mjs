@@ -95,6 +95,8 @@ for (const v of vehicles) {
   if (inChina && v.availableAids.length > 0) add(s, "aides", `aides CEE listées pour une production en Chine`);
   if (inChina && v.leasingSocialEligible) add(s, "aides", `leasing social pour une production en Chine`);
   for (const c of v.configurations) if (c.leasingSocialEligible && c.monthlyLease_EUR > 200) add(s, "aides", `config ${c.id} : loyer social de ${c.monthlyLease_EUR} € au-dessus du plafond de 200 €`);
+  // Production européenne d'une version : signalée au niveau du modèle aussi, sinon la fiche se contredit
+  if (v.configurations.some((c) => c.ceeEurope) && !v.availableAids.some((a) => /majoration/i.test(a.label))) add(s, "aides", `version « produite en Europe » (ceeEurope) sans l'aide « Majoration » du modèle`);
   const minPrice = Math.min(...v.trims.map((t) => t.price_EUR ?? Infinity));
   if (v.availableAids.length > 0 && Number.isFinite(minPrice) && minPrice >= 47000 && !/utilitaire|fourgon|van/i.test(v.bodyType)) add(s, "aides", `aides CEE listées mais prix mini ${minPrice} € ≥ 47 000 €`);
   // 14. Sources

@@ -39,7 +39,7 @@ export function fiveYears(v: Vehicle) {
     km: COST_DEFAULTS.km_per_year,
     years: COST_DEFAULTS.years,
     evPrice: c.price_EUR!,
-    evAid: isVehicleEligibleCEE(v, c.price_EUR) ? primeFor(v, "autres") : 0,
+    evAid: isVehicleEligibleCEE(v, c.price_EUR) ? primeFor(v, "autres", c.price_EUR) : 0,
     evConso: Math.round((batteryOf(v, c) / rr.mixed_km) * 1000) / 10,
     elecHome: COST_DEFAULTS.elec_home_eur_kwh,
     elecFast: COST_DEFAULTS.elec_fast_eur_kwh,

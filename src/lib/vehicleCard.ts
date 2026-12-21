@@ -42,7 +42,7 @@ export function getVehicleCardSummary(v: Vehicle): VehicleCardSummary {
   const cheapestPrice = prices.length > 0 ? Math.min(...prices) : null;
   // Prime CEE de tout ménage (barème de src/lib/cee.ts) ; aucune si la version la moins chère
   // dépasse un plafond (prix, masse) : prix après aides = prix
-  const totalAids = isVehicleEligibleCEE(v, cheapestPrice) ? primeFor(v, "autres") : 0;
+  const totalAids = isVehicleEligibleCEE(v, cheapestPrice) ? primeFor(v, "autres", cheapestPrice) : 0;
   const priceAided = cheapestPrice !== null ? Math.max(0, cheapestPrice - totalAids) : null;
 
   const confidence = confidenceOf(v.realRange.confidence);

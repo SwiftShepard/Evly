@@ -12,6 +12,7 @@ import FaqList from "@/components/seo/FaqList.astro";
 import VehicleMiniCard from "@/components/vehicle/VehicleMiniCard.astro";
 import AidsEstimator from "@/components/aids/AidsEstimator.tsx";
 import {
+  ADEME_LIST_CHECKED,
   CEE_GRID_CHECKED,
   CEE_GRID_LABEL,
   CEE_PRICE_CAP_EUR,
@@ -74,7 +75,11 @@ const faq = [
   },
   {
     question: "Qu'est-ce que la catégorie « gros rouleur » ?",
-    answer: `Les foyers de ${eur(RFR_PART_CEILINGS.precarite + 1)} à ${eur(RFR_PART_CEILINGS.gros_rouleur)} par part qui roulent plus de ${GROS_ROULEUR_KM.toLocaleString("fr-FR")} km par an pour le travail avec leur voiture personnelle touchent ${eur(PRIME_GRID.standard.gros_rouleur)} au lieu de ${eur(PRIME_GRID.standard.autres)} (${eur(PRIME_GRID.europe.gros_rouleur)} si la voiture et sa batterie sont produites en Europe), pour un achat engagé avant le 1er janvier 2027.`,
+    answer: `Les foyers de ${eur(RFR_PART_CEILINGS.precarite + 1)} à ${eur(RFR_PART_CEILINGS.gros_rouleur)} par part qui roulent plus de ${GROS_ROULEUR_KM.toLocaleString("fr-FR")} km par an pour le travail avec leur voiture personnelle touchent ${eur(PRIME_GRID.standard.gros_rouleur)} au lieu de ${eur(PRIME_GRID.standard.autres)} (${eur(PRIME_GRID.europe.gros_rouleur)} si la voiture et sa batterie sont produites en Europe), pour un achat engagé avant le 1er janvier 2027 et facturé avant le 1er juillet 2027. Ensuite, ils touchent la prime de tout ménage.`,
+  },
+  {
+    question: "Y a-t-il une prime CEE pour une voiture électrique d'occasion ?",
+    answer: `Oui, depuis le 1er septembre 2026, sans condition de revenus, mais bien plus faible : environ 340 € selon les premières estimations, le montant dépendant là aussi de l'organisme qui la verse. La voiture doit avoir été immatriculée pour la première fois en France entre 2017 et 2023, garder au moins 80 % de la capacité de sa batterie, être achetée ou louée chez un professionnel et être conservée trois ans. Les prix d'Evly sont ceux de voitures neuves : cette prime n'y est pas comptée.`,
   },
 ];
 
@@ -152,7 +157,12 @@ const jsonLd = {
             </li>
             <li>
               « Produite en Europe » : voiture et batterie produites dans l'Espace économique européen. Evly ne compte la prime
-              majorée que lorsque le constructeur l'annonce pour son offre.
+              majorée que si le constructeur l'annonce ou si la liste officielle de l'ADEME (mise à jour du {formatDate(ADEME_LIST_CHECKED)})
+              l'accorde à la version. Quand seule une partie des versions l'a, la fiche la signale à confirmer.
+            </li>
+            <li>
+              Vos revenus : pour un achat en 2026, l'avis d'impôt 2025 (revenus 2024), ou l'avis 2026 si vous l'avez déjà. Si
+              plusieurs foyers fiscaux vivent sous le même toit, additionnez leurs revenus et leurs parts.
             </li>
           </ul>
         </Tile>

@@ -39,7 +39,7 @@ export function getTcoVehicles(): TcoVehicleSummary[] {
         variant: v.variant,
         segment: v.segment,
         price_EUR: cheapest.price_EUR!,
-        aids_EUR: eligible ? primeFor(v, "autres") : 0,
+        aids_EUR: eligible ? primeFor(v, "autres", cheapest.price_EUR) : 0,
         aidsPro_EUR: eligible ? MORAL_PERSON_PRIME_EUR : 0,
         primeGrid: primeGridOf(v, cheapest.price_EUR),
         consumption_kWh_100km: configs[0]?.consumption_kWh_100km ?? real(v.realRange.mixed_km, v.usableCapacity_kWh),

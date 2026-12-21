@@ -1,3 +1,7 @@
+import { CEE_GRID_LABEL, PRIME_GRID, RFR_PART_CEILINGS } from "@/lib/cee";
+
+const eur = (n: number) => `${n.toLocaleString("fr-FR")} €`;
+
 export interface GlossaryEntry {
   term: string;
   abbr?: string;
@@ -164,19 +168,19 @@ export const GLOSSARY: GlossaryEntry[] = [
     abbr: "CEE",
     category: "general",
     definition:
-      "Prime « coup de pouce véhicules particuliers électriques », financée par les certificats d'économies d'énergie. Remplace le bonus écologique depuis le 1er juillet 2025. Depuis le 1er septembre 2026, la réglementation fixe un coefficient par catégorie de revenu fiscal de référence par part (précarité jusqu'à 16 880 €, gros rouleur jusqu'à 27 310 € et plus de 12 000 km par an pour le travail jusqu'à fin 2026, autres ménages), plus élevé quand la voiture et sa batterie sont produites en Europe ; le montant dépend de l'organisme qui verse la prime (en novembre 2026, par exemple, de 3 620 € à 7 070 €, ou de 4 830 € à 9 420 € pour une voiture produite en Europe). Conditions : voiture neuve, prix inférieur à 47 000 € TTC, masse sous 2,4 t, score environnemental ADEME d'au moins 60. Demande avant la signature du bon de commande.",
+      `Prime « coup de pouce véhicules particuliers électriques », financée par les certificats d'économies d'énergie. Remplace le bonus écologique depuis le 1er juillet 2025. Depuis le 1er septembre 2026, la réglementation fixe un coefficient par catégorie de revenu fiscal de référence par part (précarité jusqu'à ${eur(RFR_PART_CEILINGS.precarite)}, gros rouleur jusqu'à ${eur(RFR_PART_CEILINGS.gros_rouleur)} et plus de 12 000 km par an pour le travail jusqu'à fin 2026, autres ménages), plus élevé quand la voiture et sa batterie sont produites en Europe ; le montant dépend de l'organisme qui verse la prime (${CEE_GRID_LABEL} : de ${eur(PRIME_GRID.standard.autres)} à ${eur(PRIME_GRID.standard.precarite)}, ou de ${eur(PRIME_GRID.europe.autres)} à ${eur(PRIME_GRID.europe.precarite)} pour une voiture produite en Europe avec sa batterie). Conditions : voiture neuve, prix inférieur à 47 000 € TTC, masse sous 2,4 t, score environnemental ADEME d'au moins 60. Demande avant la signature du bon de commande.`,
   },
   {
-    term: "Prime a la conversion",
+    term: "Prime à la conversion",
     category: "general",
     definition:
-      "Aide gouvernementale francaise pour le remplacement d'un ancien vehicule thermique par un VE. Montant variable selon le revenu fiscal et l'age du vehicule mis au rebut.",
+      "Ancienne aide de l'État versée contre la mise au rebut d'un vieux véhicule thermique. Supprimée le 2 décembre 2024 : pour une voiture électrique neuve, il reste le coup de pouce CEE et le leasing social.",
   },
   {
-    term: "Surbonus batterie europeenne",
+    term: "Surbonus batterie européenne",
     category: "general",
     definition:
-      "Prime complementaire de 1 200 a 2 000 € cumulable avec le coup de pouce CEE, accordee si le vehicule est assemble en Europe et que sa batterie (cellules incluses) est fabriquee en zone economique europeenne. Le montant varie selon le constructeur. La liste des modeles eligibles est publiee par l'ADEME.",
+      `Coup de pouce CEE plus élevé, quand la voiture et sa batterie sont produites dans l'Espace économique européen : son coefficient augmente d'un tiers, soit ${eur(PRIME_GRID.europe.autres)} au lieu de ${eur(PRIME_GRID.standard.autres)} pour tout ménage (${CEE_GRID_LABEL}). Ce n'est pas une prime à part. L'ADEME publie la liste officielle, version par version.`,
   },
   {
     term: "Leasing social",

@@ -275,13 +275,11 @@
   "availableAids": [
     {
       "label": "Prime CEE",
-      "amount_EUR": 5700,
       "conditions": "Socle de base de la Prime CEE 2026 pour véhicule éligible à l'éco-score ADEME."
     },
     {
       "label": "Majoration Batterie Européenne",
-      "amount_EUR": 2000,
-      "conditions": "Majoration pour batterie fabriquée en Europe."
+      "conditions": "Surbonification « production européenne » accordée à toutes les versions homologuées (codes TVV) de la liste ADEME du 17 décembre 2026."
     }
   ],
   "configurations": [
@@ -858,7 +856,7 @@
     "idealUserProfile": "Foyer dont elle est l'unique voiture, qui effectue plusieurs trajets longue distance par mois. Le Standard Air à 36 490 € est l'achat le plus accessible ; le Long Range Air à 41 490 € le plus rationnel pour un usage mixte.",
     "notIdealFor": "Conducteur strictement urbain n'ayant jamais besoin de plus de 200 km : la Standard suffit. Voyageurs autoroutiers très fréquents trouveront la charge 400 V en retrait des architectures 800 V."
   },
-  "lastUpdated": "2026-10-08",
+  "lastUpdated": "2026-12-21",
   "sources": [
     "nyland",
     "insideevs-de",

@@ -295,7 +295,7 @@ export function getVehicleSeoFacts(v: Vehicle): VehicleSeoFacts {
   ].filter((k): k is number => k != null);
   if (batteries.length === 0) batteries.push(v.usableCapacity_kWh);
 
-  const aids = isVehicleEligibleCEE(v, priceMin) ? primeFor(v, "autres") : 0;
+  const aids = isVehicleEligibleCEE(v, priceMin) ? primeFor(v, "autres", priceMin) : 0;
 
   return {
     name: getVehicleName(v),
@@ -314,7 +314,7 @@ export function getVehicleSeoFacts(v: Vehicle): VehicleSeoFacts {
     leasingMin: getModelLease(v)?.rent ?? null,
     aids,
     priceAfterAids: priceMin != null && aids > 0 ? Math.max(0, priceMin - aids) : null,
-    priceAfterAidsMax: priceMin != null && aids > 0 ? Math.max(0, priceMin - primeFor(v, "precarite")) : null,
+    priceAfterAidsMax: priceMin != null && aids > 0 ? Math.max(0, priceMin - primeFor(v, "precarite", priceMin)) : null,
   };
 }
 

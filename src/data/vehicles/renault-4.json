@@ -192,13 +192,11 @@
   "availableAids": [
     {
       "label": "Prime CEE",
-      "amount_EUR": 5700,
       "conditions": "Socle de base de la Prime CEE 2026 pour véhicule éligible à l'éco-score ADEME."
     },
     {
       "label": "Majoration Batterie Européenne",
-      "amount_EUR": 2000,
-      "conditions": "Surbonification « production européenne » pour 5 des 13 versions homologuées (codes TVV) de la liste ADEME du 24 novembre 2026 : à confirmer selon la version."
+      "conditions": "Surbonification « production européenne » pour 8 des 22 versions homologuées (codes TVV) de la liste ADEME du 17 décembre 2026 : à confirmer selon la version."
     }
   ],
   "configurations": [

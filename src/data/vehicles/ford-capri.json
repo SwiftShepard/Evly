@@ -189,13 +189,11 @@
   "availableAids": [
     {
       "label": "Prime CEE",
-      "amount_EUR": 5700,
       "conditions": "Socle de base de la Prime CEE 2026 pour véhicule éligible à l'éco-score ADEME."
     },
     {
       "label": "Majoration Batterie Européenne",
-      "amount_EUR": 2000,
-      "conditions": "Majoration pour batterie fabriquée en Europe."
+      "conditions": "Surbonification « production européenne » pour la seule batterie 77 kWh dans la liste ADEME du 17 décembre 2026."
     }
   ],
   "configurations": [
@@ -210,6 +208,7 @@
       "price_EUR": 42500,
       "monthlyLease_EUR": null,
       "leasingSocialEligible": false,
+      "ceeEurope": false,
       "wltp_km": 395,
       "wltp_consumption_kWh_100km": 15.5,
       "realRange": {
@@ -263,6 +262,7 @@
       "price_EUR": 46400,
       "monthlyLease_EUR": null,
       "leasingSocialEligible": false,
+      "ceeEurope": true,
       "wltp_km": 627,
       "wltp_consumption_kWh_100km": 14.5,
       "realRange": {
@@ -344,6 +344,7 @@
       "price_EUR": 50900,
       "monthlyLease_EUR": null,
       "leasingSocialEligible": false,
+      "ceeEurope": true,
       "wltp_km": 610,
       "wltp_consumption_kWh_100km": 15,
       "realRange": {
@@ -425,6 +426,7 @@
       "price_EUR": 53400,
       "monthlyLease_EUR": null,
       "leasingSocialEligible": false,
+      "ceeEurope": true,
       "wltp_km": 592,
       "wltp_consumption_kWh_100km": 15.8,
       "realRange": {
@@ -505,7 +507,7 @@
     "idealUserProfile": "Conducteurs cherchant un SUV coupé élégant avec grand coffre, éligible aux aides.",
     "notIdealFor": "Acheteurs cherchant la charge ultra-rapide ou un SUV surélevé."
   },
-  "lastUpdated": "2026-05-29",
+  "lastUpdated": "2026-12-21",
   "sources": [
     "constructeur",
     "automobile-propre",

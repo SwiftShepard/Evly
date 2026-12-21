@@ -126,8 +126,11 @@
   "availableAids": [
     {
       "label": "Prime CEE",
-      "amount_EUR": 5700,
       "conditions": "Socle de base de la Prime CEE 2026 pour véhicule éligible à l'éco-score ADEME."
+    },
+    {
+      "label": "Majoration Batterie Européenne",
+      "conditions": "Surbonification « production européenne » pour une partie des versions 52 kWh (6 homologations sur 12), aucune des 37 kWh dans la liste ADEME du 17 décembre 2026."
     }
   ],
   "configurations": [
@@ -142,6 +145,7 @@
       "price_EUR": 25995,
       "monthlyLease_EUR": 119,
       "leasingSocialEligible": false,
+      "ceeEurope": false,
       "wltp_km": 310,
       "wltp_consumption_kWh_100km": 14.5,
       "realRange": {
@@ -191,6 +195,7 @@
       "price_EUR": 30150,
       "monthlyLease_EUR": null,
       "leasingSocialEligible": false,
+      "ceeEurope": false,
       "wltp_km": null,
       "wltp_consumption_kWh_100km": 14.5,
       "realRange": {
@@ -371,7 +376,7 @@
     "idealUserProfile": "Jeunes citadins dynamiques cherchant une citadine électrique performante et stylée.",
     "notIdealFor": "Familles nombreuses ou conducteurs privilégiant le confort feutré de suspension."
   },
-  "lastUpdated": "2026-12-02",
+  "lastUpdated": "2026-12-21",
   "sources": [
     "automobile-propre",
     "largus",

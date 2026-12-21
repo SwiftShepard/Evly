@@ -72,7 +72,7 @@ function compute(twin: IceTwin): EvVsIce | null {
   if (!vehicle || !config?.price_EUR) return null;
   const rr = config.realRange ?? vehicle.realRange;
   const battery = batteryOf(vehicle, config);
-  const aid = isVehicleEligibleCEE(vehicle, config.price_EUR) ? primeFor(vehicle, "autres") : 0;
+  const aid = isVehicleEligibleCEE(vehicle, config.price_EUR) ? primeFor(vehicle, "autres", config.price_EUR) : 0;
   const evKwh100 = Math.round((battery / rr.mixed_km) * 1000) / 10;
   const iceL100 = realL100(twin);
   const inputs: TcoInputs = {

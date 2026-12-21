@@ -215,13 +215,11 @@
   "availableAids": [
     {
       "label": "Prime CEE",
-      "amount_EUR": 5700,
       "conditions": "Socle de base de la Prime CEE 2026 pour véhicule éligible à l'éco-score ADEME."
     },
     {
       "label": "Majoration Batterie Européenne",
-      "amount_EUR": 2000,
-      "conditions": "Majoration pour batterie fabriquée en Europe."
+      "conditions": "Surbonification « production européenne » pour une partie des versions 85, aucune des versions 60 dans la liste ADEME du 17 décembre 2026."
     }
   ],
   "configurations": [
@@ -236,6 +234,7 @@
       "price_EUR": 36020,
       "monthlyLease_EUR": 149,
       "leasingSocialEligible": false,
+      "ceeEurope": false,
       "wltp_km": 447,
       "wltp_consumption_kWh_100km": 15,
       "realRange": {
@@ -653,7 +652,7 @@
     "idealUserProfile": "Famille urbaine ou périurbaine cherchant un SUV compact polyvalent en dessous du plafond Prime CEE VE, avec un grand coffre pour la catégorie.",
     "notIdealFor": "Conducteur sportif cherchant un châssis tranchant, l'Elroq reste un SUV confort avant tout."
   },
-  "lastUpdated": "2026-10-08",
+  "lastUpdated": "2026-12-21",
   "sources": [
     "nyland",
     "la-chaine-ev",

@@ -243,13 +243,11 @@
   "availableAids": [
     {
       "label": "Prime CEE",
-      "amount_EUR": 5700,
       "conditions": "Socle de base de la Prime CEE 2026 pour véhicule éligible à l'éco-score ADEME."
     },
     {
       "label": "Majoration Batterie Européenne",
-      "amount_EUR": 2000,
-      "conditions": "Majoration pour batterie fabriquée en Europe (concerne la version 61 kWh)."
+      "conditions": "Surbonification « production européenne » pour la seule batterie 61 kWh dans la liste ADEME du 17 décembre 2026."
     }
   ],
   "configurations": [
@@ -264,6 +262,7 @@
       "price_EUR": 26670,
       "monthlyLease_EUR": 137,
       "leasingSocialEligible": true,
+      "ceeEurope": false,
       "wltp_km": 317,
       "wltp_consumption_kWh_100km": 14.2,
       "realRange": {
@@ -314,6 +313,7 @@
       "price_EUR": 28820,
       "monthlyLease_EUR": null,
       "leasingSocialEligible": false,
+      "ceeEurope": false,
       "wltp_km": 317,
       "wltp_consumption_kWh_100km": 14.2,
       "realRange": {
@@ -364,6 +364,7 @@
       "price_EUR": 31320,
       "monthlyLease_EUR": null,
       "leasingSocialEligible": false,
+      "ceeEurope": false,
       "wltp_km": 317,
       "wltp_consumption_kWh_100km": 14.2,
       "realRange": {
@@ -414,6 +415,7 @@
       "price_EUR": 33320,
       "monthlyLease_EUR": null,
       "leasingSocialEligible": false,
+      "ceeEurope": true,
       "wltp_km": 453,
       "wltp_consumption_kWh_100km": 14.5,
       "realRange": {
@@ -544,6 +546,7 @@
       "price_EUR": 35320,
       "monthlyLease_EUR": null,
       "leasingSocialEligible": false,
+      "ceeEurope": true,
       "wltp_km": 453,
       "wltp_consumption_kWh_100km": 14.5,
       "realRange": {
@@ -674,6 +677,7 @@
       "price_EUR": 37320,
       "monthlyLease_EUR": null,
       "leasingSocialEligible": false,
+      "ceeEurope": true,
       "wltp_km": 453,
       "wltp_consumption_kWh_100km": 14.5,
       "realRange": {
@@ -804,7 +808,7 @@
     "idealUserProfile": "Citadins ou périurbains cherchant un petit crossover compact, bien équipé et économique pour le quotidien.",
     "notIdealFor": "Conducteurs effectuant fréquemment de longs trajets autoroutiers."
   },
-  "lastUpdated": "2026-10-08",
+  "lastUpdated": "2026-12-21",
   "sources": [
     "la-chaine-ev",
     "nyland"

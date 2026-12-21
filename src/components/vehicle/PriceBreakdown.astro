@@ -1,18 +1,17 @@
 ---
 import type { Vehicle } from "@/data/schemas";
 import { formatPrice } from "@/lib/format";
+import { isVehicleEligibleCEE, primeFor } from "@/lib/cee";
 
 interface Props {
   vehicle: Vehicle;
 }
 
 const { vehicle } = Astro.props;
-const totalAids = Math.min(
-  8100,
-  vehicle.availableAids.reduce((sum, aid) => sum + aid.amount_EUR, 0)
-);
 const validTrims = vehicle.trims.filter((t) => t.price_EUR !== null);
 const cheapest = validTrims.length > 0 ? validTrims.reduce((a, b) => (a.price_EUR! < b.price_EUR! ? a : b)) : null;
+// Prime de tout ménage, au barème de lib/cee
+const totalAids = cheapest && isVehicleEligibleCEE(vehicle, cheapest.price_EUR) ? primeFor(vehicle, "autres", cheapest.price_EUR) : 0;
 const priceAfterAids = cheapest !== null ? Math.max(0, cheapest.price_EUR! - totalAids) : null;
 ---
 
@@ -85,12 +84,6 @@ const priceAfterAids = cheapest !== null ? Math.max(0, cheapest.price_EUR! - tot
                   </span>
                 )}
               </div>
-              <span
-                data-numeric
-                class="font-mono text-sm font-medium text-[var(--color-accent)] whitespace-nowrap"
-              >
-                - {formatPrice(aid.amount_EUR)}
-              </span>
             </li>
           ))}
         </ul>

@@ -1,7 +1,8 @@
 /**
  * Veille des aides. Chaque lundi, l'Action « Veille des aides » (.github/workflows/aids-watch.yml)
  * compare les fiches officielles de Service-Public à leur état relu (scripts/aids-watch.json) et
- * vérifie l'âge du barème codé dans src/lib/cee.ts. Elle n'écrit rien dans le dépôt : s'il y a
+ * vérifie l'âge du barème codé dans src/lib/cee.ts, et la date du fichier ADEME de l'éco-score (modèles
+ * éligibles et production européenne) contre celle qui a été relue. Elle n'écrit rien dans le dépôt : s'il y a
  * quelque chose à relire, elle ouvre une issue (ou la complète si le constat a changé).
  *
  * Ce qui est comparé sur chaque fiche : la mention « Vérifié le … » et l'ensemble des montants en
@@ -29,6 +30,8 @@ const SOURCES = [
   { id: "cee", label: "Prime coup de pouce (Service-Public)", url: "https://www.service-public.gouv.fr/particuliers/vosdroits/F39188" },
   { id: "leasing", label: "Leasing social (Service-Public)", url: "https://www.service-public.gouv.fr/particuliers/vosdroits/F39280" },
 ];
+
+const ADEME = "https://data.ademe.fr/data-fair/api/v1/datasets/bonus-ecologique-score-environnemental";
 
 const args = process.argv.slice(2);
 const outIdx = args.indexOf("--out");
@@ -110,6 +113,17 @@ if (!checked) {
   lines.push("- **Barème CEE** : `CEE_GRID_CHECKED` introuvable dans src/lib/cee.ts.");
 } else if (daysBetween(new Date(`${checked}T12:00:00+01:00`), today) > MAX_AGE_DAYS) {
   lines.push(`- **Barème CEE** : montants relevés le ${frDate.format(new Date(`${checked}T12:00:00+01:00`))}, il y a plus de 3 mois. Relever l'offre de référence, mettre à jour \`PRIME_GRID\`, \`CEE_GRID_LABEL\` et \`CEE_GRID_CHECKED\` (compétence evly-donnees-datees).`);
+}
+// Liste ADEME de l'éco-score : un nouvel arrêté ajoute ou retire des versions, sans toucher aux fiches officielles
+const listChecked = cee.match(/ADEME_LIST_CHECKED = "(\d{4}-\d{2}-\d{2})"/)?.[1];
+try {
+  const res = await fetch(ADEME, { headers: { "user-agent": "EvlyAidsWatch/1.0 (+https://ev-ly.com)" } });
+  if (!res.ok) throw new Error(`HTTP ${res.status}`);
+  const updated = (await res.json()).dataUpdatedAt?.slice(0, 10);
+  if (!listChecked || !updated) lines.push(`- **Liste ADEME** : date introuvable (fichier : ${updated ?? "?"}, \`ADEME_LIST_CHECKED\` : ${listChecked ?? "?"}).`);
+  else if (updated > listChecked) lines.push(`- **Liste ADEME** : fichier mis à jour le ${frDate.format(new Date(`${updated}T12:00:00+01:00`))}, relu au ${frDate.format(new Date(`${listChecked}T12:00:00+01:00`))}. Comparer les versions ajoutées ou sorties avec les fiches (prime, \`ceeEligible\`, \`ceeEurope\`), puis changer \`ADEME_LIST_CHECKED\`. ${ADEME}/lines?size=10000`);
+} catch (e) {
+  lines.push(`- **Liste ADEME** : fichier injoignable (${e.message}). ${ADEME}`);
 }
 const leasingChecked = fs.readFileSync(LEASING, "utf8").match(/LEASING_SOCIAL_CHECKED = "(\d{4}-\d{2}-\d{2})"/)?.[1];
 if (!leasingChecked) {

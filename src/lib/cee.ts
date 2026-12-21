@@ -37,7 +37,7 @@ export type UserProfileType = "particular" | "company_small" | "company_large" |
  * « precarite » : déciles 1 à 5 (ménage en situation de précarité énergétique) ;
  * « gros_rouleur » : déciles 6 à 8, plus de 12 000 km par an pour le travail avec sa voiture ;
  * « autres » : tous les autres ménages. Pas de catégorie « modeste » (Service-Public F39188,
- * vérifié le 20 novembre 2026).
+ * vérifié le 20 novembre 2026, relu le 21 décembre 2026).
  */
 export type HouseholdCategory = "precarite" | "gros_rouleur" | "autres";
 
@@ -59,7 +59,8 @@ export const grosRouleurOpen = (now = new Date()) => now < GROS_ROULEUR_UNTIL;
 /**
  * La réglementation fixe un coefficient par catégorie, pas un montant : la prime dépend du prix
  * auquel l'organisme qui la verse valorise ses certificats. Grille de référence : l'offre complète
- * publiée par Renault pour les achats du 2 au 30 novembre 2026 (mêmes montants qu'en octobre),
+ * publiée par Renault pour les achats du 1er décembre 2026 au 4 janvier 2027 (mêmes montants depuis
+ * octobre ; EDF est à 2 ou 3 % près),
  * renault.fr/certificats-economies-energie-cee.html. Coefficients : 9 / 15 / 9 (précarité, gros
  * rouleur, autres), 12 / 20 / 12 quand la voiture et sa batterie sont produites dans l'Espace
  * économique européen (+1/3) ; la précarité part d'un volume de certificats plus élevé.
@@ -69,12 +70,12 @@ export const PRIME_GRID: Record<"standard" | "europe", Record<HouseholdCategory,
   standard: { precarite: 7070, gros_rouleur: 6030, autres: 3620 },
   europe: { precarite: 9420, gros_rouleur: 8050, autres: 4830 },
 };
-export const CEE_GRID_LABEL = "offre publiée pour les achats de novembre 2026";
+export const CEE_GRID_LABEL = "offre publiée pour les achats de décembre 2026";
 /**
  * Jour où les montants de PRIME_GRID ont été relevés sur leur source. L'Action « Veille des aides »
  * (scripts/aids-watch.mjs) ouvre une issue au-delà de 3 mois : à changer à chaque relecture.
  */
-export const CEE_GRID_CHECKED = "2026-11-29";
+export const CEE_GRID_CHECKED = "2026-12-21";
 
 /** Prime de tout ménage, voiture non produite en Europe : celle des prix « après aides » génériques */
 export const CEE_BASE_EUR = PRIME_GRID.standard.autres;
@@ -100,29 +101,51 @@ export const HOUSEHOLD_CONDITIONS: Record<HouseholdCategory, string> = {
 export const MORAL_PERSON_PRIME_EUR = 600;
 
 /**
- * Production européenne (voiture et batterie dans l'EEE) :
- * - « confirmed » : annoncée par le constructeur pour son offre (Renault : Mégane et Scénic ;
- *   DS : N°7, assemblé à Melfi avec une batterie française, prime de 4 800 € affichée en octobre 2026) ;
- * - « possible » : signalée dans la fiche (aide « Majoration »), non confirmée, jamais déduite ;
- * - « no » : rien de signalé.
+ * Production européenne (voiture et batterie dans l'EEE), qui ouvre la grille « europe ». Elle se lit
+ * dans la liste officielle de l'ADEME (colonne date_surbonification, fichier daté par
+ * ADEME_LIST_CHECKED), jamais dans le pays d'assemblage :
+ * - « confirmed » : annoncée par le constructeur pour son offre (Renault : Mégane et Scénic ; DS : N°7),
+ *   ou accordée par la liste à toutes les homologations du modèle (Kona, EV4, Puma Gen-E) ou de la
+ *   version (`ceeEurope: true` dans la fiche : EV2 61 kWh, Explorer et Capri 77 kWh) ;
+ * - « possible » : une partie seulement des homologations l'a, sans pouvoir dire lesquelles d'après
+ *   le nom de la version (aide « Majoration » de la fiche) : signalée, jamais comptée ;
+ * - « no » : aucune homologation du modèle ou de la version (`ceeEurope: false`).
  */
-const EUROPE_CONFIRMED = new Set(["renault-megane", "renault-megane-2026", "renault-scenic", "ds-n7"]);
+const EUROPE_BY_MAKER = new Set(["renault-megane", "renault-megane-2026", "renault-scenic", "ds-n7"]);
+const EUROPE_BY_ADEME = new Set(["hyundai-kona", "kia-ev4", "ford-puma-gen-e"]);
+/** Jour de mise à jour du fichier ADEME relu ; la veille des aides signale une liste plus récente */
+export const ADEME_LIST_CHECKED = "2026-12-17";
 export type EuropeStatus = "confirmed" | "possible" | "no";
 
-export function europeStatus(vehicle: Vehicle): EuropeStatus {
-  if (EUROPE_CONFIRMED.has(vehicle.slug)) return "confirmed";
+/** Prix de la version demandée, sinon celui de la finition la moins chère du modèle */
+function versionPrice(vehicle: Vehicle, price: number | null): number {
+  if (price != null) return price;
+  const prices = vehicle.trims.map((t) => t.price_EUR).filter((p): p is number => p !== null);
+  return prices.length > 0 ? Math.min(...prices) : 0;
+}
+
+/** Statut d'une version, retrouvée par son prix comme pour l'éco-score ; sans prix, la moins chère */
+export function europeStatus(vehicle: Vehicle, price: number | null): EuropeStatus {
+  if (EUROPE_BY_MAKER.has(vehicle.slug) || EUROPE_BY_ADEME.has(vehicle.slug)) return "confirmed";
+  const actual = versionPrice(vehicle, price);
+  const known = vehicle.configurations.find((c) => c.price_EUR === actual && c.ceeEurope !== undefined);
+  if (known) return known.ceeEurope ? "confirmed" : "no";
   return vehicle.availableAids?.some((aid) => /batterie|majoration/i.test(aid.label)) ? "possible" : "no";
 }
 
-/** Prime d'une catégorie pour ce modèle (grille Europe seulement si la production est confirmée) */
-export function primeFor(vehicle: Vehicle, category: HouseholdCategory): number {
-  return PRIME_GRID[europeStatus(vehicle) === "confirmed" ? "europe" : "standard"][category];
+/** D'où vient une production européenne confirmée, pour l'écrire sur la fiche */
+export const europeProof = (vehicle: Vehicle) =>
+  EUROPE_BY_MAKER.has(vehicle.slug) ? "selon le constructeur" : "selon la liste officielle de l'ADEME";
+
+/** Prime d'une catégorie pour cette version (grille Europe seulement si la production est confirmée) */
+export function primeFor(vehicle: Vehicle, category: HouseholdCategory, price: number | null): number {
+  return PRIME_GRID[europeStatus(vehicle, price) === "confirmed" ? "europe" : "standard"][category];
 }
 
 /** Grille de la prime d'une version éligible (« europe » si la production est confirmée), null sinon : pour « votre prix » (lib/myPrime) */
 export function primeGridOf(vehicle: Vehicle, price: number | null): "standard" | "europe" | null {
   if (!isVehicleEligibleCEE(vehicle, price)) return null;
-  return europeStatus(vehicle) === "confirmed" ? "europe" : "standard";
+  return europeStatus(vehicle, price) === "confirmed" ? "europe" : "standard";
 }
 
 /**
@@ -135,8 +158,7 @@ export function isVehicleEligibleCEE(vehicle: Vehicle, price: number | null): bo
   if (!hasEcoScore) return false;
 
   // Si le prix d'achat de la configuration ou finition dépasse le plafond
-  const validTrimPrices = vehicle.trims.map((t) => t.price_EUR).filter((p): p is number => p !== null);
-  const actualPrice = price ?? (validTrimPrices.length > 0 ? Math.min(...validTrimPrices) : 0);
+  const actualPrice = versionPrice(vehicle, price);
   if (actualPrice > CEE_PRICE_CAP_EUR) return false;
 
   // Version sortie de la liste ADEME alors que le modèle y reste, retrouvée par son prix (propre,
@@ -160,9 +182,9 @@ export function ceeRange(
 ): { base: number; max: number; europeMax: number | null } | null {
   if (!isVehicleEligibleCEE(vehicle, price)) return null;
   return {
-    base: primeFor(vehicle, "autres"),
-    max: primeFor(vehicle, "precarite"),
-    europeMax: europeStatus(vehicle) === "possible" ? PRIME_GRID.europe.precarite : null,
+    base: primeFor(vehicle, "autres", price),
+    max: primeFor(vehicle, "precarite", price),
+    europeMax: europeStatus(vehicle, price) === "possible" ? PRIME_GRID.europe.precarite : null,
   };
 }
 
@@ -200,12 +222,12 @@ export function calculateCeeAid({
   amount: number;
   isEligible: boolean;
   category?: HouseholdCategory;
-  /** Production européenne du modèle (« possible » : prime plus élevée à confirmer, non comprise) */
+  /** Production européenne de la version (« possible » : prime plus élevée à confirmer, non comprise) */
   europe: EuropeStatus;
   label: string;
 } {
   const isEligible = isVehicleEligibleCEE(vehicle, price);
-  const europe = europeStatus(vehicle);
+  const europe = europeStatus(vehicle, price);
 
   if (!isEligible) {
     return { amount: 0, isEligible: false, europe, label: "Non éligible" };
@@ -216,7 +238,7 @@ export function calculateCeeAid({
   }
 
   const category = forcedCategory ?? getHouseholdCategory(taxIncome, taxParts, bigCommuter);
-  return { amount: primeFor(vehicle, category), isEligible: true, category, europe, label: "Coup de pouce CEE" };
+  return { amount: primeFor(vehicle, category, price), isEligible: true, category, europe, label: "Coup de pouce CEE" };
 }
 
 /**

@@ -316,7 +316,7 @@ function hasCEE(v: Vehicle) { return v.availableAids?.some(a => /coup\s*de\s*pou
 
         {vehicles.map((v) => {
           const cheapest = v.trims.reduce((a, b) => (a.price_EUR < b.price_EUR ? a : b));
-          const totalAids = isVehicleEligibleCEE(v, cheapest.price_EUR) ? primeFor(v, "autres") : 0;
+          const totalAids = isVehicleEligibleCEE(v, cheapest.price_EUR) ? primeFor(v, "autres", cheapest.price_EUR) : 0;
           const priceAided = Math.max(0, cheapest.price_EUR - totalAids);
           const category = getCategory(v);
           
