@@ -40,9 +40,9 @@ export function getPageCards(): Record<string, PageCardData> {
     },
     "leasing-social": {
       eyebrow: "Leasing social",
-      title: `Leasing social ${SEO_YEAR} : les voitures éligibles`,
-      subtitle: "Conditions, loyers réels et pièges à éviter.",
-      vehicles: ["renault-5", "citroen-e-c3", "fiat-grande-panda"],
+      title: `Leasing social ${SEO_YEAR} : les voitures encore disponibles`,
+      subtitle: "Modèles proposés ou épuisés, conditions et pièges à éviter.",
+      vehicles: ["hyundai-inster", "citroen-e-c3", "opel-frontera-electric"],
     },
     "ma-semaine": {
       eyebrow: "Ma semaine",

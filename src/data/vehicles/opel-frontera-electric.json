@@ -253,7 +253,7 @@
     }
   ],
   "leasingSocialEligible": true,
-  "leasingSocial_EUR_per_month": 99,
+  "leasingSocial_EUR_per_month": 166,
   "availableAids": [
     {
       "label": "Prime CEE",
@@ -771,7 +771,7 @@
       "acceleration_0_100_s": 13,
       "usableCapacity_kWh": 52.8,
       "price_EUR": 33490,
-      "monthlyLease_EUR": 139,
+      "monthlyLease_EUR": 166,
       "leasingSocialEligible": true,
       "wltp_km": 395,
       "wltp_consumption_kWh_100km": 16.3,
@@ -880,7 +880,7 @@
       "acceleration_0_100_s": 13,
       "usableCapacity_kWh": 52.8,
       "price_EUR": 35490,
-      "monthlyLease_EUR": 149,
+      "monthlyLease_EUR": null,
       "leasingSocialEligible": true,
       "wltp_km": 401,
       "wltp_consumption_kWh_100km": 16,
@@ -1127,7 +1127,7 @@
     "weaknesses": [
       "Autoroute : 166 km à 130 km/h mesurés par alVolante avec la 44 kWh",
       "Pas de pompe à chaleur, alors que la batterie LFP craint déjà le froid",
-      "Leasing social : la 44 kWh à 99 € par mois était épuisée fin septembre 2026, la 52 kWh restait dès 139 €"
+      "Leasing social : la 44 kWh à 99 € par mois est épuisée, il reste la grande batterie dès 166 € (décembre 2026)"
     ],
     "idealUserProfile": "Famille qui roule surtout autour de chez elle et cherche de la place et un équipement complet sans payer un grand SUV.",
     "notIdealFor": "Longs trajets réguliers sur autoroute, familles qui ont besoin de 7 places ou conducteurs pressés : 12,8 s de 0 à 100 km/h."

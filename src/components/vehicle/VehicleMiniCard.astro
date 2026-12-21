@@ -12,6 +12,7 @@ import Confidence from "@/components/ui/Confidence.astro";
 import type { Vehicle } from "@/data/schemas";
 import { getBodyInfo, getMarketStatus, getVehicleName, getVehicleSeoFacts } from "@/lib/seo";
 import { formatPrice } from "@/lib/format";
+import { getModelLease } from "@/lib/leasing";
 import { url } from "@/lib/url";
 
 interface Props {
@@ -26,6 +27,7 @@ const body = getBodyInfo(v);
 const status = getMarketStatus(v);
 const statusLabel = status === "discontinued" ? "Plus vendu" : status === "upcoming" ? "À venir" : status === "preorder" ? "Précommande" : null;
 const name = getVehicleName(v);
+const lease = getModelLease(v);
 ---
 
 <Tile size="1x1" href={url(`/vehicules/${v.slug}/`)} class="reveal mini-card">
@@ -35,7 +37,7 @@ const name = getVehicleName(v);
       <span class="label-eyebrow !text-[var(--color-text-faint)] truncate">{body.noun}</span>
     </div>
     <span class="mini-card-tag">
-      {statusLabel ? <Tag tone="outline" mono>{statusLabel}</Tag> : v.leasingSocialEligible && <Tag tone="accent" mono>Leasing social</Tag>}
+      {statusLabel ? <Tag tone="outline" mono>{statusLabel}</Tag> : lease && <Tag tone={lease.state === "open" ? "accent" : "neutral"} mono>{lease.state === "open" ? "Leasing social" : "Leasing épuisé"}</Tag>}
     </span>
   </div>
   <Heading class="font-display text-base md:text-xl font-semibold tracking-[-0.015em] leading-tight">{name}</Heading>

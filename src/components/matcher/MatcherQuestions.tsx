@@ -239,7 +239,7 @@ export default function MatcherQuestions({ step, answers: a, setAnswers }: { ste
             </div>
             {a.budgetType === "lease" && (
               <p className="mq-note" aria-live="polite">
-                {social ? "Vous remplissez les deux conditions du leasing social : les modèles concernés sont proposés à leur loyer social." : "Le leasing social demande les deux conditions."}
+                {social ? "Vous remplissez les deux conditions du leasing social : les modèles encore proposés apparaissent à leur loyer social." : "Le leasing social demande les deux conditions."}
               </p>
             )}
           </div>

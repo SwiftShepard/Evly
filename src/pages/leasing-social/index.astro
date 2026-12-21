@@ -2,55 +2,76 @@
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import BentoGrid from "@/components/ui/BentoGrid.astro";
 import Tile from "@/components/ui/Tile.astro";
-import Tag from "@/components/ui/Tag.astro";
 import BrandLogo from "@/components/ui/BrandLogo.astro";
 import VehicleImage from "@/components/ui/VehicleImage.astro";
 import { getAllVehicles } from "@/lib/vehicles";
-import { formatPrice } from "@/lib/format";
+import { formatDate, formatPrice } from "@/lib/format";
+import { getMarketStatus, listOpenLeases } from "@/lib/seo";
+import { getConfigLease, getModelLease, getOpenLeases } from "@/lib/leasing";
+import { LEASING_SOCIAL_CHECKED } from "@/data/leasingSocial";
+import VehicleMiniCard from "@/components/vehicle/VehicleMiniCard.astro";
+import FaqList from "@/components/seo/FaqList.astro";
 import { url } from "@/lib/url";
-import {
-  getLeasingStatus,
-  LEASING_LABELS,
-  LEASING_PRICE_CAP_EUR,
-  type LeasingStatus,
-} from "@/lib/leasing";
 
-const vehicles = getAllVehicles();
+// La liste officielle, sans les générations remplacées : d'abord ce qui reste proposé, puis ce qui est épuisé
+const listed = getAllVehicles().filter((v) => v.leasingSocialEligible && getMarketStatus(v) !== "discontinued");
+const open = getOpenLeases(listed);
+const priceMin = (v: (typeof listed)[number]) => Math.min(...v.trims.map((t) => t.price_EUR ?? Infinity));
+const soldOut = listed
+  .filter((v) => getModelLease(v)?.state === "sold-out")
+  .sort((a, b) => priceMin(a) - priceMin(b));
+const soldOutGroups = [
+  {
+    title: "Temporairement épuisés",
+    note: "Le constructeur annonce une pause, pas une fin : à surveiller si le modèle vous plaît.",
+    vehicles: soldOut.filter((v) => getModelLease(v)!.temporary),
+  },
+  {
+    title: "Épuisés pour 2026",
+    note: "Volumes du constructeur atteints. À l'achat, la prime CEE reste possible selon vos revenus.",
+    vehicles: soldOut.filter((v) => !getModelLease(v)!.temporary),
+  },
+].filter((g) => g.vehicles.length > 0);
+const checked = formatDate(LEASING_SOCIAL_CHECKED);
+const rentFrom = open[0]?.rent;
+/** La version au loyer affiché : « You · 30 kWh » */
+const leaseVersion = (v: (typeof listed)[number], rent: number) =>
+  v.configurations.find((c) => getConfigLease(v, c)?.rent === rent)?.label ?? v.variant;
 
-// Group vehicles by leasing status
-const grouped: Record<LeasingStatus, typeof vehicles> = {
-  "official": [],
-  "ademe-compatible": [],
-  "potential": [],
-  "not-eligible": [],
-};
-for (const v of vehicles) {
-  grouped[getLeasingStatus(v)].push(v);
-}
-
-// Sort each group by cheapest price
-for (const k of Object.keys(grouped) as LeasingStatus[]) {
-  grouped[k].sort(
-    (a, b) =>
-      Math.min(...a.trims.map((t) => t.price_EUR)) -
-      Math.min(...b.trims.map((t) => t.price_EUR)),
-  );
-}
-
-const counts = {
-  official: grouped["official"].length,
-  ademe: grouped["ademe-compatible"].length,
-  potential: grouped["potential"].length,
-};
-
-// Group vehicles by brand under official
-const officialByBrand = grouped["official"].reduce((acc, v) => {
-  if (!acc[v.brand]) acc[v.brand] = [];
-  acc[v.brand].push(v);
-  return acc;
-}, {} as Record<string, typeof vehicles>);
-
-const sortedOfficialBrands = Object.keys(officialByBrand).sort();
+const faq = [
+  {
+    question: "Quelles voitures sont encore disponibles en leasing social ?",
+    answer: `Au ${checked}, ${open.length} modèles sur les ${listed.length} de la liste officielle restent proposés : ${listOpenLeases(listed)}. Les autres constructeurs ont atteint les volumes qu'ils s'étaient fixés. Disponibilité et loyer sont à confirmer en concession.`,
+  },
+  {
+    question: "Quand se termine le leasing social 2026 ?",
+    answer: "Aucune date de fin n'est annoncée : le dispositif, ouvert le 16 juillet 2026, s'arrête quand son enveloppe est consommée, soit environ 50 000 voitures. Environ 39 000 dossiers étaient enregistrés à la mi-novembre. Aucune édition 2027 n'est confirmée à ce jour.",
+  },
+  {
+    question: "Qu'est-ce que le leasing social (ou leasing électrique de l'État) ?",
+    answer: "Le leasing social est un dispositif de l'État qui permet aux ménages modestes de louer une voiture électrique neuve (LLD ou LOA) pour 200 € par mois au plus, sans apport, pendant trois ans minimum.",
+  },
+  {
+    question: "Quel est le plafond de revenu fiscal de référence pour le leasing social 2026 ?",
+    answer: "Le revenu fiscal de référence par part du foyer ne doit pas dépasser 16 880 €. L'avis à présenter dépend de l'année du premier loyer : avis 2025 (revenus 2024) pour un premier loyer en 2026, avis 2026 (revenus 2025) pour un premier loyer en 2027.",
+  },
+  {
+    question: "Quelles sont les conditions de trajet pour le leasing social ?",
+    answer: "Il faut habiter à plus de 10 km de son lieu de travail (aller simple) et s'y rendre avec sa voiture personnelle, ou rouler plus de 8 000 km par an avec elle dans le cadre de son métier.",
+  },
+  {
+    question: "Quelles voitures sont éligibles au leasing social en 2026 ?",
+    answer: `La liste officielle du ministère compte ${listed.length} modèles : une voiture neuve de 47 000 € au plus, de moins de 1 800 kg, avec un score environnemental ADEME d'au moins 60 sur 100. Y figurer ne suffit pas : le constructeur doit encore avoir des volumes réservés au dispositif.`,
+  },
+  {
+    question: "Le premier loyer majoré est-il à la charge du locataire ?",
+    answer: "Non, aucun apport n'est demandé. L'aide de l'État couvre le premier loyer majoré, dans la limite de 6 500 à 9 500 € selon l'origine de la voiture, de sa batterie et de son moteur.",
+  },
+  {
+    question: "L'assurance et l'entretien sont-ils inclus dans le loyer ?",
+    answer: "En général non : le loyer couvre la location et la garantie constructeur. L'assurance (tous risques conseillée), l'entretien, les pneus et la recharge s'ajoutent au budget du mois.",
+  },
+];
 
 const jsonLd = [
   {
@@ -74,63 +95,14 @@ const jsonLd = [
   {
     "@context": "https://schema.org",
     "@type": "FAQPage",
-    "mainEntity": [
-      {
-        "@type": "Question",
-        "name": "Qu'est-ce que le leasing social (ou leasing électrique de l'État) ?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Le leasing social est un dispositif gouvernemental français permettant aux ménages les plus modestes d'accéder à une voiture électrique en location longue durée (LLD) ou location avec option d'achat (LOA) pour un loyer très bas, compris entre 94 € et 200 € par mois, sans apport initial, grâce aux subventions publiques."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Quel est le plafond de Revenu Fiscal de Référence (RFR) pour le leasing social 2026 ?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Pour être éligible au leasing social 2026, le Revenu Fiscal de Référence (RFR) par part de votre foyer fiscal doit être inférieur ou égal à 16 880 € (sur l'avis d'imposition 2025/2026 portant sur les revenus de 2024/2025)."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Quelles sont les conditions de distance domicile-travail pour être éligible au leasing social ?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Vous devez résider à plus de 10 km de votre lieu de travail (distance aller simple) ou justifier d'un kilométrage annuel professionnel supérieur à 8 000 km avec votre véhicule personnel. Certaines professions d'assistance sont dispensées de cette condition de trajet."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Quelles voitures électriques sont éligibles au leasing social en 2026 ?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Sont éligibles les véhicules électriques ayant un score environnemental ADEME égal ou supérieur à 60/100 (principalement les véhicules assemblés en Europe avec des batteries bas carbone) et dont le prix d'achat neuf ne dépasse pas 47 000 €. Des exemples incluent la Renault 5 E-Tech, Peugeot e-208, Citroën ë-C3, Opel Corsa Electric, Jeep Avenger, la Hyundai Kona, ou la Fiat Grande Panda."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Le premier loyer majoré ou apport est-il à la charge du locataire dans le cadre du leasing social ?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Non, aucun apport n'est requis de la part du bénéficiaire. L'État prend en charge 100 % du premier loyer majoré (apport) sous forme d'une aide directe, permettant un accès sans apport personnel."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "L'assurance tous risques et l'entretien sont-ils inclus dans le loyer du leasing social ?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "En général, le loyer de base comprend uniquement la location du véhicule et la garantie constructeur. L'assurance tous risques (hautement recommandée) ainsi que les coûts d'entretien, de pneumatiques et de recharge électrique restent à ajouter à votre budget mensuel."
-        }
-      }
-    ]
+    "mainEntity": faq.map((f) => ({ "@type": "Question", "name": f.question, "acceptedAnswer": { "@type": "Answer", "text": f.answer } })),
   }
 ];
 ---
 
 <BaseLayout
-  title="Leasing social 2026 : la liste des voitures éligibles"
-  description="Leasing social 2026 : toutes les voitures électriques éligibles dès 94 €/mois, les conditions de revenus, un test d'éligibilité en 2 minutes et les pièges à éviter."
+  title="Leasing social 2026 : voitures éligibles et disponibles"
+  description={`Leasing social 2026 : ${open.length} modèles encore disponibles${rentFrom != null ? `, dès ${rentFrom} €/mois` : ""}, ceux qui sont épuisés, les conditions de revenus et les pièges. Relevé du ${checked}.`}
   ogImage="/og/pages/leasing-social.jpg"
   jsonLd={jsonLd}
 >
@@ -146,13 +118,13 @@ const jsonLd = [
                 Leasing Social <span class="text-[var(--color-accent)]">2026</span>
               </h1>
               <p class="mt-2 text-lg md:text-xl font-medium text-[var(--color-text-muted)] leading-tight fade-rise fade-rise-delay-2">
-                Dès 94 €/mois : La liste réelle (et les pièges à éviter).
+                {open.length} modèles encore proposés sur {listed.length}, et les pièges à éviter.
               </p>
               <div class="mt-6 flex items-center gap-2 fade-rise fade-rise-delay-3">
                 <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[var(--color-bg-subtle)] text-[var(--color-accent)] font-mono border border-[var(--color-border)]">
-                  {counts.official} modèles
+                  Relevé du {checked}
                 </span>
-                <span class="text-xs text-[var(--color-text-faint)] font-mono">officiels et confirmés</span>
+                <span class="text-xs text-[var(--color-text-faint)] font-mono">offres des constructeurs</span>
               </div>
             </div>
 
@@ -161,7 +133,7 @@ const jsonLd = [
               <div class="p-4 border border-[var(--color-border)] rounded-xl bg-[var(--color-bg-subtle)] flex flex-col justify-between gap-1">
                 <span class="font-mono text-[9px] uppercase tracking-wider text-[var(--color-text-faint)]">Mensualités</span>
                 <div>
-                  <span class="font-display text-lg md:text-xl font-bold text-[var(--color-text)]">Dès 94 €</span>
+                  <span class="font-display text-lg md:text-xl font-bold text-[var(--color-text)]">{rentFrom != null ? `Dès ${rentFrom} €` : "200 € au plus"}</span>
                   <span class="font-mono text-[10px] text-[var(--color-text-faint)]">/mois</span>
                 </div>
               </div>
@@ -191,62 +163,60 @@ const jsonLd = [
         </Tile>
 
 
-        {sortedOfficialBrands.map((brand) => (
-          <div class="col-span-full flex flex-col gap-3 mt-4 first:mt-0 reveal">
-            {/* Séparateur */}
-            <div class="flex items-center gap-4">
-              <div class="flex items-center gap-2.5 px-3.5 py-2 bg-[var(--color-bg-subtle)] border border-[var(--color-border)] rounded-xl">
-                <BrandLogo brand={brand} class="w-5 h-5" />
-                <h2 class="font-display font-semibold text-base text-[var(--color-text)]">{brand}</h2>
-              </div>
-              <div class="h-px flex-1 bg-[var(--color-border)]"></div>
-              <Tag tone="accent" mono>
-                {officialByBrand[brand].length} {officialByBrand[brand].length > 1 ? 'modèles' : 'modèle'}
-              </Tag>
-            </div>
+        {/* ───────── ENCORE PROPOSÉS ───────── */}
+        <div class="col-span-full flex flex-col gap-3 mt-4 reveal">
+          <div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+            <h2 class="font-display text-2xl md:text-3xl font-semibold tracking-[-0.015em] leading-[1.1]">Encore proposés</h2>
+            <span class="text-sm text-[var(--color-text-muted)]">Volumes limités : faites confirmer le loyer et la livraison en concession.</span>
+          </div>
+          <div class="grid grid-cols-1 lg:grid-cols-4 gap-4">
+            {open.map(({ vehicle: v, rent }) => (
+              <Tile size="2x1" variant="default" href={url(`/vehicules/${v.slug}/`)}>
+                <div class="flex items-center gap-2 text-[var(--color-text-muted)] mb-4">
+                  <BrandLogo brand={v.brand} class="w-4 h-4" />
+                  <span class="label-eyebrow">{v.brand}</span>
+                </div>
+                <div class="flex items-end gap-3 mb-6">
+                  <h3 class="font-display text-2xl md:text-3xl font-semibold tracking-[-0.015em] leading-[1.05]">
+                    {v.model}
+                    <span class="block text-[var(--color-text-muted)] text-base md:text-lg mt-1 font-medium">{leaseVersion(v, rent)}</span>
+                  </h3>
+                  <div class="flex-1 flex justify-center items-end">
+                    <VehicleImage slug={v.slug} alt={`${v.brand} ${v.model}`} class="w-28 h-14" />
+                  </div>
+                </div>
+                <div class="grid grid-cols-3 gap-4 mt-auto pt-5 border-t border-[var(--color-border)]">
+                  <div class="flex flex-col gap-1">
+                    <span class="font-mono text-[10px] uppercase tracking-[0.14em] text-[var(--color-text-faint)]">Loyer dès</span>
+                    <div class="flex items-baseline gap-1">
+                      <span data-numeric class="display-stat text-2xl md:text-3xl text-[var(--color-accent)]">{rent}</span>
+                      <span class="font-mono text-[11px] text-[var(--color-text-faint)]">€/mois</span>
+                    </div>
+                  </div>
+                  <div class="flex flex-col gap-1">
+                    <span class="font-mono text-[10px] uppercase tracking-[0.14em] text-[var(--color-text-faint)]">Prix dès</span>
+                    <span data-numeric class="display-stat text-2xl md:text-3xl">{formatPrice(priceMin(v))}</span>
+                  </div>
+                  <div class="flex flex-col gap-1">
+                    <span class="font-mono text-[10px] uppercase tracking-[0.14em] text-[var(--color-text-faint)]">Origine</span>
+                    <span class="text-sm text-[var(--color-text)] mt-2">{v.productionCountry}</span>
+                  </div>
+                </div>
+              </Tile>
+            ))}
+          </div>
+        </div>
 
-            {/* Grille interne */}
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-              {officialByBrand[brand].map((v) => {
-                const cheapest = v.trims.reduce((a, b) => (a.price_EUR < b.price_EUR ? a : b));
-                return (
-                  <Tile size="2x1" variant="default" href={url(`/vehicules/${v.slug}/`)}>
-                    <div class="flex items-center justify-between gap-3 mb-4">
-                      <div class="flex items-center gap-2 text-[var(--color-text-muted)]">
-                        <BrandLogo brand={v.brand} class="w-4 h-4" />
-                        <span class="label-eyebrow">{v.brand}</span>
-                      </div>
-                    </div>
-                    <div class="flex items-end gap-3 mb-6">
-                      <h3 class="font-display text-2xl md:text-3xl font-semibold tracking-[-0.015em] leading-[1.05]">
-                        {v.model}
-                        <span class="block text-[var(--color-text-muted)] text-base md:text-lg mt-1 font-medium">{v.variant}</span>
-                      </h3>
-                      <div class="flex-1 flex justify-center items-end">
-                        <VehicleImage slug={v.slug} alt={`${v.brand} ${v.model}`} class="w-28 h-14" />
-                      </div>
-                    </div>
-                    <div class="grid grid-cols-3 gap-4 mt-auto pt-5 border-t border-[var(--color-border)]">
-                      <div class="flex flex-col gap-1">
-                        <span class="font-mono text-[10px] uppercase tracking-[0.14em] text-[var(--color-text-faint)]">Loyer dès</span>
-                        <div class="flex items-baseline gap-1">
-                          <span data-numeric class="display-stat text-2xl md:text-3xl text-[var(--color-accent)]">{v.leasingSocial_EUR_per_month}</span>
-                          <span class="font-mono text-[11px] text-[var(--color-text-faint)]">€/mois*</span>
-                        </div>
-                      </div>
-                      <div class="flex flex-col gap-1">
-                        <span class="font-mono text-[10px] uppercase tracking-[0.14em] text-[var(--color-text-faint)]">Prix neuf</span>
-                        <span data-numeric class="display-stat text-2xl md:text-3xl">{formatPrice(cheapest.price_EUR)}</span>
-                      </div>
-                      <div class="flex flex-col gap-1">
-                        <span class="font-mono text-[10px] uppercase tracking-[0.14em] text-[var(--color-text-faint)]">Origine</span>
-                        <span class="text-sm text-[var(--color-text)] mt-2">{v.productionCountry}</span>
-                      </div>
-                    </div>
-                  </Tile>
-                );
-              })}
+        {/* ───────── ÉPUISÉS ───────── */}
+        {soldOutGroups.map((g) => (
+          <div class="col-span-full flex flex-col gap-3 mt-4 reveal">
+            <div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+              <h2 class="font-display text-2xl md:text-3xl font-semibold tracking-[-0.015em] leading-[1.1]">{g.title}</h2>
+              <span class="text-sm text-[var(--color-text-muted)]">{g.note}</span>
             </div>
+            <BentoGrid class="mini-grid">
+              {g.vehicles.map((v) => <VehicleMiniCard vehicle={v} />)}
+            </BentoGrid>
           </div>
         ))}
 
@@ -265,7 +235,7 @@ const jsonLd = [
             </li>
             <li class="flex gap-3 items-start">
               <span class="w-1.5 h-1.5 rounded-full bg-[var(--color-accent)] mt-2 shrink-0"></span>
-              <span><strong class="text-[var(--color-text)]">Mensualités réduites</strong> : De 94 € à 200 €/mois pendant 3 ans minimum.</span>
+              <span><strong class="text-[var(--color-text)]">Mensualités réduites</strong> : 200 €/mois au plus, pendant 3 ans minimum.</span>
             </li>
             <li class="flex gap-3 items-start">
               <span class="w-1.5 h-1.5 rounded-full bg-[var(--color-accent)] mt-2 shrink-0"></span>
@@ -277,7 +247,7 @@ const jsonLd = [
         {/* ───────── ÉLIGIBILITÉ MÉNAGE ───────── */}
         <Tile size="2x2" variant="default">
           <h2 class="font-display text-2xl md:text-3xl font-semibold tracking-[-0.015em] leading-[1.1] mb-4">
-            Êtes-vous éligible ? (Test express)
+            Êtes-vous éligible ?
           </h2>
           <p class="text-sm text-[var(--color-text-muted)] mb-6">
             Le dispositif cible les conducteurs modestes avec un usage régulier de leur voiture :
@@ -285,19 +255,15 @@ const jsonLd = [
           <ul class="flex flex-col gap-4 text-sm">
             <li class="flex gap-3 items-start">
               <span class="w-1.5 h-1.5 rounded-full bg-[var(--color-accent)] mt-2 shrink-0"></span>
-              <span><strong class="text-[var(--color-text)]">Revenus</strong> : RFR par part ≤ 16 880 € (avis fiscal 2025/2026 sur les revenus 2024/2025).</span>
+              <span><strong class="text-[var(--color-text)]">Revenus</strong> : RFR par part ≤ 16 880 € (avis 2025 pour un premier loyer en 2026, avis 2026 pour un premier loyer en 2027).</span>
             </li>
             <li class="flex gap-3 items-start">
               <span class="w-1.5 h-1.5 rounded-full bg-[var(--color-accent)] mt-2 shrink-0"></span>
-              <span><strong class="text-[var(--color-text)]">Trajet</strong> : Domicile-travail ≥ 10 km aller, OU plus de 8 000 km pro par an.</span>
+              <span><strong class="text-[var(--color-text)]">Trajet</strong> : Plus de 10 km entre domicile et travail, avec votre voiture, OU plus de 8 000 km pro par an.</span>
             </li>
             <li class="flex gap-3 items-start">
               <span class="w-1.5 h-1.5 rounded-full bg-[var(--color-accent)] mt-2 shrink-0"></span>
-              <span><strong class="text-[var(--color-text)]">Professionnels</strong> : Santé, aide à domicile, artisans et livreurs sont éligibles sans critère de distance.</span>
-            </li>
-            <li class="flex gap-3 items-start">
-              <span class="w-1.5 h-1.5 rounded-full bg-[var(--color-accent)] mt-2 shrink-0"></span>
-              <span><strong class="text-[var(--color-text)]">Profil</strong> : Résidence fiscale en France, majeur, et ne pas avoir déjà bénéficié de l'aide en 2024.</span>
+              <span><strong class="text-[var(--color-text)]">Profil</strong> : Résidence fiscale en France, majeur, et ne pas avoir déjà bénéficié de l'aide en 2024 ou en 2025.</span>
             </li>
           </ul>
         </Tile>
@@ -380,67 +346,7 @@ const jsonLd = [
           <h2 class="font-display text-2xl md:text-3xl font-semibold tracking-[-0.015em] leading-[1.1] mb-6">
             FAQ Leasing Social 2026 : Tout comprendre pour en profiter
           </h2>
-          <div class="flex flex-col gap-4 mt-6">
-            <details class="group border-b border-[var(--color-border)] pb-4 last:border-0">
-              <summary class="flex justify-between items-center font-display text-base md:text-lg font-medium cursor-pointer list-none select-none text-[var(--color-text)] hover:text-[var(--color-accent)] transition-colors">
-                <span>Qu'est-ce que le leasing social (ou leasing électrique de l'État) ?</span>
-                <span class="font-mono text-sm transform group-open:rotate-180 transition-transform select-none shrink-0 ml-4">▼</span>
-              </summary>
-              <p class="mt-3 text-sm text-[var(--color-text-muted)] leading-relaxed max-w-4xl">
-                Le leasing social est un dispositif gouvernemental français permettant aux ménages les plus modestes d'accéder à une voiture électrique en location longue durée (LLD) ou location avec option d'achat (LOA) pour un loyer très bas, compris entre 94 € et 200 € par mois, sans apport initial, grâce aux subventions publiques.
-              </p>
-            </details>
-
-            <details class="group border-b border-[var(--color-border)] pb-4 last:border-0">
-              <summary class="flex justify-between items-center font-display text-base md:text-lg font-medium cursor-pointer list-none select-none text-[var(--color-text)] hover:text-[var(--color-accent)] transition-colors">
-                <span>Quel est le plafond de Revenu Fiscal de Référence (RFR) pour 2026 ?</span>
-                <span class="font-mono text-sm transform group-open:rotate-180 transition-transform select-none shrink-0 ml-4">▼</span>
-              </summary>
-              <p class="mt-3 text-sm text-[var(--color-text-muted)] leading-relaxed max-w-4xl">
-                Pour être éligible au leasing social 2026, le Revenu Fiscal de Référence (RFR) par part de votre foyer fiscal doit être inférieur ou égal à 16 880 € (sur l'avis d'imposition 2025/2026 portant sur les revenus de 2024/2025).
-              </p>
-            </details>
-
-            <details class="group border-b border-[var(--color-border)] pb-4 last:border-0">
-              <summary class="flex justify-between items-center font-display text-base md:text-lg font-medium cursor-pointer list-none select-none text-[var(--color-text)] hover:text-[var(--color-accent)] transition-colors">
-                <span>Quelles sont les conditions de distance domicile-travail pour être éligible ?</span>
-                <span class="font-mono text-sm transform group-open:rotate-180 transition-transform select-none shrink-0 ml-4">▼</span>
-              </summary>
-              <p class="mt-3 text-sm text-[var(--color-text-muted)] leading-relaxed max-w-4xl">
-                Vous devez résider à plus de 10 km de votre lieu de travail (distance aller simple) ou justifier d'un kilométrage annuel professionnel supérieur à 8 000 km avec votre véhicule personnel. Notez que certaines professions d'assistance (santé, aide à domicile, etc.) sont dispensées de cette condition de trajet.
-              </p>
-            </details>
-
-            <details class="group border-b border-[var(--color-border)] pb-4 last:border-0">
-              <summary class="flex justify-between items-center font-display text-base md:text-lg font-medium cursor-pointer list-none select-none text-[var(--color-text)] hover:text-[var(--color-accent)] transition-colors">
-                <span>Quelles voitures électriques sont éligibles au leasing social en 2026 ?</span>
-                <span class="font-mono text-sm transform group-open:rotate-180 transition-transform select-none shrink-0 ml-4">▼</span>
-              </summary>
-              <p class="mt-3 text-sm text-[var(--color-text-muted)] leading-relaxed max-w-4xl">
-                Sont éligibles les véhicules électriques ayant un score environnemental ADEME égal ou supérieur à 60/100 (principalement les véhicules assemblés en Europe avec des batteries bas carbone) et dont le prix d'achat neuf ne dépasse pas 47 000 €. Des exemples incluent la Renault 5 E-Tech, Peugeot e-208, Citroën ë-C3, Opel Corsa Electric, Jeep Avenger, la Hyundai Kona, ou la Fiat Grande Panda.
-              </p>
-            </details>
-
-            <details class="group border-b border-[var(--color-border)] pb-4 last:border-0">
-              <summary class="flex justify-between items-center font-display text-base md:text-lg font-medium cursor-pointer list-none select-none text-[var(--color-text)] hover:text-[var(--color-accent)] transition-colors">
-                <span>Le premier loyer majoré ou apport est-il à la charge du locataire ?</span>
-                <span class="font-mono text-sm transform group-open:rotate-180 transition-transform select-none shrink-0 ml-4">▼</span>
-              </summary>
-              <p class="mt-3 text-sm text-[var(--color-text-muted)] leading-relaxed max-w-4xl">
-                Non, aucun apport n'est requis de la part du bénéficiaire. L'État prend en charge 100 % du premier loyer majoré (apport) sous forme d'une aide directe, permettant un accès sans débourser d'argent initial.
-              </p>
-            </details>
-
-            <details class="group border-b border-[var(--color-border)] pb-4 last:border-0">
-              <summary class="flex justify-between items-center font-display text-base md:text-lg font-medium cursor-pointer list-none select-none text-[var(--color-text)] hover:text-[var(--color-accent)] transition-colors">
-                <span>L'assurance tous risques et l'entretien sont-ils inclus dans le loyer ?</span>
-                <span class="font-mono text-sm transform group-open:rotate-180 transition-transform select-none shrink-0 ml-4">▼</span>
-              </summary>
-              <p class="mt-3 text-sm text-[var(--color-text-muted)] leading-relaxed max-w-4xl">
-                En général, le loyer de base comprend uniquement la location du véhicule et la garantie constructeur. L'assurance tous risques (hautement recommandée) ainsi que les coûts d'entretien, de pneumatiques et de recharge électrique restent à ajouter à votre budget mensuel.
-              </p>
-            </details>
-          </div>
+          <FaqList entries={faq} />
         </Tile>
 
         {/* ───────── ADVOCACY CTA ───────── */}
@@ -453,12 +359,12 @@ const jsonLd = [
           </p>
           <div class="mt-8 pt-6 border-t border-[var(--color-border)] flex flex-col md:flex-row gap-4">
             <a
-              href="https://mon-leasing-electrique.gouv.fr"
+              href="https://www.service-public.gouv.fr/particuliers/vosdroits/F39280"
               target="_blank"
               rel="noopener"
               class="inline-flex items-center justify-center gap-2 px-5 py-3 border border-[var(--color-text)] text-sm font-mono tracking-tight hover:bg-[var(--color-text)] hover:text-[var(--color-bg)] transition-colors"
             >
-              Vérifier mon éligibilité officielle ↗
+              Conditions et simulateur officiels ↗
             </a>
             <a
               href={url("/vehicules/")}

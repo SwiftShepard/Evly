@@ -5,6 +5,7 @@ import ConfigSelector from "./ConfigSelector";
 import { url } from "@/lib/url";
 import { ceeForProfile } from "@/lib/cee";
 import { readUserProfile } from "@/lib/userProfile";
+import { getConfigLease } from "@/lib/leasing";
 import { X, Plus } from "lucide-react";
 
 interface Props {
@@ -163,11 +164,13 @@ const SECTIONS: SectionDef[] = [
       },
       {
         label: "Leasing social",
-        getValue: (c) =>
-          c.config.leasingSocialEligible && (c.vehicle.leasingSocial_EUR_per_month != null || c.config.monthlyLease_EUR != null)
-            ? `${fmtN(c.vehicle.leasingSocial_EUR_per_month ?? c.config.monthlyLease_EUR)} €/mois`
-            : null,
-        numeric: (c) => c.vehicle.leasingSocial_EUR_per_month ?? c.config.monthlyLease_EUR ?? null,
+        getValue: (c) => {
+          const lease = getConfigLease(c.vehicle, c.config);
+          if (!lease) return null;
+          if (lease.state === "sold-out") return "Épuisé";
+          return lease.rent != null ? `${fmtN(lease.rent)} €/mois` : "Loyer à demander";
+        },
+        numeric: (c) => getConfigLease(c.vehicle, c.config)?.rent ?? null,
         bestIsMax: false,
       },
     ],

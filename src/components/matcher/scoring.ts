@@ -1,5 +1,6 @@
 import type { Vehicle, VehicleConfiguration } from "@/data/schemas";
 import { calculateCeeAid, grosRouleurOpen, isEU, type HouseholdCategory } from "@/lib/cee";
+import { getConfigLease } from "@/lib/leasing";
 
 /**
  * Matcher : réponses du visiteur, classement des modèles et lecture de l'URL.
@@ -258,9 +259,13 @@ export function scoreVehicle(vehicle: Vehicle, a: MatcherAnswers): MatchResult |
     const catalog = config.price_EUR!;
     const { amount: cee } = calculateCeeAid({ vehicle, price: catalog, profileType: "particular", category: ceeCategory });
     const net = catalog - cee;
-    const social = userSocial && (config.leasingSocialEligible || vehicle.leasingSocialEligible) && vehicle.leasingSocial_EUR_per_month != null;
-    const monthlyKind = social ? "social" : config.monthlyLease_EUR ? "official" : "estimate";
-    const monthly = social ? vehicle.leasingSocial_EUR_per_month! : config.monthlyLease_EUR || Math.round(net * 0.009);
+    /* Le loyer d'une version éligible est un loyer social : seulement pour qui y a droit, et tant qu'elle est proposée */
+    const lease = getConfigLease(vehicle, config);
+    const socialRent = userSocial ? (lease?.rent ?? null) : null;
+    const social = socialRent != null;
+    const makerRent = lease ? null : config.monthlyLease_EUR;
+    const monthlyKind = social ? "social" : makerRent ? "official" : "estimate";
+    const monthly = socialRent ?? (makerRent || Math.round(net * 0.009));
 
     const cost = a.budgetType === "buy" ? net : monthly;
     if (cost > a.budgetMax * 1.08) continue;
@@ -363,7 +368,8 @@ export function scoreVehicle(vehicle: Vehicle, a: MatcherAnswers): MatchResult |
       price: { catalog, net, cee, monthly, monthlyKind },
       range: { winter, real, wltp, days },
     };
-    const cheaper = best && (a.budgetType === "buy" ? net < best.price.net : monthly < best.price.monthly);
+    /* À loyer égal, le loyer social (confirmé) passe devant une estimation */
+    const cheaper = best && (a.budgetType === "buy" ? net < best.price.net : monthly < best.price.monthly || (monthly === best.price.monthly && social));
     if (!best || score > best.score || (score === best.score && cheaper)) best = result;
   }
 

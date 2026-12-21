@@ -6,6 +6,7 @@
 import type { Vehicle, VehicleConfiguration } from "@/data/schemas";
 import { ceeForProfile } from "@/lib/cee";
 import { readUserProfile } from "@/lib/userProfile";
+import { getConfigLease } from "@/lib/leasing";
 
 export interface ConfiguredCard {
   vehicle: Vehicle;
@@ -117,14 +118,14 @@ export function generateInsights(cards: ConfiguredCard[]): ComparisonInsight[] {
   }
 
   // --- Leasing social ---
-  const leasingCards = cards.filter((c) => c.config.leasingSocialEligible);
+  const leasingCards = cards.filter((c) => getConfigLease(c.vehicle, c.config)?.state === "open");
   if (leasingCards.length > 0 && leasingCards.length < cards.length) {
     const names = leasingCards.map(shortName).join(" & ");
     insights.push({
       type: "leasing",
       label: "Leasing Social",
       winnerName: names,
-      valueText: "Éligible",
+      valueText: "Encore proposé",
       comparisonText: `sur ${leasingCards.length} modèle(s)`
     });
   }

@@ -16,6 +16,8 @@ import SohSlider from "@/components/vehicle/SohSlider.tsx";
 import TemperatureSlider from "@/components/vehicle/TemperatureSlider.tsx";
 import CeeSimulator from "@/components/vehicle/CeeSimulator.tsx";
 import { getAllVehicles, getVehicleBySlug } from "@/lib/vehicles";
+import { getConfigLease, getModelLease } from "@/lib/leasing";
+import { LEASING_SOCIAL_CHECKED } from "@/data/leasingSocial";
 import { vehicleUpdatedOn } from "@/lib/dataHistory";
 import { utilityNumbers } from "@/lib/utilityNumbers";
 import { getSource, getSources, type TrustLevel } from "@/data/sources";
@@ -54,6 +56,7 @@ import {
   getVehicleTitle,
   inCountry,
   isMasculine,
+  listOpenLeases,
   withArticle,
   withDe,
 } from "@/lib/seo";
@@ -196,6 +199,8 @@ const getWheelRangePenalty = (currentConfig: any, allConfigs: any[]) => {
 // ═══ SEO : noms, textes et données structurées (cf. src/lib/seo.ts) ═══
 const allVehicles = getAllVehicles();
 const seoFacts = getVehicleSeoFacts(vehicle);
+const modelLease = getModelLease(vehicle);
+const leaseChecked = formatDate(LEASING_SOCIAL_CHECKED);
 const vehicleName = getVehicleName(vehicle);
 const marketStatus = getMarketStatus(vehicle);
 const pageTitle = getVehicleTitle(vehicle);
@@ -354,11 +359,14 @@ const faqEntries: { question: string; answer: string }[] = [
           ? `Le prix affiché part de ${formatPrice(seoFacts.priceMin)}${seoFacts.priceMax && seoFacts.priceMax > seoFacts.priceMin ? ` et monte à ${formatPrice(seoFacts.priceMax)}` : ""}, hors options. ${LaVehicle} n'ouvre pas droit au coup de pouce CEE (score environnemental, prix ou masse hors plafond) : le prix catalogue est le prix réel.`
           : `Le tarif de ce modèle n'est pas encore communiqué par le constructeur en France.`,
   },
-  ...(seoFacts.leasingMin != null
+  ...(modelLease
     ? [
         {
           question: `${LaVehicle} est-${pronoun} éligible au leasing social ?`,
-          answer: `Oui, ${laVehicle} figure parmi les modèles du leasing social, à partir de ${seoFacts.leasingMin} € par mois au barème ${new Date().getFullYear()}, pour les ménages sous conditions de revenus. Les places sont limitées et le premier loyer est pris en charge.`,
+          answer:
+            modelLease.state === "open"
+              ? `Oui, ${laVehicle} figure sur la liste officielle 2026 et reste ${isMasculine(vehicle) ? "proposé" : "proposée"}${modelLease.rent != null ? ` dès ${modelLease.rent} € par mois` : ""}, sans apport, sous conditions de revenus et de trajet (relevé du ${leaseChecked}). Les volumes sont limités : disponibilité à confirmer en concession.`
+              : `${LaVehicle} figure sur la liste officielle 2026, mais ${vehicle.brand} n'en propose plus : ses volumes sont ${modelLease.temporary ? "temporairement " : ""}épuisés (relevé du ${leaseChecked}). Restent proposées : ${listOpenLeases(getAllVehicles())}.`,
         },
       ]
     : []),
@@ -545,6 +553,7 @@ const configViews = configurations.map((config) => {
 
   return {
     config,
+    lease: getConfigLease(vehicle, config),
     nyland90,
     wheelPenalty,
     batteryCapacity,
@@ -668,7 +677,7 @@ const configSubtitle = (label: string) => {
                     <span class="label-eyebrow">{vehicle.segment}</span>
                     <span class="label-eyebrow">{vehicle.bodyType}</span>
                     <span class="label-eyebrow">{cv.config.drivetrain ?? vehicle.drivetrain} · {vehicle.architecture_V} V</span>
-                    {cv.config.leasingSocialEligible && <Tag tone="accent" mono>Leasing social</Tag>}
+                    {cv.lease && <Tag tone={cv.lease.state === "open" ? "accent" : "neutral"} mono>{cv.lease.state === "open" ? "Leasing social" : "Leasing social épuisé"}</Tag>}
                   </div>
 
                   {/*
@@ -793,14 +802,14 @@ const configSubtitle = (label: string) => {
                       <dd data-numeric class="display-stat text-2xl">{cv.config.power_hp ?? vehicle.power_hp}<span class="font-mono text-sm text-[var(--color-text-faint)] ml-1">ch</span></dd>
                       <dd class="stat-hint-detail" id={`hint-puissance-${cv.config.id}`}><span>{cv.config.power_kW ?? vehicle.power_kW} kW, {formatNm(cv.config.torque_Nm ?? vehicle.torque_Nm)}. 0 → 100 km/h en {formatSeconds(cv.config.acceleration_0_100_s ?? vehicle.acceleration_0_100_s)}.</span></dd>
                     </div>
-                    {cv.config.leasingSocialEligible && cv.config.monthlyLease_EUR && (
+                    {cv.lease?.rent != null && (
                       <div class="flex flex-col gap-0.5 xl:hidden stat-hint" tabindex="0" aria-describedby={`hint-leasing-${cv.config.id}`}>
                         <dt class="label-eyebrow inline-flex items-center gap-1.5">Leasing social<svg class="stat-hint-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path stroke-linecap="round" d="M12 11v5M12 8h.01" /></svg></dt>
-                        <dd data-numeric class="display-stat text-2xl text-[var(--color-accent)]">{cv.config.monthlyLease_EUR}<span class="font-mono text-sm text-[var(--color-text-faint)] ml-1">€/mois</span></dd>
-                        <dd class="stat-hint-detail" id={`hint-leasing-${cv.config.id}`}><span>Barème 2026, sous conditions de revenus. 1<sup>er</sup> loyer pris en charge.</span></dd>
+                        <dd data-numeric class="display-stat text-2xl text-[var(--color-accent)]">{cv.lease.rent}<span class="font-mono text-sm text-[var(--color-text-faint)] ml-1">€/mois</span></dd>
+                        <dd class="stat-hint-detail" id={`hint-leasing-${cv.config.id}`}><span>Loyer relevé le {leaseChecked}, sous conditions de revenus. 1<sup>er</sup> loyer pris en charge.</span></dd>
                       </div>
                     )}
-                    <div tabindex="0" aria-describedby={`hint-garantie-${cv.config.id}`} class:list={["stat-hint flex-col gap-0.5", cv.config.leasingSocialEligible && cv.config.monthlyLease_EUR ? "hidden xl:flex" : "flex"]}>
+                    <div tabindex="0" aria-describedby={`hint-garantie-${cv.config.id}`} class:list={["stat-hint flex-col gap-0.5", cv.lease?.rent != null ? "hidden xl:flex" : "flex"]}>
                       <dt class="label-eyebrow inline-flex items-center gap-1.5">Garantie batterie<svg class="stat-hint-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path stroke-linecap="round" d="M12 11v5M12 8h.01" /></svg></dt>
                       <dd data-numeric class="display-stat text-2xl">{vehicle.warranty.battery_years}<span class="font-mono text-sm text-[var(--color-text-faint)] ml-1">ans</span></dd>
                       <dd class="stat-hint-detail" id={`hint-garantie-${cv.config.id}`}><span>{vehicle.warranty.battery_years} ans ou {formatNumber(vehicle.warranty.battery_km)} km, avec au moins {vehicle.warranty.battery_soh_minimum_percent} % de capacité garantie.</span></dd>
@@ -1184,10 +1193,10 @@ const configSubtitle = (label: string) => {
 
         <BentoGrid>
           {configViews.map((cv, index) => {
-            const hasLeasing = cv.config.leasingSocialEligible && cv.config.monthlyLease_EUR;
+            const lease = cv.lease;
             return (
               <div data-config-id={cv.config.id} style={{ display: index === 0 ? "contents" : "none" }} class="config-wrapper">
-                <Tile size={hasLeasing ? "3x1" : "full"} variant="accent" label="Prime CEE*" class="reveal">
+                <Tile size={lease ? "3x1" : "full"} variant="accent" label="Prime CEE*" class="reveal">
                   {vehicle.availableAids.length > 0 ? (
                     <div class="grid grid-cols-1 md:grid-cols-12 gap-6 mt-auto">
                       <ul class="md:col-span-7 flex flex-col gap-2">
@@ -1238,17 +1247,29 @@ const configSubtitle = (label: string) => {
                   </p>
                 </Tile>
 
-                {hasLeasing && (
-                  <Tile size="side" variant="accent" label="Leasing social" class="reveal">
+                {lease && (
+                  <Tile size="side" variant={lease.state === "open" ? "accent" : "default"} label="Leasing social" class="reveal">
                     <div class="flex flex-col gap-3 mt-auto">
-                      <div class="flex items-baseline gap-2">
-                        <span data-numeric class="display-stat text-4xl md:text-5xl text-[var(--color-accent)]">{cv.config.monthlyLease_EUR}</span>
-                        <span class="font-mono text-sm text-[var(--color-text-muted)]">€/mois</span>
-                      </div>
+                      {lease.state === "sold-out" ? (
+                        <span class="display-stat text-3xl md:text-4xl text-[var(--color-text-muted)]">Épuisé</span>
+                      ) : lease.rent != null ? (
+                        <div class="flex items-baseline gap-2">
+                          <span data-numeric class="display-stat text-4xl md:text-5xl text-[var(--color-accent)]">{lease.rent}</span>
+                          <span class="font-mono text-sm text-[var(--color-text-muted)]">€/mois</span>
+                        </div>
+                      ) : (
+                        <span class="display-stat text-2xl md:text-3xl">Loyer à demander</span>
+                      )}
                       <p class="text-xs text-[var(--color-text-muted)] leading-relaxed max-w-sm">
-                        <span class="font-semibold text-[var(--color-text)]">Loyer plafonné</span> (barème 2026), sous conditions de revenus. 1<sup>er</sup> loyer pris en charge.
+                        {lease.state === "sold-out" ? (
+                          <>{lease.temporary ? `${vehicle.brand} annonce un épuisement temporaire` : `${vehicle.brand} n'en propose plus`} (relevé du {leaseChecked}).{lease.formerRent != null && ` L'offre était à ${lease.formerRent} €/mois.`}</>
+                        ) : lease.rent != null ? (
+                          <><span class="font-semibold text-[var(--color-text)]">Volumes limités</span>, sous conditions de revenus (relevé du {leaseChecked}). 1<sup>er</sup> loyer pris en charge.</>
+                        ) : (
+                          <>{vehicle.brand} ne publie plus le loyer de cette version{seoFacts.leasingMin != null && ` ; le modèle est affiché dès ${seoFacts.leasingMin} €/mois`} (relevé du {leaseChecked}).</>
+                        )}
                       </p>
-                      <a href={url("/leasing-social/")} class="font-mono text-[11px] text-[var(--color-accent)] hover:underline self-start min-h-[32px] inline-flex items-center">Vérifier mon éligibilité ↗</a>
+                      <a href={url("/leasing-social/")} class="font-mono text-[11px] text-[var(--color-accent)] hover:underline self-start min-h-[32px] inline-flex items-center">{lease.state === "open" ? "Vérifier mon éligibilité ↗" : "Voir les modèles encore proposés ↗"}</a>
                     </div>
                   </Tile>
                 )}
@@ -1519,6 +1540,7 @@ const configSubtitle = (label: string) => {
 
       {configurations.map((config, index) => {
         const wheelPenalty = getWheelRangePenalty(config, vehicle.configurations);
+        const lease = getConfigLease(vehicle, config);
         return (
           <div data-config-id={config.id} class="sidebar-config" style={index === 0 ? "" : "display:none"}>
             <div class="sidebar-block">
@@ -1536,10 +1558,10 @@ const configSubtitle = (label: string) => {
                   ⚠️ Impact jantes : -{wheelPenalty.pct}% d'autonomie
                 </span>
               )}
-              {config.leasingSocialEligible && config.monthlyLease_EUR && (
+              {lease && (
                 <div class="sidebar-leasing">
-                  <Tag tone="accent" mono>Leasing social</Tag>
-                  <span class="sidebar-leasing-price">{config.monthlyLease_EUR} €/mois</span>
+                  <Tag tone={lease.state === "open" ? "accent" : "neutral"} mono>{lease.state === "open" ? "Leasing social" : "Leasing social épuisé"}</Tag>
+                  {lease.rent != null && <span class="sidebar-leasing-price">{lease.rent} €/mois</span>}
                 </div>
               )}
             </div>

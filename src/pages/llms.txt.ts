@@ -6,6 +6,8 @@ import { CATEGORIES } from "@/data/categories";
 import { LEGAL_PAGES } from "@/data/legal";
 import { getVehicleSeoFacts, getMarketStatus } from "@/lib/seo";
 import { url } from "@/lib/url";
+import { formatDate } from "@/lib/format";
+import { LEASING_SOCIAL_CHECKED } from "@/data/leasingSocial";
 import { costText, duration, getTripResults, iceTripCost, stopsText, tripCostMedian, tripTitle } from "@/lib/roadTrips";
 import { EVI, getEvVsIce, pairLabel } from "@/lib/evVsIce";
 import { FUEL_PRICES } from "@/data/fuelPrices";
@@ -69,7 +71,7 @@ Pour citer un chiffre : indiquez la page Evly et son niveau de confiance (« mes
 - [Autonomie en hiver](${abs("/autonomie-hiver/")}): tout le catalogue classé par -5 °C (modèle de froid d'Evly appliqué à l'autonomie réelle, chimie et pompe à chaleur comprises), recalculable à toute température.
 - [Nouveautés des données](${abs("/nouveautes/")}): nouveaux modèles, autonomies mesurées, prix ([RSS](${abs("/nouveautes/rss.xml")})).
 - [Aides 2026](${abs("/aides/")}): barème de la prime CEE selon les revenus, leasing social, cas des sociétés.
-- [Leasing social](${abs("/leasing-social/")}): conditions et véhicules éligibles.
+- [Leasing social](${abs("/leasing-social/")}): conditions, modèles encore proposés et modèles épuisés (relevé du ${formatDate(LEASING_SOCIAL_CHECKED)}).
 - [Utilitaires électriques](${abs("/pro/vehicules/")}) et [voiture électrique d'entreprise](${abs("/pro/")}).
 - [Méthodologie](${abs("/methodologie/")}): sources, protocoles de test et limites.
 - [Glossaire](${abs("/glossaire/")}): vocabulaire de la voiture électrique.

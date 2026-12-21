@@ -186,7 +186,7 @@
       "chargingDC_kWh_30min": 28,
       "chargingCurve": [],
       "availability": "available",
-      "notes": "Version d'entrée de gamme éligible au leasing social"
+      "notes": "Version d'entrée de gamme"
     },
     {
       "id": "nissan-micra-acenta-40",
@@ -225,8 +225,8 @@
       "tyreType": "summer",
       "options": [],
       "price_EUR": 33500,
-      "monthlyLease_EUR": null,
-      "leasingSocialEligible": false,
+      "monthlyLease_EUR": 199,
+      "leasingSocialEligible": true,
       "wltp_km": 419,
       "wltp_consumption_kWh_100km": 15.2,
       "realRange": {
@@ -336,10 +336,10 @@
       "Volume de coffre dans la moyenne basse",
       "Pas encore de tarifs d'achat officiels pour la France"
     ],
-    "idealUserProfile": "Conducteurs urbains et périurbains cherchant une citadine moderne, technologique et éligible au leasing social.",
+    "idealUserProfile": "Conducteurs urbains et périurbains cherchant une citadine moderne et technologique.",
     "notIdealFor": "Conducteurs ayant besoin de beaucoup d'espace à l'arrière ou d'un coffre de type familial."
   },
-  "lastUpdated": "2026-12-02",
+  "lastUpdated": "2026-12-21",
   "sources": [
     "constructeur",
     "automobile-propre",

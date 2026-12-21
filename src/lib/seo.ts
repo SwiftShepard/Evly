@@ -2,6 +2,7 @@ import type { Vehicle } from "@/data/schemas";
 import { formatNumber, formatPrice } from "@/lib/format";
 import { CEE_PRICE_CAP_EUR, isVehicleEligibleCEE, primeFor } from "@/lib/cee";
 import { isMeasured } from "@/lib/confidence";
+import { getModelLease, getOpenLeases } from "@/lib/leasing";
 import { ICE_TWINS } from "@/data/iceTwins";
 
 /**
@@ -130,6 +131,12 @@ export function withArticle(v: Vehicle, capitalize = false): string {
   const art = startsWithVowel(name) ? "l'" : isMasculine(v) ? "le " : "la ";
   const s = `${art}${name}`;
   return capitalize ? s.charAt(0).toUpperCase() + s.slice(1) : s;
+}
+
+/** « la Citroën ë-C3 (94 €/mois), … et l'Opel Frontera Electric (166 €/mois) » : les modèles encore proposés en leasing social */
+export function listOpenLeases(vehicles: Vehicle[]): string {
+  const items = getOpenLeases(vehicles).map(({ vehicle, rent }) => `${withArticle(vehicle)} (${rent} €/mois)`);
+  return items.length <= 1 ? items.join("") : `${items.slice(0, -1).join(", ")} et ${items.at(-1)}`;
 }
 
 /** « de la Renault 5 E-Tech », « de l'Audi Q4 e-tron », « du Renault Kangoo E-Tech ». */
@@ -288,11 +295,6 @@ export function getVehicleSeoFacts(v: Vehicle): VehicleSeoFacts {
   ].filter((k): k is number => k != null);
   if (batteries.length === 0) batteries.push(v.usableCapacity_kWh);
 
-  const leases = v.configurations
-    .filter((c) => c.leasingSocialEligible && c.monthlyLease_EUR)
-    .map((c) => c.monthlyLease_EUR!);
-  if (v.leasingSocialEligible && v.leasingSocial_EUR_per_month) leases.push(v.leasingSocial_EUR_per_month);
-
   const aids = isVehicleEligibleCEE(v, priceMin) ? primeFor(v, "autres") : 0;
 
   return {
@@ -309,7 +311,7 @@ export function getVehicleSeoFacts(v: Vehicle): VehicleSeoFacts {
     dcPeak: Math.max(...dcPeaks),
     batteryMin: Math.min(...batteries),
     batteryMax: Math.max(...batteries),
-    leasingMin: leases.length ? Math.min(...leases) : null,
+    leasingMin: getModelLease(v)?.rent ?? null,
     aids,
     priceAfterAids: priceMin != null && aids > 0 ? Math.max(0, priceMin - aids) : null,
     priceAfterAidsMax: priceMin != null && aids > 0 ? Math.max(0, priceMin - primeFor(v, "precarite")) : null,

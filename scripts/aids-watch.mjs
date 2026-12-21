@@ -17,8 +17,11 @@ import fs from "node:fs";
 
 const STATE = "scripts/aids-watch.json";
 const CEE = "src/lib/cee.ts";
+const LEASING = "src/data/leasingSocial.ts";
 /** Âge au-delà duquel les montants du barème sont à relever de nouveau (3 mois) */
 const MAX_AGE_DAYS = 92;
+/** Leasing social : les volumes et les loyers des constructeurs bougent plus vite */
+const LEASING_MAX_AGE_DAYS = 31;
 /** Préavis avant la fin d'une catégorie datée (gros rouleur) */
 const NOTICE_DAYS = 45;
 
@@ -107,6 +110,12 @@ if (!checked) {
   lines.push("- **Barème CEE** : `CEE_GRID_CHECKED` introuvable dans src/lib/cee.ts.");
 } else if (daysBetween(new Date(`${checked}T12:00:00+01:00`), today) > MAX_AGE_DAYS) {
   lines.push(`- **Barème CEE** : montants relevés le ${frDate.format(new Date(`${checked}T12:00:00+01:00`))}, il y a plus de 3 mois. Relever l'offre de référence, mettre à jour \`PRIME_GRID\`, \`CEE_GRID_LABEL\` et \`CEE_GRID_CHECKED\` (compétence evly-donnees-datees).`);
+}
+const leasingChecked = fs.readFileSync(LEASING, "utf8").match(/LEASING_SOCIAL_CHECKED = "(\d{4}-\d{2}-\d{2})"/)?.[1];
+if (!leasingChecked) {
+  lines.push(`- **Leasing social** : \`LEASING_SOCIAL_CHECKED\` introuvable dans ${LEASING}.`);
+} else if (daysBetween(new Date(`${leasingChecked}T12:00:00+01:00`), today) > LEASING_MAX_AGE_DAYS) {
+  lines.push(`- **Leasing social** : offres des constructeurs relevées le ${frDate.format(new Date(`${leasingChecked}T12:00:00+01:00`))}, il y a plus d'un mois. Relire les pages citées dans ${LEASING}, mettre à jour les modèles épuisés, les loyers des fiches et la date.`);
 }
 const until = cee.match(/GROS_ROULEUR_UNTIL = new Date\("([^"]+)"\)/)?.[1];
 if (until) {

@@ -11,6 +11,7 @@ import { formatNumber } from "@/lib/format";
 import { DEFAULTS as TCO_DEFAULTS } from "@/components/tco/TcoCalculator";
 import { url } from "@/lib/url";
 import { CEE_MAX_EUR } from "@/lib/cee";
+import { getOpenLeases } from "@/lib/leasing";
 import { CHARGING_LOSSES } from "@/lib/costDefaults";
 import { costText, getTripResult, getTripResults, iceTripCost, stopsText, tripCostMedian } from "@/lib/roadTrips";
 import { getEvVsIce, evVsIceOf } from "@/lib/evVsIce";
@@ -25,12 +26,8 @@ const totalCars = vehicles.filter((v) => !isStrictUtility(v)).length;
 const totalTests = vehicles.reduce((sum, v) => sum + v.rangeTests.length, 0);
 const fleetGap = getFleetGap(vehicles);
 
-// Loyer le plus bas parmi les versions éligibles au leasing social
-const leasingMin = Math.min(
-  ...vehicles.flatMap((v) =>
-    v.configurations.filter((c) => c.leasingSocialEligible && c.monthlyLease_EUR).map((c) => c.monthlyLease_EUR as number)
-  )
-);
+// Loyer le plus bas parmi les modèles encore proposés en leasing social
+const leasingMin = getOpenLeases(vehicles)[0]?.rent;
 
 // 100 km rechargés à la maison : la Renault 5 face à la Clio, consommations réelles de « Électrique ou essence »
 const r5 = evVsIceOf("renault-5-ou-clio")!;
@@ -198,7 +195,7 @@ const description = `Comparez les ${totalCars} voitures électriques du marché 
         <span class="mt-auto block">
           <span class="text-[14px] text-[color-mix(in_srgb,var(--color-accent-on)_75%,transparent)]">Prime CEE jusqu'à</span>
           <span class="block font-display text-[56px] font-extrabold tracking-[-0.05em] leading-none text-[var(--color-lime)]">{formatNumber(CEE_MAX_EUR)}&nbsp;€</span>
-          <span class="block mt-2 text-[14px] text-[color-mix(in_srgb,var(--color-accent-on)_75%,transparent)]">Et le leasing social dès {leasingMin}&nbsp;€/mois, sans apport, selon vos revenus.</span>
+          <span class="block mt-2 text-[14px] text-[color-mix(in_srgb,var(--color-accent-on)_75%,transparent)]">{leasingMin != null ? <>Et le leasing social dès {leasingMin}&nbsp;€/mois, sans apport, selon vos revenus.</> : "Et le leasing social, sans apport, selon vos revenus."}</span>
         </span>
       </a>
     </div>

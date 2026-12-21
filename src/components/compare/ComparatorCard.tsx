@@ -8,6 +8,7 @@ import SohSlider from "@/components/vehicle/SohSlider";
 import { url } from "@/lib/url";
 import { ceeForProfile, CEE_GRID_LABEL, CEE_MAX_EUR } from "@/lib/cee";
 import { useUserProfile } from "@/lib/userProfile";
+import { getConfigLease } from "@/lib/leasing";
 import { X } from "lucide-react";
 import { getLocalVehicleImageUrl } from "@/lib/vehicleImages";
 
@@ -43,6 +44,7 @@ export default function ComparatorCard({
   isMobile,
 }: Props) {
   const { profile } = useUserProfile();
+  const lease = getConfigLease(vehicle, config);
 
   const [configCollapsed, setConfigCollapsed] = useState(isMobile);
   const [detailsExpanded, setDetailsExpanded] = useState(!isMobile);
@@ -434,7 +436,12 @@ export default function ComparatorCard({
             </span>
           )}
 
-          {config.leasingSocialEligible && (vehicle.leasingSocial_EUR_per_month || config.monthlyLease_EUR) && (
+          {lease?.state === "sold-out" && (
+            <div className="inline-flex items-center px-2 py-1 mt-1 rounded text-[10px] uppercase tracking-[0.12em] font-mono self-start bg-[var(--color-bg-subtle)] text-[var(--color-text-muted)] border border-[var(--color-border)]">
+              Leasing social épuisé
+            </div>
+          )}
+          {lease?.state === "open" && (
             <div
               className="inline-flex items-center gap-1.5 px-2 py-1 mt-1 rounded text-[10px] uppercase tracking-[0.12em] font-mono self-start"
               style={{
@@ -443,7 +450,7 @@ export default function ComparatorCard({
                 border: "0.5px solid color-mix(in srgb, var(--color-accent) 35%, var(--color-border-strong))",
               }}
             >
-              Leasing social · <AnimatedNumber value={vehicle.leasingSocial_EUR_per_month || config.monthlyLease_EUR || 0} /> €/mois
+              Leasing social{lease.rent != null && <> · <AnimatedNumber value={lease.rent} /> €/mois</>}
             </div>
           )}
         </div>

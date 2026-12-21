@@ -7,6 +7,7 @@ import BrandLogo from "@/components/ui/BrandLogo.astro";
 import VehicleImage from "@/components/ui/VehicleImage.astro";
 import { getAllVehicles } from "@/lib/vehicles";
 import { formatPrice } from "@/lib/format";
+import { getModelLease } from "@/lib/leasing";
 import { url } from "@/lib/url";
 import FavoriteButton from "@/components/ui/FavoriteButton";
 import type { Vehicle } from "@/data/schemas";
@@ -55,7 +56,7 @@ function getCategory(v: Vehicle) {
 }
 
 function isLeasing(v: Vehicle) {
-  return v.leasingSocialEligible;
+  return getModelLease(v)?.state === "open";
 }
 
 function isFamiliale(v: Vehicle) {

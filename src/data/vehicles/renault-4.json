@@ -211,8 +211,8 @@
       "tyreType": "summer",
       "options": [],
       "price_EUR": 29990,
-      "monthlyLease_EUR": 170,
-      "leasingSocialEligible": true,
+      "monthlyLease_EUR": null,
+      "leasingSocialEligible": false,
       "wltp_km": 308,
       "wltp_consumption_kWh_100km": 15,
       "realRange": {
@@ -261,7 +261,7 @@
       "options": [],
       "price_EUR": 33490,
       "monthlyLease_EUR": 170,
-      "leasingSocialEligible": false,
+      "leasingSocialEligible": true,
       "wltp_km": 409,
       "wltp_consumption_kWh_100km": 15.5,
       "realRange": {
@@ -367,7 +367,7 @@
       "options": [],
       "price_EUR": 35490,
       "monthlyLease_EUR": 190,
-      "leasingSocialEligible": false,
+      "leasingSocialEligible": true,
       "wltp_km": 409,
       "wltp_consumption_kWh_100km": 15.5,
       "realRange": {
@@ -608,7 +608,7 @@
     "idealUserProfile": "Périurbains cherchant un crossover électrique compact avec garde au sol surélevée.",
     "notIdealFor": "Gros rouleurs autoroutiers ou ceux qui cherchent un vrai SUV familial."
   },
-  "lastUpdated": "2026-12-02",
+  "lastUpdated": "2026-12-21",
   "sources": [
     "nyland",
     "la-chaine-ev",

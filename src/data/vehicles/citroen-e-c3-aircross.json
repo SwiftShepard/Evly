@@ -225,7 +225,7 @@
     }
   ],
   "leasingSocialEligible": true,
-  "leasingSocial_EUR_per_month": 114,
+  "leasingSocial_EUR_per_month": 181,
   "availableAids": [
     {
       "label": "Prime CEE",
@@ -245,7 +245,7 @@
       "acceleration_0_100_s": 11.7,
       "usableCapacity_kWh": 43.8,
       "price_EUR": 26090,
-      "monthlyLease_EUR": 114,
+      "monthlyLease_EUR": null,
       "leasingSocialEligible": true,
       "wltp_km": 309,
       "wltp_consumption_kWh_100km": 17.9,
@@ -383,7 +383,7 @@
       "acceleration_0_100_s": 12.4,
       "usableCapacity_kWh": 52.8,
       "price_EUR": 29950,
-      "monthlyLease_EUR": 119,
+      "monthlyLease_EUR": 181,
       "leasingSocialEligible": true,
       "wltp_km": 399,
       "wltp_consumption_kWh_100km": 16.1,
@@ -487,7 +487,7 @@
       "acceleration_0_100_s": 12.4,
       "usableCapacity_kWh": 52.8,
       "price_EUR": 32050,
-      "monthlyLease_EUR": 124,
+      "monthlyLease_EUR": null,
       "leasingSocialEligible": true,
       "wltp_km": 394,
       "wltp_consumption_kWh_100km": 16.3,
@@ -591,7 +591,7 @@
       "acceleration_0_100_s": 12.4,
       "usableCapacity_kWh": 52.8,
       "price_EUR": 33450,
-      "monthlyLease_EUR": 131,
+      "monthlyLease_EUR": null,
       "leasingSocialEligible": true,
       "wltp_km": 401,
       "wltp_consumption_kWh_100km": 16,
@@ -695,7 +695,7 @@
       "acceleration_0_100_s": 12.4,
       "usableCapacity_kWh": 52.8,
       "price_EUR": 34150,
-      "monthlyLease_EUR": 134,
+      "monthlyLease_EUR": null,
       "leasingSocialEligible": true,
       "wltp_km": 401,
       "wltp_consumption_kWh_100km": 16,
@@ -927,7 +927,7 @@
     "strengths": [
       "Un SUV familial de 4,40 m dès 26 090 €, avec 460 L de coffre",
       "La batterie de 54 kWh porte l'autonomie WLTP de 309 à 401 km",
-      "Leasing social de 114 à 134 € par mois selon la version (tarifs de juillet 2026)"
+      "Encore proposé en leasing social, dès 181 € par mois avec la batterie de 54 kWh (décembre 2026)"
     ],
     "weaknesses": [
       "Pas de pompe à chaleur, alors que la batterie LFP craint déjà le froid",

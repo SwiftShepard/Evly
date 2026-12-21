@@ -102,8 +102,8 @@
       ]
     }
   ],
-  "leasingSocialEligible": true,
-  "leasingSocial_EUR_per_month": 110,
+  "leasingSocialEligible": false,
+  "leasingSocial_EUR_per_month": null,
   "availableAids": [
     {
       "label": "Prime CEE",
@@ -121,8 +121,8 @@
       "tyreType": "summer",
       "options": [],
       "price_EUR": 17900,
-      "monthlyLease_EUR": 129,
-      "leasingSocialEligible": true,
+      "monthlyLease_EUR": null,
+      "leasingSocialEligible": false,
       "wltp_km": 250,
       "wltp_consumption_kWh_100km": 12.9,
       "realRange": {
@@ -149,8 +149,8 @@
       "tyreType": "summer",
       "options": [],
       "price_EUR": 19400,
-      "monthlyLease_EUR": 149,
-      "leasingSocialEligible": true,
+      "monthlyLease_EUR": null,
+      "leasingSocialEligible": false,
       "wltp_km": 250,
       "wltp_consumption_kWh_100km": 12.7,
       "realRange": {
@@ -228,7 +228,7 @@
     "idealUserProfile": "Automobilistes cherchant une citadine 100 % électrique neuve très accessible, éligible aux aides et peu coûteuse en énergie pour le quotidien.",
     "notIdealFor": "Conducteurs effectuant de fréquents trajets autoroutiers ou recherchant une recharge très rapide."
   },
-  "lastUpdated": "2026-10-08",
+  "lastUpdated": "2026-12-21",
   "sources": [
     "dacia-presse",
     "automobile-propre"

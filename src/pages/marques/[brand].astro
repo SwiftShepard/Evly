@@ -14,6 +14,8 @@ import LinkChips from "@/components/seo/LinkChips.astro";
 import { getBrands, type Brand } from "@/lib/brands";
 import { SEO_YEAR, getMarketStatus, getVehicleName, getVehicleSeoFacts, inCountry, withArticle } from "@/lib/seo";
 import { formatDate, formatPrice } from "@/lib/format";
+import { getModelLease } from "@/lib/leasing";
+import { LEASING_SOCIAL_CHECKED } from "@/data/leasingSocial";
 import { getVehicleBySlug } from "@/lib/vehicles";
 import { dataUpdatedOn } from "@/lib/dataHistory";
 import { brandNumbers } from "@/lib/brandNumbers";
@@ -37,7 +39,10 @@ const onSale = brand.vehicles.filter((v) => getMarketStatus(v) !== "discontinued
 const priced = onSale.filter((v) => getVehicleSeoFacts(v).priceMin != null);
 const cheapest = [...priced].sort((x, y) => getVehicleSeoFacts(x).priceMin! - getVehicleSeoFacts(y).priceMin!)[0];
 const longest = [...onSale].sort((x, y) => getVehicleSeoFacts(y).rangeBest - getVehicleSeoFacts(x).rangeBest)[0];
-const leasing = onSale.filter((v) => getVehicleSeoFacts(v).leasingMin != null);
+const leasing = onSale.flatMap((v) => {
+  const lease = getModelLease(v);
+  return lease ? [{ v, lease }] : [];
+});
 const countries = [...new Set(brand.vehicles.map((v) => v.productionCountry))];
 const plural = (n: number, one: string, many: string) => `${n} ${n > 1 ? many : one}`;
 const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
@@ -109,9 +114,16 @@ faq.push({
     .join(" "),
 });
 if (leasing.length) {
+  const open = leasing.filter((l) => l.lease.state === "open");
+  const soldOut = leasing.filter((l) => l.lease.state === "sold-out");
+  const names = (list: typeof leasing) => cap(joinFr(list.map(({ v, lease }) => `${withArticle(v)}${lease.rent != null ? ` (dès ${lease.rent} €/mois)` : ""}`)));
   faq.push({
     question: `Quelles ${b} électriques sont éligibles au leasing social ?`,
-    answer: `${joinFr(leasing.map((v) => `${withArticle(v)} (dès ${getVehicleSeoFacts(v).leasingMin} €/mois)`))} ${leasing.length > 1 ? "figurent" : "figure"} au barème du leasing social, sous conditions de revenus.`,
+    answer: [
+      open.length > 0 && `${names(open)} ${open.length > 1 ? "restent proposées" : "reste proposée"} en leasing social, sous conditions de revenus et de trajet.`,
+      soldOut.length > 0 && `${names(soldOut)} ${soldOut.length > 1 ? "figurent" : "figure"} sur la liste officielle 2026, mais ${b} a ${soldOut[0].lease.temporary ? "temporairement " : ""}épuisé ses volumes.`,
+      `Relevé du ${formatDate(LEASING_SOCIAL_CHECKED)}.`,
+    ].filter(Boolean).join(" "),
   });
 }
 

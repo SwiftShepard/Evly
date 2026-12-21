@@ -2,7 +2,7 @@ import type { Vehicle } from "@/data/schemas";
 
 /**
  * Pays considérés comme produisant des véhicules avec un score ADEME ≥ 60 (éco-score).
- * Source : src/lib/leasing.ts
+ * La localisation de l'assemblage pèse le plus dans le score : approximation, pas la liste officielle.
  */
 const EU_COUNTRIES = [
   "France",

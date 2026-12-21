@@ -268,8 +268,8 @@
       "tyreType": "summer",
       "options": [],
       "price_EUR": 24990,
-      "monthlyLease_EUR": 139,
-      "leasingSocialEligible": true,
+      "monthlyLease_EUR": null,
+      "leasingSocialEligible": false,
       "wltp_km": 305,
       "wltp_consumption_kWh_100km": 14.8,
       "realRange": {
@@ -422,7 +422,7 @@
       "options": [],
       "price_EUR": 31990,
       "monthlyLease_EUR": 139,
-      "leasingSocialEligible": false,
+      "leasingSocialEligible": true,
       "wltp_km": 430,
       "wltp_consumption_kWh_100km": 15.5,
       "realRange": {
@@ -565,7 +565,7 @@
       "options": [],
       "price_EUR": 33990,
       "monthlyLease_EUR": 170,
-      "leasingSocialEligible": false,
+      "leasingSocialEligible": true,
       "wltp_km": 430,
       "wltp_consumption_kWh_100km": 15.5,
       "realRange": {
@@ -880,7 +880,7 @@
     "idealUserProfile": "Urbains et périurbains cherchant une citadine électrique polyvalente au quotidien.",
     "notIdealFor": "Gros rouleurs autoroutiers nécessitant des temps de charge ultra rapides."
   },
-  "lastUpdated": "2026-12-02",
+  "lastUpdated": "2026-12-21",
   "sources": [
     "nyland",
     "la-chaine-ev",
