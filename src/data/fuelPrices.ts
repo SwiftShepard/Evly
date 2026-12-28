@@ -7,12 +7,12 @@
 
 /** Moyenne nationale des stations mises à jour dans la semaine (flux instantané prix-carburants) */
 export const FUEL_PRICES = {
-  date: "2026-12-21",
+  date: "2026-12-28",
   sourceUrl: "https://data.economie.gouv.fr/explore/dataset/prix-des-carburants-en-france-flux-instantane-v2/",
-  /** SP95-E10, €/l (6 575 stations) */
-  e10: 1.88,
-  /** Gazole, €/l (8 408 stations) */
-  gazole: 1.92,
+  /** SP95-E10, €/l (6 089 stations) */
+  e10: 1.9,
+  /** Gazole, €/l (7 530 stations) */
+  gazole: 1.94,
 };
 
 /**
